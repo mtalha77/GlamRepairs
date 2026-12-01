@@ -8,7 +8,7 @@ import CopyText from "@/components/studio/CopyText";
 const STATUS: Record<string, string> = {
   created: "Started, not paid",
   paid: "Paid",
-  failed: "Could not start",
+  failed: "Failed, or could not start",
   cancelled: "Cancelled by the client",
   mismatch: "Amount did not match, check in Safepay",
 };
@@ -30,6 +30,18 @@ export default async function CardPaymentPanel({ leadId }: { leadId: string }) {
       .limit(10),
     cardEligibility(leadId),
   ]);
+
+  // Handover 76 Part 7 step 6: the webhooks that arrived for these
+  // attempts, and whether each signature verified. Evidence, read only.
+  const trackers = (attempts ?? []).map((a) => a.tracker).filter((t): t is string => Boolean(t));
+  const { data: events } = trackers.length
+    ? await admin
+        .from("payment_webhook_events")
+        .select("id, tracker_token, event_type, signature_valid, received_at")
+        .in("tracker_token", trackers)
+        .order("received_at", { ascending: false })
+        .limit(20)
+    : { data: [] as { id: number; tracker_token: string | null; event_type: string | null; signature_valid: boolean; received_at: string }[] };
 
   return (
     <div className="mt-4 space-y-3 border-t border-brand-lavender/60 pt-4 text-sm">
@@ -55,6 +67,21 @@ export default async function CardPaymentPanel({ leadId }: { leadId: string }) {
                 {STATUS[a.status] ?? a.status}
                 {a.environment === "sandbox" ? " · sandbox" : ""}
                 {a.tracker ? <span className="block break-all text-xs">Tracker {a.tracker}</span> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {events?.length ? (
+        <div>
+          <p className="font-medium text-brand-ink">Safepay webhooks</p>
+          <ul className="mt-1 space-y-1 text-brand-gray">
+            {events.map((e) => (
+              <li key={e.id}>
+                {formatStudioDateTime(e.received_at)} · {e.event_type ?? "event"} ·{" "}
+                <span className={e.signature_valid ? "text-brand-success-strong" : "text-brand-error-strong"}>
+                  {e.signature_valid ? "signature verified" : "signature INVALID, ignored"}
+                </span>
               </li>
             ))}
           </ul>

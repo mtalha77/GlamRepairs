@@ -4,7 +4,14 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 import { getPublicAppUrl } from "@/lib/leads/photoShortLink";
 import { confirmLeadPayment } from "@/lib/payments/confirmLeadPayment";
-import { cardPaymentsAvailable, createSafepayCheckout, fetchSafepayPayment, safepayConfig } from "@/lib/payments/safepay";
+import { toMinorUnits } from "@/lib/payments/minorUnits";
+import {
+  cardPaymentsAvailable,
+  cardPaymentsEnabled,
+  createSafepayCheckout,
+  fetchSafepayPayment,
+  safepayConfig,
+} from "@/lib/payments/safepay";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 
 /**
@@ -15,10 +22,11 @@ import { createAdminSupabaseClient } from "@/lib/supabase/admin";
  * by the database, and nothing the browser sends can change it. Every
  * attempt is a card_payments row; a lead is marked paid only after Safepay
  * confirms the tracker ended, for the amount and currency on that row.
+ *
+ * Handover 76 (1 December 2026): settlement runs ONLY from a webhook whose
+ * signature verified. The return pages read state and never write it, so a
+ * typed-in return URL can never mark anything paid.
  */
-
-// Every currency Safepay's checkout takes has two decimal places.
-const MINOR_UNITS = 2;
 
 function linkKey(): string {
   const key = process.env.PAYMENT_LINK_SECRET || process.env.CONSULTATION_LINK_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -64,13 +72,13 @@ async function leadForPayment(leadId: string): Promise<LeadForPayment | null> {
 }
 
 export type CardEligibility =
-  | { ok: true; amountMinor: number; currency: string; planName: string | null }
+  | { ok: true; amountMinor: number; currency: string; isTest: boolean; planName: string | null }
   | { ok: false; reason: "not_configured" | "not_found" | "already_paid" | "nothing_to_pay" | "currency" | "test_lead" };
 
 /** Whether this lead can pay by card right now, and how much. */
 export async function cardEligibility(leadId: string): Promise<CardEligibility> {
   const config = safepayConfig();
-  if (!config) return { ok: false, reason: "not_configured" };
+  if (!config || !cardPaymentsEnabled()) return { ok: false, reason: "not_configured" };
   const lead = await leadForPayment(leadId);
   if (!lead || lead.deleted_at) return { ok: false, reason: "not_found" };
   // A test lead may only ever reach the sandbox.
@@ -81,7 +89,15 @@ export async function cardEligibility(leadId: string): Promise<CardEligibility> 
   if (!Number.isFinite(price) || price <= 0) return { ok: false, reason: "nothing_to_pay" };
   const currency = (lead.currency ?? "PKR").toUpperCase();
   if (!cardPaymentsAvailable(currency)) return { ok: false, reason: "currency" };
-  return { ok: true, amountMinor: Math.round(price * 10 ** MINOR_UNITS), currency, planName: lead.plan_name };
+  // final_price already carries any discount or gift (the database applies
+  // them), so the conversion happens once, on the final figure.
+  let amountMinor: number;
+  try {
+    amountMinor = toMinorUnits(price, currency);
+  } catch {
+    return { ok: false, reason: "currency" };
+  }
+  return { ok: true, amountMinor, currency, isTest: Boolean(lead.is_test), planName: lead.plan_name };
 }
 
 /** Create a Safepay checkout for the lead and return where to send the client. */
@@ -93,7 +109,14 @@ export async function startCardCheckout(leadId: string): Promise<{ ok: true; url
 
   const { data: row, error } = await admin
     .from("card_payments")
-    .insert({ lead_id: leadId, environment: config.env, amount_minor: eligible.amountMinor, currency: eligible.currency })
+    .insert({
+      lead_id: leadId,
+      environment: config.env,
+      amount_minor: eligible.amountMinor,
+      currency: eligible.currency,
+      // A sandbox attempt is test data even on a real lead (CLAUDE.md §3.3).
+      is_test: eligible.isTest || config.env === "sandbox",
+    })
     .select("id")
     .single();
   if (error || !row) {
@@ -101,14 +124,15 @@ export async function startCardCheckout(leadId: string): Promise<{ ok: true; url
     return { ok: false, reason: "error" };
   }
 
-  const back = `${getPublicAppUrl()}/payment/return?p=${row.id}&s=${sign("card-return", row.id)}`;
+  const signed = `p=${row.id}&s=${sign("card-return", row.id)}`;
   try {
     const checkout = await createSafepayCheckout({
       reference: row.id,
+      leadId,
       amountMinor: eligible.amountMinor,
       currency: eligible.currency,
-      redirectUrl: back,
-      cancelUrl: `${back}&cancelled=1`,
+      redirectUrl: `${getPublicAppUrl()}/payment/success?${signed}`,
+      cancelUrl: `${getPublicAppUrl()}/payment/cancel?${signed}`,
     });
     await admin.from("card_payments").update({ tracker: checkout.tracker, updated_at: new Date().toISOString() }).eq("id", row.id);
     return { ok: true, url: checkout.url };
@@ -126,12 +150,16 @@ export type CardPaymentRow = {
   amount_minor: number;
   currency: string;
   status: string;
+  environment: string;
 };
 
 /**
  * Ask Safepay about a payment and, if it ended for the right amount, mark
- * the lead paid. Called by the webhook and by the return page, whichever
- * arrives first; the second call finds it already paid and does nothing.
+ * the lead paid. Called ONLY from a signature-verified webhook (Handover 76
+ * Part 1). Both conditions hold before anything is written: the reporter
+ * API says TRACKER_ENDED, and its amount and currency match this row.
+ * Repeat webhooks for the same tracker find the row already paid and do
+ * nothing: the status claim below is the idempotency key.
  */
 export async function settleCardPayment(row: CardPaymentRow, event?: unknown): Promise<"paid" | "pending" | "mismatch" | "error"> {
   if (row.status === "paid") return "paid";
@@ -173,14 +201,20 @@ export async function settleCardPayment(row: CardPaymentRow, event?: unknown): P
     .select("id")
     .maybeSingle();
   if (!claimed) return "paid";
-  await confirmLeadPayment(row.lead_id, { actorId: null, method: "card", reference: `Safepay ${row.tracker}` });
+  const sandbox = row.environment === "sandbox";
+  await confirmLeadPayment(row.lead_id, {
+    actorId: null,
+    method: "card",
+    reference: `Safepay${sandbox ? " sandbox" : ""} ${row.tracker}`,
+    sandbox,
+  });
   return "paid";
 }
 
 export async function cardPaymentById(id: string): Promise<CardPaymentRow | null> {
   const { data } = await createAdminSupabaseClient()
     .from("card_payments")
-    .select("id, lead_id, tracker, amount_minor, currency, status")
+    .select("id, lead_id, tracker, amount_minor, currency, status, environment")
     .eq("id", id)
     .maybeSingle();
   return (data as CardPaymentRow | null) ?? null;
@@ -189,10 +223,43 @@ export async function cardPaymentById(id: string): Promise<CardPaymentRow | null
 export async function cardPaymentByTracker(tracker: string): Promise<CardPaymentRow | null> {
   const { data } = await createAdminSupabaseClient()
     .from("card_payments")
-    .select("id, lead_id, tracker, amount_minor, currency, status")
+    .select("id, lead_id, tracker, amount_minor, currency, status, environment")
     .eq("tracker", tracker)
     .maybeSingle();
   return (data as CardPaymentRow | null) ?? null;
+}
+
+/** A payment.failed webhook: the attempt did not go through. A later
+ * attempt on the same tracker can still succeed, so only an unpaid row
+ * moves, and settleCardPayment can still claim it afterwards. */
+export async function markCardPaymentFailed(id: string, event: unknown) {
+  await createAdminSupabaseClient()
+    .from("card_payments")
+    .update({ status: "failed", provider_state: "payment.failed", last_event: event, updated_at: new Date().toISOString() })
+    .eq("id", id)
+    .in("status", ["created", "cancelled"]);
+}
+
+export type CardPaymentView = "confirmed" | "processing" | "failed" | "mismatch";
+
+/**
+ * What the return page shows. READ ONLY: it may ask Safepay what happened,
+ * but it never writes a payment or a lead. "processing" is normal: the
+ * webhook can land after the client does.
+ */
+export async function viewCardPayment(row: CardPaymentRow): Promise<{ view: CardPaymentView; providerState: string | null }> {
+  if (row.status === "paid") return { view: "confirmed", providerState: "TRACKER_ENDED" };
+  if (row.status === "mismatch") return { view: "mismatch", providerState: null };
+  let providerState: string | null = null;
+  if (row.tracker) {
+    try {
+      providerState = (await fetchSafepayPayment(row.tracker)).state;
+    } catch (err) {
+      console.error("[card] view", (err as Error).message);
+    }
+  }
+  if (row.status === "failed" && providerState !== "TRACKER_ENDED") return { view: "failed", providerState };
+  return { view: "processing", providerState };
 }
 
 /** The client left Safepay's page without paying. */

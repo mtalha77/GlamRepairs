@@ -18,7 +18,7 @@ export default function PayByCardButton(
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch("/api/payments/card/start", {
+      const res = await fetch("/api/payments/create", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
