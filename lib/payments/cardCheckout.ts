@@ -6,8 +6,8 @@ import { getPublicAppUrl } from "@/lib/leads/photoShortLink";
 import { confirmLeadPayment } from "@/lib/payments/confirmLeadPayment";
 import { toMinorUnits } from "@/lib/payments/minorUnits";
 import {
+  cardFlag,
   cardPaymentsAvailable,
-  cardPaymentsEnabled,
   createSafepayCheckout,
   fetchSafepayPayment,
   safepayConfig,
@@ -78,9 +78,11 @@ export type CardEligibility =
 /** Whether this lead can pay by card right now, and how much. */
 export async function cardEligibility(leadId: string): Promise<CardEligibility> {
   const config = safepayConfig();
-  if (!config || !cardPaymentsEnabled()) return { ok: false, reason: "not_configured" };
+  const flag = cardFlag();
+  if (!config || flag === "off") return { ok: false, reason: "not_configured" };
   const lead = await leadForPayment(leadId);
   if (!lead || lead.deleted_at) return { ok: false, reason: "not_found" };
+  if (flag === "test" && !lead.is_test) return { ok: false, reason: "not_configured" };
   // A test lead may only ever reach the sandbox.
   if (lead.is_test && config.env !== "sandbox") return { ok: false, reason: "test_lead" };
   if (lead.payment_status === "verified") return { ok: false, reason: "already_paid" };
@@ -88,7 +90,9 @@ export async function cardEligibility(leadId: string): Promise<CardEligibility> 
   const price = Number(lead.final_price);
   if (!Number.isFinite(price) || price <= 0) return { ok: false, reason: "nothing_to_pay" };
   const currency = (lead.currency ?? "PKR").toUpperCase();
-  if (!cardPaymentsAvailable(currency)) return { ok: false, reason: "currency" };
+  if (!config.currencies.includes(currency) || (flag === "true" && !cardPaymentsAvailable(currency))) {
+    return { ok: false, reason: "currency" };
+  }
   // final_price already carries any discount or gift (the database applies
   // them), so the conversion happens once, on the final figure.
   let amountMinor: number;

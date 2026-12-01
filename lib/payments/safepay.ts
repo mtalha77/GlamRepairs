@@ -64,7 +64,19 @@ type Config = { env: SafepayEnv; host: string; apiKey: string; secret: string; w
  * Preview, with the sandbox keys, for the verification demo).
  */
 export function cardPaymentsEnabled(): boolean {
-  return process.env.PAYMENTS_CARD_ENABLED?.trim().toLowerCase() === "true";
+  return cardFlag() === "true";
+}
+
+/**
+ * "true" offers card to everyone; "test" offers it only to test-portal
+ * leads, so the sandbox can be demonstrated on the live domain (where
+ * Safepay's webhooks can reach us; preview URLs sit behind Vercel login)
+ * while every real client still sees exactly today's screen. Anything else
+ * is off.
+ */
+export function cardFlag(): "true" | "test" | "off" {
+  const v = process.env.PAYMENTS_CARD_ENABLED?.trim().toLowerCase();
+  return v === "true" ? "true" : v === "test" ? "test" : "off";
 }
 
 export function safepayConfig(): Config | null {
