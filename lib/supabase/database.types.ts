@@ -354,11 +354,13 @@ export type Database = {
           updated_at: string;
           paid_at: string | null;
           last_event: unknown;
+          is_test: boolean;
         };
         Insert: {
           id?: string;
           lead_id: string;
           provider?: string;
+          is_test?: boolean;
           environment: string;
           tracker?: string | null;
           amount_minor: number;
@@ -378,6 +380,29 @@ export type Database = {
           paid_at?: string | null;
           last_event?: unknown;
         };
+        Relationships: [];
+      };
+      /** Handover 76: append only (a trigger refuses update and delete). */
+      payment_webhook_events: {
+        Row: {
+          id: number;
+          tracker_token: string | null;
+          event_type: string | null;
+          signature_valid: boolean;
+          signature: string | null;
+          payload: unknown;
+          received_at: string;
+        };
+        Insert: {
+          id?: number;
+          tracker_token?: string | null;
+          event_type?: string | null;
+          signature_valid: boolean;
+          signature?: string | null;
+          payload: unknown;
+          received_at?: string;
+        };
+        Update: Record<string, never>;
         Relationships: [];
       };
       practitioner_blackouts: {
