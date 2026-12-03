@@ -1,4 +1,5 @@
 import { cardEligibility, cardPayUrl } from "@/lib/payments/cardCheckout";
+import { leadForPay, payState, proofsForLead, proofViewUrl } from "@/lib/payments/proof";
 import { formatMoney } from "@/lib/pricing/money";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { formatStudioDateTime } from "@/lib/studio/formatDate";
@@ -20,7 +21,7 @@ const STATUS: Record<string, string> = {
  */
 export default async function CardPaymentPanel({ leadId }: { leadId: string }) {
   const admin = createAdminSupabaseClient();
-  const [{ data: lead }, { data: attempts }, eligible] = await Promise.all([
+  const [{ data: lead }, { data: attempts }, eligible, proofs] = await Promise.all([
     admin.from("leads").select("payment_method, payment_reference").eq("id", leadId).maybeSingle(),
     admin
       .from("card_payments")
@@ -29,7 +30,14 @@ export default async function CardPaymentPanel({ leadId }: { leadId: string }) {
       .order("created_at", { ascending: false })
       .limit(10),
     cardEligibility(leadId),
+    proofsForLead(leadId),
   ]);
+  const payable = payState(await leadForPay(leadId)) === "due";
+  // Handover 78: transfer screenshots the client uploaded on /pay. Each view
+  // link lasts two minutes, minted for this page view only.
+  const proofLinks = await Promise.all(
+    proofs.map(async (p) => ({ ...p, url: p.screenshot_path ? await proofViewUrl(p.screenshot_path) : null })),
+  );
 
   // Handover 76 Part 7 step 6: the webhooks that arrived for these
   // attempts, and whether each signature verified. Evidence, read only.
@@ -51,9 +59,31 @@ export default async function CardPaymentPanel({ leadId }: { leadId: string }) {
           {lead.payment_reference ? <span className="text-brand-gray"> · {lead.payment_reference}</span> : null}
         </p>
       ) : null}
-      {eligible.ok ? (
+      {proofLinks.length ? (
         <div>
-          <p className="text-brand-gray">Card payment link for this client:</p>
+          <p className="font-medium text-brand-ink">Payment screenshots</p>
+          <ul className="mt-1 space-y-1 text-brand-gray">
+            {proofLinks.map((p) => (
+              <li key={p.id}>
+                {formatStudioDateTime(p.created_at)} ·{" "}
+                {p.url ? (
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-primary underline underline-offset-2">
+                    View
+                  </a>
+                ) : (
+                  "file unavailable"
+                )}{" "}
+                · {p.status === "verified" ? "verified" : "waiting for you to check the transfer"}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {payable ? (
+        <div>
+          <p className="text-brand-gray">
+            Payment link for this client ({eligible.ok ? "card or " : ""}bank transfer with screenshot upload):
+          </p>
           <CopyText value={cardPayUrl(leadId)} />
         </div>
       ) : null}

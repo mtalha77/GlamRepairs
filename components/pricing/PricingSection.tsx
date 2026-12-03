@@ -88,7 +88,7 @@ export default async function PricingSection({
               {/* 31 October 2026: card first once Safepay takes this currency. */}
               {cardPaymentsAvailable(region.currency)
                 ? "Pay by card, or by international bank transfer if you prefer."
-                : "Paying from outside Pakistan is by international bank transfer: message us on WhatsApp and we will send the details."}
+                : "Paying from outside Pakistan is by international bank transfer: email us and we will send the details."}
             </p>
           ) : null}
         </header>

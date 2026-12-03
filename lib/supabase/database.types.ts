@@ -474,6 +474,8 @@ export type Database = {
       };
       appointments: {
         Row: {
+          client_joined_at: string | null;
+          practitioner_joined_at: string | null;
           id: string;
           client_account_id: string | null;
           lead_id: string | null;
@@ -511,6 +513,8 @@ export type Database = {
           outcome_note: string | null;
         };
         Insert: {
+          client_joined_at?: string | null;
+          practitioner_joined_at?: string | null;
           id?: string;
           client_account_id?: string | null;
           lead_id?: string | null;
@@ -544,6 +548,8 @@ export type Database = {
           rate_id?: string | null;
         };
         Update: {
+          client_joined_at?: string | null;
+          practitioner_joined_at?: string | null;
           client_account_id?: string | null;
           lead_id?: string | null;
           practitioner_id?: string;
@@ -1338,8 +1344,30 @@ export type Database = {
           is_test: boolean;
           created_at: string;
         };
-        Insert: never;
-        Update: never;
+        /** Handover 78: proof uploads insert; studio verification updates. */
+        Insert: {
+          id?: string;
+          lead_id: string | null;
+          amount_minor: number;
+          currency: string;
+          method: string;
+          provider?: string | null;
+          provider_ref?: string | null;
+          screenshot_path?: string | null;
+          status?: string;
+          received_at?: string | null;
+          verified_by?: string | null;
+          verified_at?: string | null;
+          note?: string | null;
+          is_test?: boolean;
+          created_at?: string;
+        };
+        Update: {
+          status?: string;
+          verified_by?: string | null;
+          verified_at?: string | null;
+          note?: string | null;
+        };
         Relationships: [];
       };
       /** Every price change (HANDOVER-62 Part 6a). Written by a trigger. */

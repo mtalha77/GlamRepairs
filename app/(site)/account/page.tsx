@@ -8,6 +8,7 @@ import { currentClientAccount } from "@/lib/clients/signIn";
 import { clientCreditView } from "@/lib/credits/client";
 import { formatCredit } from "@/lib/credits/credits";
 import { getWhatsAppChatLink } from "@/lib/funnel/whatsapp";
+import ReportSections from "@/components/report/ReportSections";
 
 /**
  * The client's own page. HANDOVER-60 Part 7.1: the report behind a sign-in,
@@ -27,16 +28,6 @@ const card = "rounded-2xl border border-brand-lavender/70 bg-white p-5 sm:p-6";
 
 function day(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-}
-
-function Section({ title, text }: { title: string; text: string | null | undefined }) {
-  if (!text?.trim()) return null;
-  return (
-    <div className="mt-5">
-      <h3 className="text-sm font-semibold uppercase tracking-wide text-brand-accent">{title}</h3>
-      <p className="mt-1.5 whitespace-pre-line text-[0.9375rem] leading-relaxed text-brand-ink">{text}</p>
-    </div>
-  );
 }
 
 export default async function AccountPage() {
@@ -115,15 +106,7 @@ export default async function AccountPage() {
               Download PDF
             </a>
           </div>
-          <Section title="Start here" text={report.start_here} />
-          <Section title="What we noticed" text={report.noticed} />
-          <Section title="Morning routine" text={report.morning_routine} />
-          <Section title="Night routine" text={report.night_routine} />
-          <Section title="What to avoid" text={report.avoid_items} />
-          <Section title="What to expect, week by week" text={report.timeline} />
-          <Section title="Good signs" text={report.good_signs} />
-          <Section title="Stop and see a doctor if" text={report.warning_signs} />
-          <Section title="Extra notes" text={report.extra_notes} />
+          <ReportSections report={report} />
           <p className="mt-6 text-xs text-brand-gray">Written by {report.author_name}.</p>
         </section>
       ) : null}

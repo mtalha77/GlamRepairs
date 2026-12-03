@@ -30,6 +30,7 @@ import { nextOpenSlots } from "@/lib/practitioners/directory";
 import { gatesFor, readinessFor } from "@/lib/practitioners/readiness";
 import { requireStudioMember } from "@/lib/studio/member";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
+import { trackedJoinUrl } from "@/lib/consultation/joinLink";
 
 /**
  * Studio → My practice — HANDOVER-52 §4.3 / §4.4.
@@ -227,7 +228,8 @@ export default async function PracticePage() {
                   <p className="font-medium text-brand-ink">{formatSlotFor(a.startsAt, profile.timezone)}</p>
                   <p className="text-brand-gray">{a.clientName}</p>
                   {a.joinUrl ? (
-                    <a href={a.joinUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-10 items-center text-brand-primary underline">
+                    // Handover 78: tracked, so the practitioner's join is recorded too.
+                    <a href={trackedJoinUrl(a.id, "practitioner")} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-10 items-center text-brand-primary underline">
                       Join the video call
                     </a>
                   ) : (

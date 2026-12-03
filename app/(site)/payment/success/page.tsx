@@ -31,7 +31,7 @@ export default async function PaymentSuccessPage({ searchParams }: Props) {
   if (!row || (tracker && row.tracker && tracker !== row.tracker)) {
     return (
       <PaymentShell title="We could not find this payment">
-        <p>If you were charged, message us on WhatsApp with the time of the payment and we will sort it out.</p>
+        <p>If you were charged, reply to your confirmation email with the time of the payment and we will sort it out.</p>
       </PaymentShell>
     );
   }
@@ -69,7 +69,7 @@ export default async function PaymentSuccessPage({ searchParams }: Props) {
     <PaymentShell title="Confirming your payment">
       <AutoRefresh />
       <p>Safepay is confirming your payment with us. This usually takes a few seconds, and this page updates on its own.</p>
-      <p className="text-sm text-brand-gray">If it has not updated within a few minutes, please do not pay again. Message us on WhatsApp and we will check.</p>
+      <p className="text-sm text-brand-gray">If it has not updated within a few minutes, please do not pay again. Reply to your confirmation email and we will check.</p>
     </PaymentShell>
   );
 }

@@ -224,6 +224,7 @@ export async function bookConsultationForLead(
     clientTimezone,
     startsAt: slot.startsAt,
     joinUrl: bridge?.joinUrl ?? null,
+    appointmentId: appt.id,
     password: bridge?.password ?? null,
     minutes: await callMinutes(leadId),
     guidelinesMarkdown: settings.guidelinesMarkdown,

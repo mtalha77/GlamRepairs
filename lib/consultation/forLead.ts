@@ -2,6 +2,7 @@ import "server-only";
 
 import { leadFactsById, slotForLead } from "@/lib/consultation/slots";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
+import { trackedJoinUrl } from "@/lib/consultation/joinLink";
 
 /**
  * One client's consultation, as the customer page shows it at the top.
@@ -42,7 +43,7 @@ export async function getLeadConsultation(leadId: string): Promise<LeadConsultat
 
   const { data: appts } = await createAdminSupabaseClient()
     .from("appointments")
-    .select("starts_at, status, join_url")
+    .select("id, starts_at, status, join_url")
     .eq("lead_id", leadId)
     .order("starts_at", { ascending: false })
     .limit(5);
@@ -52,7 +53,8 @@ export async function getLeadConsultation(leadId: string): Promise<LeadConsultat
       kind: "appointment",
       startsAt: scheduled.starts_at,
       status: "scheduled",
-      joinUrl: scheduled.join_url,
+      // Handover 78: the tracked link, which records the join and forwards.
+      joinUrl: scheduled.join_url ? trackedJoinUrl(scheduled.id, "client") : null,
       relative: relativeTo(scheduled.starts_at, now),
     };
   }

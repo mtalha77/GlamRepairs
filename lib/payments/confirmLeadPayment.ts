@@ -1,7 +1,6 @@
 import "server-only";
 
 import { metaConfigured, sendMetaServerEvent } from "@/lib/analytics/metaServer";
-import { sendPaymentConfirmedEmail } from "@/lib/clients/paymentConfirmed";
 import { bookConsultationForLead } from "@/lib/consultation/booking";
 import { getPublicAppUrl } from "@/lib/leads/photoShortLink";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
@@ -13,7 +12,9 @@ import { createAdminSupabaseClient } from "@/lib/supabase/admin";
  *
  *   payment_status -> verified, with the method and reference
  *   the held consultation time becomes a booking (HANDOVER-50 §6)
- *   the "payment confirmed" email with the sign-in link (HANDOVER-60)
+ *   (no email: Handover 78 retired "payment confirmed". A paying client gets
+ *    two emails in all, the confirmation when the form is completed and the
+ *    report; card payers also get Safepay's own receipt)
  *   the Meta Purchase event, server side, once per lead (Handover 64 §6.4)
  *
  * Safe to call twice: the email and the Purchase go only on the change to
@@ -59,8 +60,6 @@ export async function confirmLeadPayment(
     console.error("[confirmLeadPayment] booking", (err as Error).message);
     booking = "error";
   }
-
-  if (changed) await sendPaymentConfirmedEmail(leadId, booking);
 
   // Paid from credit: the money arrived on an earlier assessment and was
   // reported then, so a second Purchase would count it twice.

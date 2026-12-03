@@ -20,6 +20,8 @@ import { deleteUnreferencedPhotos } from "@/lib/leads/deleteLeadPhotos";
 import { extendHoldOnSubmit } from "@/lib/consultation/slots";
 import { formatMoney } from "@/lib/pricing/money";
 import { cardEligibility, cardPayUrl } from "@/lib/payments/cardCheckout";
+// cardPayUrl is the signed /pay page: card when live, bank details and the
+// proof upload always (Handover 78).
 import { resolvePricingRegion } from "@/lib/pricing/regions";
 import { logSuppressedEmail } from "@/lib/testPortal/email";
 import { getTestSession, scopedSessionId } from "@/lib/testPortal/session";
@@ -343,6 +345,10 @@ export async function POST(request: Request) {
   // A test lead can only ever reach the Safepay sandbox (cardEligibility).
   const cardAvailable = !gifted ? (await cardEligibility(lead.leadId)).ok : false;
 
+  // Handover 78: the one place a client pays and sends proof, offered
+  // whenever something is owed, card or not. Never a WhatsApp screenshot.
+  const payUrl = !gifted && includeBankDetails && body.selectedPlan !== "free" ? cardPayUrl(lead.leadId) : null;
+
   // A code that took part of the price off: the client is told, and
   // emailed, the discounted amount the row now carries, not the list price.
   let amountDue: string | null = null;
@@ -370,7 +376,7 @@ export async function POST(request: Request) {
       sessionId: body.sessionId,
       showBankDetails: includeBankDetails,
       international: Boolean(body.pricingRegion && body.pricingRegion !== "PK"),
-      cardPayUrl: cardAvailable ? cardPayUrl(lead.leadId) : null,
+      payUrl,
       leadId: lead.leadId,
     });
     if (!emailResult.ok) {
@@ -391,6 +397,7 @@ export async function POST(request: Request) {
       isGifted: gifted,
       amountDue,
       cardAvailable,
+      payUrl,
     },
   });
 }

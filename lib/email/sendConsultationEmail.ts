@@ -5,6 +5,7 @@ import { formatSlotFor } from "@/lib/consultation/format";
 import { logClientEmail } from "@/lib/email/logClientEmail";
 import { escapeHtml, getResendConfig } from "@/lib/email/resendClient";
 import { getWhatsAppChatLink } from "@/lib/funnel/whatsapp";
+import { trackedJoinUrl } from "@/lib/consultation/joinLink";
 
 /**
  * Consultation emails — HANDOVER-50 §6–7.
@@ -38,9 +39,9 @@ const LOG_KIND = {
 } as const;
 
 export type ConsultationEmail =
-  | (Base & { kind: "confirmed"; startsAt: string; joinUrl: string | null; password?: string | null; minutes: number; guidelinesMarkdown: string; practitionerName: string })
+  | (Base & { kind: "confirmed"; startsAt: string; joinUrl: string | null; appointmentId?: string; password?: string | null; minutes: number; guidelinesMarkdown: string; practitionerName: string })
   | (Base & { kind: "repick" | "no_time"; pickUrl: string })
-  | (Base & { kind: "reminder"; when: "24h" | "1h"; startsAt: string; joinUrl: string | null; guidelinesMarkdown: string; practitionerName: string })
+  | (Base & { kind: "reminder"; when: "24h" | "1h"; startsAt: string; joinUrl: string | null; appointmentId?: string; guidelinesMarkdown: string; practitionerName: string })
   | (Base & { kind: "feedback"; startsAt: string; practitionerName: string; feedbackUrl: string });
 
 const BRAND = "#662d91";
@@ -139,8 +140,14 @@ function compose(e: ConsultationEmail): { subject: string; html: string; text: s
 }
 
 export async function sendConsultationEmail(
-  email: ConsultationEmail,
+  input: ConsultationEmail,
 ): Promise<{ ok: true } | { ok: false; message: string }> {
+  // Handover 78: the client is sent our tracked /j/ link, which records the
+  // join and forwards to the room, never RingCentral's raw URL.
+  const email: ConsultationEmail =
+    (input.kind === "confirmed" || input.kind === "reminder") && input.joinUrl && input.appointmentId
+      ? { ...input, joinUrl: trackedJoinUrl(input.appointmentId, "client") }
+      : input;
   const config = getResendConfig();
   if (!config) return { ok: false, message: "Email is not configured." };
   const to = email.toEmail?.trim();

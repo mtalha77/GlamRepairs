@@ -38,6 +38,9 @@ export type StudioAppointment = {
   notes: string | null;
   reminder24hAt: string | null;
   reminder1hAt: string | null;
+  /** Handover 78: first open of the tracked /j/ link inside the call window. */
+  clientJoinedAt: string | null;
+  practitionerJoinedAt: string | null;
   /** Worked out on the server, at render time. */
   ended: boolean;
   hasNote: boolean;
@@ -115,7 +118,7 @@ export async function loadConsultationAdmin(scope?: { practitionerId: string }):
     supabase
       .from("appointments")
       .select(
-        "id, practitioner_id, lead_id, starts_at, ends_at, status, join_url, provider_ref, notes, reminder_24h_at, reminder_1h_at",
+        "id, practitioner_id, lead_id, starts_at, ends_at, status, join_url, provider_ref, notes, reminder_24h_at, reminder_1h_at, client_joined_at, practitioner_joined_at",
       )
       .eq("status", "scheduled")
       .eq(scope ? "practitioner_id" : "status", scope ? scope.practitionerId : "scheduled")
@@ -233,6 +236,8 @@ export async function loadConsultationAdmin(scope?: { practitionerId: string }):
         notes: a.notes,
         reminder24hAt: a.reminder_24h_at,
         reminder1hAt: a.reminder_1h_at,
+        clientJoinedAt: a.client_joined_at ?? null,
+        practitionerJoinedAt: a.practitioner_joined_at ?? null,
         ended: new Date(a.ends_at).getTime() < now.getTime(),
         hasNote: noted.has(a.id),
       };

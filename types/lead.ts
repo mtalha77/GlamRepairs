@@ -62,6 +62,8 @@ export type LeadSubmitSuccess = {
     amountDue: string | null;
     /** Card payment through Safepay is available for this lead (31 October 2026). */
     cardAvailable: boolean;
+    /** Signed /pay page (card, bank details, proof upload), when payment is due. Handover 78. */
+    payUrl?: string | null;
   };
 };
 
