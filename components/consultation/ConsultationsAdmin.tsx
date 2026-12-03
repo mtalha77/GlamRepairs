@@ -20,6 +20,10 @@ import {
 import { formatDay, formatSlot, formatTime, TZ_LABEL } from "@/lib/consultation/format";
 import { timezoneLabel } from "@/lib/countries/timezones";
 
+function formatJoin(iso: string) {
+  return new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" });
+}
+
 /**
  * Studio → Consultations — HANDOVER-50 §3.
  *
@@ -487,7 +491,12 @@ function AppointmentRow({
         ) : null}
         {a.notes ? <p className="mt-1 text-brand-gray">{a.notes}</p> : null}
         <p className="mt-1 text-xs text-brand-gray">
-          Reminders: 24 hours {a.reminder24hAt ? "sent" : "not sent"} · 1 hour {a.reminder1hAt ? "sent" : "not sent"}
+          Reminder (24 hours, both sides): {a.reminder24hAt ? "sent" : "not sent"}
+        </p>
+        {/* Handover 78: whether it happened, from the tracked join link. */}
+        <p className="mt-1 text-xs text-brand-gray">
+          Joined: client {a.clientJoinedAt ? formatJoin(a.clientJoinedAt) : "not yet"} · practitioner{" "}
+          {a.practitionerJoinedAt ? formatJoin(a.practitionerJoinedAt) : "not yet"}
         </p>
         <p className="mt-2">
           <a

@@ -137,8 +137,8 @@ export const FAQS: Faq[] = [
     tags: ["home", "pricing", "contact"],
     a:
       "By bank transfer. After you complete the assessment we show you the " +
-      "account details, and you send the payment " +
-      "screenshot on WhatsApp. We confirm it and your assessment begins.",
+      "account details, and you upload the payment screenshot on your " +
+      "payment page. We confirm it and your assessment begins.",
   },
   {
     id: "how-long",

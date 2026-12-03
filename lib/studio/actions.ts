@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { sendStudioCustomerEmail } from "@/lib/email/sendStudioCustomerEmail";
 import { sendStudioInviteEmail } from "@/lib/email/sendStudioInviteEmail";
 import { sendStudioReportEmail } from "@/lib/email/sendStudioReportEmail";
+import { reportUrl } from "@/lib/clients/reportLink";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { resolvePricingRegion, priceForPlan } from "@/lib/pricing/regions";
@@ -63,6 +64,7 @@ import { sendPaymentConfirmedEmail } from "@/lib/clients/paymentConfirmed";
 import { discardNewAuthUser } from "@/lib/studio/discardNewAuthUser";
 import { issueWelcomeLink, spendWelcomeLink } from "@/lib/studio/welcomeLinks";
 import { confirmLeadPayment } from "@/lib/payments/confirmLeadPayment";
+import { markProofsVerified } from "@/lib/payments/proof";
 
 function getAppUrl() {
   return process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") || "";
@@ -591,6 +593,8 @@ export async function verifyCustomerPaymentAction(formData: FormData) {
   if (!result.ok) {
     redirect(`/studio/customers/${id}?error=save`);
   }
+  // Handover 78: the screenshots uploaded on /pay become the evidence.
+  await markProofsVerified(id, member.userId);
   const booking = result.booking;
 
   revalidatePath(`/studio/customers/${id}`);
@@ -826,36 +830,31 @@ export async function sendCustomerReportAction(formData: FormData) {
    * outstanding, so it can go out with the retry rather than being lost.
    */
   let issuedGiftCode: string | null = null;
-  let issuedGiftExpiry: string | null = null;
   const giftResult = await issueGiftCodeForLead({
     leadId,
     issuedByUserId: user.id,
   });
   if (giftResult.ok) {
     issuedGiftCode = giftResult.code;
-    issuedGiftExpiry = giftResult.expiresAt;
   } else if (giftResult.refusal === "error") {
     console.error("[sendCustomerReportAction] gift", giftResult.message);
   }
 
-  const emailResult = await sendStudioReportEmail({
-    toEmail,
-    customerName: customer.fullName,
-    pdf,
-    fileName,
-    giftCode: issuedGiftCode,
-    giftExpiresAt: issuedGiftExpiry,
-  });
-
-  if (!emailResult.ok) {
-    redirect(
-      `/studio/customers/${leadId}?error=report&message=${encodeURIComponent(emailResult.message)}`,
-    );
-  }
-
+  /*
+   * Handover 78: the report goes as a signed link that opens in the
+   * browser, never as an attachment. The PDF above is still built, as a
+   * pre-flight check that the "Save as PDF" button on the report page will
+   * work. Order: save the report unsent, email the link to it, then stamp
+   * it sent. If the email fails, the saved row is removed again, so nothing
+   * is left that the client was never told about.
+   */
+  void fileName;
+  void pdf;
   const sentAt = new Date().toISOString();
   const supabase = await createServerSupabaseClient();
-  const { error: insertError } = await supabase.from("studio_reports").insert({
+  const { data: saved, error: insertError } = await supabase
+    .from("studio_reports")
+    .insert({
     lead_id: leadId,
     created_by: user.id,
     author_name: authorName,
@@ -875,20 +874,47 @@ export async function sendCustomerReportAction(formData: FormData) {
     // authorship signals and was going unwritten; the checklist is exactly
     // the signal it was added for.
     photos_viewed: photosOpened,
-    sent_at: sentAt,
-    resend_id: emailResult.resendId,
+    // Handover 78: saved unsent first, so the email can link to it. Drafts
+    // never open from a link (sentReportById requires sent_at).
+    sent_at: null,
+  })
+    .select("id")
+    .single();
+
+  if (insertError || !saved) {
+    console.error("[sendCustomerReportAction] insert", insertError?.message);
+    redirect(
+      `/studio/customers/${leadId}?error=report&message=${encodeURIComponent("Could not save the report.")}`,
+    );
+  }
+
+  const link = reportUrl(saved.id);
+  const emailResult = await sendStudioReportEmail({
+    toEmail,
+    customerName: customer.fullName,
+    reportUrl: link,
+    authorName,
   });
 
-  if (insertError) {
-    console.error("[sendCustomerReportAction] insert", insertError.message);
+  if (!emailResult.ok) {
+    await createAdminSupabaseClient().from("studio_reports").delete().eq("id", saved.id).is("sent_at", null);
+    redirect(
+      `/studio/customers/${leadId}?error=report&message=${encodeURIComponent(emailResult.message)}`,
+    );
   }
+
+  await createAdminSupabaseClient()
+    .from("studio_reports")
+    .update({ sent_at: sentAt, resend_id: emailResult.resendId })
+    .eq("id", saved.id);
 
   await supabase.from("studio_emails").insert({
     lead_id: leadId,
     sent_by: user.id,
     to_email: toEmail,
-    subject: "Your skin guidance report | GlamRepairs",
-    body: "Personalized skin guidance report attached as a PDF.",
+    subject: emailResult.subject,
+    // The signed link is a credential, so the record keeps the wording only.
+    body: emailResult.text.split(link).join("[report link]"),
     resend_id: emailResult.resendId,
   });
 

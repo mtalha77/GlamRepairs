@@ -5,20 +5,12 @@ import PayByCardButton from "@/components/payments/PayByCardButton";
 import { trackMeta } from "@/lib/analytics/meta";
 import { useFunnelStore } from "@/lib/funnel/useFunnelStore";
 import { leadDisplayRef } from "@/lib/leads/displayRef";
-import { buildScreenshotPrefill } from "@/lib/leads/paymentDetails";
-import { getWhatsAppChatLink } from "@/lib/funnel/whatsapp";
 import {
   formatRegionPrice,
   type FunnelPlanId,
   type PricingRegion,
 } from "@/lib/pricing/regions";
-import { PAYMENT } from "@/lib/seo/site";
-
-const PLAN_NAMES: Record<FunnelPlanId, string> = {
-  free: "Free",
-  clarity: "Clarity",
-  transform: "Transform",
-};
+import { BUSINESS, PAYMENT } from "@/lib/seo/site";
 
 function isPlanId(value: unknown): value is FunnelPlanId {
   return value === "free" || value === "clarity" || value === "transform";
@@ -162,19 +154,29 @@ export default function PaymentDetails({ region }: { region: PricingRegion }) {
         </p>
       </div>
     ) : null;
-  const planName = planId ? PLAN_NAMES[planId] : null;
 
   /*
    * Talha, 29 October 2026: outside Pakistan the price is in the client's
    * own currency and payment is by international bank transfer. The
    * Pakistani account details are not printed for that case: the client
-   * messages us and we send the details that suit their transfer.
+   * asks and we send the details that suit their transfer.
+   *
+   * Handover 78 (3 December 2026): asked by email, not WhatsApp, and the
+   * screenshot is uploaded on the signed /pay page.
    */
+  const payUrl = paymentOutcome?.payUrl ?? null;
+  const uploadLink = payUrl ? (
+    <a
+      href={payUrl}
+      className="subscribe-fill-btn min-h-12 mt-4 block w-full rounded-full bg-brand-light px-6 py-3 text-center text-xs font-normal uppercase tracking-[0.08em] text-white sm:py-3.5 sm:text-sm"
+    >
+      Upload payment screenshot
+    </a>
+  ) : null;
   if (region.code !== "PK") {
-    const ask = getWhatsAppChatLink(
-      `Hi, I would like to pay ${amount ?? "for my assessment"} by international bank transfer.` +
-        (reference ? ` My reference is ${reference}.` : ""),
-    );
+    const ask =
+      `mailto:${BUSINESS.email}?subject=${encodeURIComponent(`Transfer details${reference ? ` for ${reference}` : ""}`)}` +
+      `&body=${encodeURIComponent(`Hi, I would like to pay ${amount ?? "for my assessment"} by international bank transfer.${reference ? ` My reference is ${reference}.` : ""}`)}`;
     return (
       <section className="mt-6 rounded-2xl border-2 border-brand-light/70 bg-white px-4 py-4 text-left shadow-sm sm:mt-7 sm:px-5 sm:py-5">
         <h2 className="font-serif text-lg text-brand-primary sm:text-xl">
@@ -191,7 +193,7 @@ export default function PaymentDetails({ region }: { region: PricingRegion }) {
             <>Payment from outside Pakistan is by international bank transfer.</>
           )}{" "}
           {/* Talha, 30 October 2026: no mention of bank charges or fees to clients. */}
-          Message us on WhatsApp and we will send the account details.
+          Email us and we will send the account details. Once you have paid, upload the screenshot.
         </p>
         {reference ? (
           <div className="mt-4 rounded-xl border border-brand-light/60 bg-brand-light/10 px-3.5 py-3">
@@ -204,21 +206,17 @@ export default function PaymentDetails({ region }: { region: PricingRegion }) {
         ) : null}
         <a
           href={ask}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="subscribe-fill-btn min-h-12 mt-4 block w-full rounded-full bg-brand-light px-6 py-3 text-center text-xs font-normal uppercase tracking-[0.08em] text-white sm:py-3.5 sm:text-sm"
+          className="min-h-12 mt-4 block w-full rounded-full border border-brand-primary px-6 py-3 text-center text-xs font-normal uppercase tracking-[0.08em] text-brand-primary sm:py-3.5 sm:text-sm"
         >
-          Ask for transfer details on WhatsApp
+          Email us for transfer details
         </a>
+        {uploadLink}
         <p className="mt-3 text-xs leading-relaxed text-brand-gray sm:text-[0.8125rem]">
           Once your payment arrives, your assessment is written and sent within 24 hours.
         </p>
       </section>
     );
   }
-  const whatsappHref = getWhatsAppChatLink(
-    buildScreenshotPrefill({ amount, reference, planName }),
-  );
 
   return (
     <section className="mt-6 rounded-2xl border-2 border-brand-light/70 bg-white px-4 py-4 text-left shadow-sm sm:mt-7 sm:px-5 sm:py-5">
@@ -238,13 +236,12 @@ export default function PaymentDetails({ region }: { region: PricingRegion }) {
         {amount ? (
           <>
             Transfer <strong className="font-semibold">{amount}</strong> to the
-            account below, then send us the screenshot on WhatsApp so we can
-            confirm it.
+            account below, then upload the screenshot so we can confirm it.
           </>
         ) : (
           <>
-            Transfer your plan amount to the account below, then send us the
-            screenshot on WhatsApp so we can confirm it.
+            Transfer your plan amount to the account below, then upload the
+            screenshot so we can confirm it.
           </>
         )}
       </p>
@@ -286,14 +283,11 @@ export default function PaymentDetails({ region }: { region: PricingRegion }) {
         </div>
       ) : null}
 
-      <a
-        href={whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="subscribe-fill-btn min-h-12 mt-4 block w-full rounded-full bg-brand-light px-6 py-3 text-center text-xs font-normal uppercase tracking-[0.08em] text-white sm:py-3.5 sm:text-sm"
-      >
-        Send payment screenshot on WhatsApp
-      </a>
+      {uploadLink ?? (
+        <p className="mt-4 text-sm leading-relaxed text-brand-ink">
+          Reply to your confirmation email with the screenshot and we will confirm it.
+        </p>
+      )}
 
       <p className="mt-3 text-xs leading-relaxed text-brand-gray sm:text-[0.8125rem]">
         We confirm payments within {PAYMENT.confirmationWindow}. Once

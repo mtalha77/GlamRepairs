@@ -142,10 +142,10 @@ export async function runPractitionerNotices(): Promise<PractitionerNoticeRun> {
     .limit(25);
   for (const a of unannounced ?? []) if (await notifyPractitionerOfBooking(a.id)) run.booked++;
 
-  // Reminders, on the same windows as the client's.
+  // ONE reminder, 24 hours before, on the same window as the client's
+  // (Handover 78). The 1 hour track is retired.
   const windows = [
-    { when: "24h" as const, column: "practitioner_reminder_24h_at" as const, from: now + 3 * HOUR, to: now + 25 * HOUR },
-    { when: "1h" as const, column: "practitioner_reminder_1h_at" as const, from: now, to: now + 90 * 60_000 },
+    { when: "24h" as const, column: "practitioner_reminder_24h_at" as const, from: now, to: now + 25 * HOUR },
   ];
   for (const w of windows) {
     const { data: due } = await admin
@@ -155,6 +155,8 @@ export async function runPractitionerNotices(): Promise<PractitionerNoticeRun> {
       .is(w.column, null)
       .gt("starts_at", new Date(w.from).toISOString())
       .lte("starts_at", new Date(w.to).toISOString())
+      // Booked in the last 2 hours: the booking notice has just arrived.
+      .lt("created_at", new Date(now - 2 * HOUR).toISOString())
       .limit(50);
     for (const a of due ?? []) {
       const { data: claimed } = await admin

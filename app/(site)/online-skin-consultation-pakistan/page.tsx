@@ -144,7 +144,7 @@ export default async function PakistanServicePage() {
           <h2 className={H2}>How you pay</h2>
           <p className={`mt-3 ${P}`}>
             By bank transfer, after you submit your assessment. You are shown the account details and your reference, then
-            send us the transfer screenshot on WhatsApp so we can confirm it.
+            upload the transfer screenshot on your payment page so we can confirm it.
           </p>
           <p className={`mt-3 ${P}`}>{PAYMENT.ownerDisclosure}</p>
         </section>

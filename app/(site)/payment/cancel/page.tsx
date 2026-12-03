@@ -49,7 +49,7 @@ export default async function PaymentCancelPage({ searchParams }: Props) {
     <PaymentShell title="No payment taken">
       <p>Nothing was charged and your assessment is saved. You can pay now, or come back to it later.</p>
       <PayByCardButton leadId={row.lead_id} s={signCardPay(row.lead_id)} label="Return to secure payment" />
-      <p className="text-sm text-brand-gray">You can also pay by bank transfer using the details in your confirmation email.</p>
+      <p className="text-sm text-brand-gray">You can also pay by bank transfer from the button in your confirmation email.</p>
     </PaymentShell>
   );
 }
