@@ -92,3 +92,4 @@ screenshots/
 *.pem
 *.local
 .npm/
+.env*
