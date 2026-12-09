@@ -129,7 +129,12 @@ type LeadFacts = {
   paymentStatus: string | null;
 };
 
-async function leadFacts(where: { sessionId?: string; leadId?: string }): Promise<LeadFacts | null> {
+async function leadFacts(where: {
+  sessionId?: string;
+  leadId?: string;
+  /** Client's current plan — the DB row may still be from an earlier step. */
+  planHint?: string | null;
+}): Promise<LeadFacts | null> {
   const supabase = createAdminSupabaseClient();
   let query = supabase
     .from("leads")
@@ -139,13 +144,16 @@ async function leadFacts(where: { sessionId?: string; leadId?: string }): Promis
   const { data } = await query.maybeSingle();
   if (!data) return null;
   // The lead's own flag is set by a trigger from the plan; the plan table
-  // is the fallback for a row written before that trigger existed.
+  // is the fallback for a row written before that trigger existed, and for
+  // the consent-step race where the picker sends transform before the
+  // progressive save has written selected_plan onto the lead.
   let includesVideoCall = Boolean(data.includes_video_call);
-  if (!includesVideoCall && data.selected_plan) {
+  const planKey = data.selected_plan || where.planHint || null;
+  if (!includesVideoCall && planKey) {
     const { data: plan } = await supabase
       .from("plan_settings")
       .select("includes_video_call")
-      .eq("plan_key", data.selected_plan)
+      .eq("plan_key", planKey)
       .maybeSingle();
     includesVideoCall = Boolean(plan?.includes_video_call);
   }
@@ -193,6 +201,11 @@ async function holdForLead(lead: LeadFacts, slotId: string): Promise<HoldResult>
  * Hold a slot for the funnel session. The lead row normally exists from the
  * first step (progress is saved as the client goes); if it does not yet,
  * the minimum is written now so the hold has something to belong to.
+ *
+ * Always sync `selectedPlan` from the picker before the eligibility check:
+ * the consent UI shows video times from the funnel store (Transform /
+ * Rs 3,000), but an earlier progress row may still have no plan — and the
+ * old path then returned "Your plan does not include a video consultation."
  */
 export async function holdForSession(input: {
   sessionId: string;
@@ -201,17 +214,17 @@ export async function holdForSession(input: {
   email?: string;
   selectedPlan?: string | null;
 }): Promise<HoldResult> {
-  let lead = await leadFacts({ sessionId: input.sessionId });
-  if (!lead) {
-    await saveFunnelProgress({
-      sessionId: input.sessionId,
-      fullName: input.fullName ?? "",
-      email: input.email ?? "",
-      phone: "",
-      selectedPlan: input.selectedPlan ?? null,
-    });
-    lead = await leadFacts({ sessionId: input.sessionId });
-  }
+  await saveFunnelProgress({
+    sessionId: input.sessionId,
+    fullName: input.fullName ?? "",
+    email: input.email ?? "",
+    phone: "",
+    selectedPlan: input.selectedPlan ?? null,
+  });
+  const lead = await leadFacts({
+    sessionId: input.sessionId,
+    planHint: input.selectedPlan ?? null,
+  });
   if (!lead) return { ok: false, reason: "no_lead", message: "Please go back a step and try again." };
   return holdForLead(lead, input.slotId);
 }
