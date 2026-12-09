@@ -103,6 +103,10 @@ export default function PaymentDetails({ region }: { region: PricingRegion }) {
    * pay. Keying on the outcome fixes both directions at once.
    */
   const paymentOutcome = useFunnelStore((state) => state.paymentOutcome);
+  // Re-check the server: submit-time `cardAvailable` is frozen in
+  // localStorage, so turning Safepay on later left this page stuck on bank
+  // transfer only (including old refs like GR-2C96EB).
+  const [liveCardAvailable, setLiveCardAvailable] = useState<boolean | null>(null);
 
   const reference = leadDisplayRef(sessionId);
   const planId = isPlanId(selectedPlan) ? selectedPlan : null;
@@ -113,6 +117,24 @@ export default function PaymentDetails({ region }: { region: PricingRegion }) {
   useEffect(() => {
     if (due > 0) trackMeta("InitiateCheckout", { value: due, currency: region.currency });
   }, [due, region.currency]);
+
+  useEffect(() => {
+    if (!sessionId || paymentOutcome?.isGifted) return;
+    let cancelled = false;
+    fetch(`/api/payments/card-available?sessionId=${encodeURIComponent(sessionId)}`)
+      .then((res) => res.json())
+      .then((data: { cardAvailable?: boolean }) => {
+        if (!cancelled) setLiveCardAvailable(Boolean(data.cardAvailable));
+      })
+      .catch(() => {
+        if (!cancelled) setLiveCardAvailable(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [sessionId, paymentOutcome?.isGifted]);
+
+  const cardAvailable = liveCardAvailable ?? Boolean(paymentOutcome?.cardAvailable);
 
   // The free plan is never paid for, so the whole block would be nonsense.
   if (planId === "free") return null;
@@ -143,7 +165,7 @@ export default function PaymentDetails({ region }: { region: PricingRegion }) {
   // 31 October 2026: card payment through Safepay, offered first when the
   // server says it is available for this lead. Bank transfer stays below.
   const cardOption =
-    paymentOutcome?.cardAvailable && sessionId ? (
+    cardAvailable && sessionId ? (
       <div className="mt-4 rounded-xl border border-brand-primary/25 bg-brand-purple-soft/60 px-3.5 py-3.5">
         <PayByCardButton sessionId={sessionId} label={amount ? `Pay ${amount} by card` : "Pay by card"} />
         <p className="mt-2 text-center text-xs leading-relaxed text-brand-gray">
