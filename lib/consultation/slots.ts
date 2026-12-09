@@ -143,19 +143,19 @@ async function leadFacts(where: {
   query = where.leadId ? query.eq("id", where.leadId) : query.eq("session_id", where.sessionId ?? "");
   const { data } = await query.maybeSingle();
   if (!data) return null;
-  // The lead's own flag is set by a trigger from the plan; the plan table
-  // is the fallback for a row written before that trigger existed, and for
-  // the consent-step race where the picker sends transform before the
-  // progressive save has written selected_plan onto the lead.
+  // Consent picker sends the plan from the funnel store (e.g. transform /
+  // Rs 3,000). That must win over a stale lead row (null, free, or an older
+  // plan) — otherwise hold returns "Your plan does not include a video
+  // consultation" while the UI still shows Transform slots.
+  const planKey = where.planHint || data.selected_plan || null;
   let includesVideoCall = Boolean(data.includes_video_call);
-  const planKey = data.selected_plan || where.planHint || null;
-  if (!includesVideoCall && planKey) {
+  if (planKey) {
     const { data: plan } = await supabase
       .from("plan_settings")
       .select("includes_video_call")
       .eq("plan_key", planKey)
       .maybeSingle();
-    includesVideoCall = Boolean(plan?.includes_video_call);
+    if (plan) includesVideoCall = Boolean(plan.includes_video_call);
   }
   return {
     id: data.id,
@@ -214,6 +214,9 @@ export async function holdForSession(input: {
   email?: string;
   selectedPlan?: string | null;
 }): Promise<HoldResult> {
+  // Progressive save no-ops once funnel_complete is true; eligibility still
+  // uses planHint below so a completed session can re-hold after picking
+  // Transform again.
   await saveFunnelProgress({
     sessionId: input.sessionId,
     fullName: input.fullName ?? "",
