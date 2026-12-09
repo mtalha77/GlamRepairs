@@ -142,9 +142,9 @@ export async function createSafepayCheckout(input: {
   const tbt = typeof passport.data === "string" ? passport.data : null;
   if (!tbt) throw new Error("Safepay did not return a checkout token.");
 
-  // Express Checkout docs require `metadata.source` on session create.
-  // Without it sandbox/live can reject the tracker and the client only sees
-  // "card payment could not be started" (checkout_not_created on our row).
+  // Express Checkout requires `metadata.source`. Only documented keys are
+  // allowed — sandbox rejects unknown ones (e.g. `lead_id` → 500 unsupported
+  // meta key). Our card_payments.id is already `order_id` / reference.
   const session = await call<{ data?: { tracker?: { token?: string } } }>(config, "/order/payments/v3/", {
     method: "POST",
     body: {
@@ -156,7 +156,6 @@ export async function createSafepayCheckout(input: {
       metadata: {
         source: "glamrepairs",
         order_id: input.reference,
-        lead_id: input.leadId,
       },
     },
   });
@@ -167,7 +166,7 @@ export async function createSafepayCheckout(input: {
   // Safepay builds; failure here must not block checkout.
   await call(config, `/order/payments/v3/${encodeURIComponent(tracker)}/metadata`, {
     method: "POST",
-    body: { data: { source: "glamrepairs", order_id: input.reference, lead_id: input.leadId } },
+    body: { data: { source: "glamrepairs", order_id: input.reference } },
   }).catch((err) => console.error("[safepay] metadata", (err as Error).message));
 
   const query = new URLSearchParams({

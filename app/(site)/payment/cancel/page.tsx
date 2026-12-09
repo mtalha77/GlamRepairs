@@ -4,6 +4,7 @@ import PayByCardButton from "@/components/payments/PayByCardButton";
 import PaymentShell from "@/components/payments/PaymentShell";
 import {
   cardPaymentById,
+  cleanReturnParam,
   markCardPaymentCancelled,
   signCardPay,
   verifyReturnLink,
@@ -23,7 +24,9 @@ export const metadata: Metadata = { title: "Payment", robots: { index: false, fo
 type Props = { searchParams: Promise<{ p?: string; s?: string }> };
 
 export default async function PaymentCancelPage({ searchParams }: Props) {
-  const { p = "", s = "" } = await searchParams;
+  const raw = await searchParams;
+  const p = cleanReturnParam(raw.p);
+  const s = cleanReturnParam(raw.s);
   const row = /^[0-9a-f-]{36}$/.test(p) && verifyReturnLink(p, s) ? await cardPaymentById(p) : null;
   if (!row) {
     return (

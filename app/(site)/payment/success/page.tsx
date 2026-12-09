@@ -4,7 +4,13 @@ import Link from "next/link";
 import AutoRefresh from "@/components/payments/AutoRefresh";
 import PayByCardButton from "@/components/payments/PayByCardButton";
 import PaymentShell from "@/components/payments/PaymentShell";
-import { cardPaymentById, signCardPay, verifyReturnLink, viewCardPayment } from "@/lib/payments/cardCheckout";
+import {
+  cardPaymentById,
+  cleanReturnParam,
+  signCardPay,
+  verifyReturnLink,
+  viewCardPayment,
+} from "@/lib/payments/cardCheckout";
 
 /**
  * Where Safepay sends the client after paying: Handover 76 Part 5.3.
@@ -25,7 +31,10 @@ export const metadata: Metadata = { title: "Payment", robots: { index: false, fo
 type Props = { searchParams: Promise<{ p?: string; s?: string; tracker?: string }> };
 
 export default async function PaymentSuccessPage({ searchParams }: Props) {
-  const { p = "", s = "", tracker } = await searchParams;
+  const raw = await searchParams;
+  const p = cleanReturnParam(raw.p);
+  const s = cleanReturnParam(raw.s);
+  const tracker = cleanReturnParam(raw.tracker) || undefined;
   const row = /^[0-9a-f-]{36}$/.test(p) && verifyReturnLink(p, s) ? await cardPaymentById(p) : null;
   // The tracker Safepay appends must be this row's, or the link was edited.
   if (!row || (tracker && row.tracker && tracker !== row.tracker)) {

@@ -52,6 +52,16 @@ export function cardPayUrl(leadId: string): string {
 export const verifyCardPayLink = (leadId: string, s: string | null | undefined) => verify("card-pay", leadId, s);
 export const verifyReturnLink = (paymentId: string, s: string | null | undefined) => verify("card-return", paymentId, s);
 
+/**
+ * Safepay may append `?order_id=` / `?tracker=` onto our return URL using a
+ * second `?`, so the signature value becomes `sig?order_id=...`. Strip that
+ * junk before verifying (also covers older query-string return links).
+ */
+export function cleanReturnParam(value: string | null | undefined): string {
+  if (!value) return "";
+  return value.split("?")[0]?.split("&")[0] ?? "";
+}
+
 type LeadForPayment = {
   id: string;
   is_test: boolean | null;
@@ -128,15 +138,19 @@ export async function startCardCheckout(leadId: string): Promise<{ ok: true; url
     return { ok: false, reason: "error" };
   }
 
-  const signed = `p=${row.id}&s=${sign("card-return", row.id)}`;
+  // Path-based return URLs (not ?p=&s=): Safepay appends ?tracker= / ?order_id=
+  // with a second "?", which used to corrupt the signature query value and
+  // show "We could not find this payment" after a successful checkout.
+  const returnSig = sign("card-return", row.id);
+  const appUrl = getPublicAppUrl();
   try {
     const checkout = await createSafepayCheckout({
       reference: row.id,
       leadId,
       amountMinor: eligible.amountMinor,
       currency: eligible.currency,
-      redirectUrl: `${getPublicAppUrl()}/payment/success?${signed}`,
-      cancelUrl: `${getPublicAppUrl()}/payment/cancel?${signed}`,
+      redirectUrl: `${appUrl}/payment/success/${row.id}/${returnSig}`,
+      cancelUrl: `${appUrl}/payment/cancel/${row.id}/${returnSig}`,
     });
     await admin.from("card_payments").update({ tracker: checkout.tracker, updated_at: new Date().toISOString() }).eq("id", row.id);
     return { ok: true, url: checkout.url };
