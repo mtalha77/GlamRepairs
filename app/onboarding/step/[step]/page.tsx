@@ -153,21 +153,17 @@ export async function generateMetadata({ params }: StepPageProps): Promise<Metad
   const legacy = mapLegacyOnboardingStep(stepNumber);
   const metaStep = legacy ?? stepNumber;
 
-  const base =
+  // Every step, step 1 included, is noindex, follow through
+  // app/onboarding/step/layout.tsx (since 20 October 2026). Do not add a
+  // per-step robots here: the layout is the one source.
+  return (
     STEP_METADATA[metaStep] ?? {
       // Suffix-free for the same reason as the entries above — the
       // layout template adds "| GlamRepairs".
       title: `Step ${metaStep}`,
       description: "Complete your personalized skin guidance assessment.",
-    };
-  /*
-   * 14 December 2026 (Talha, after Handover 79): step 1 stays indexable,
-   * because the Google Business Profile's booking button lands there. Every
-   * later step is mid-form, means nothing out of context, and was turning up
-   * in search; noindex, follow. Keyed on the URL's own number, so a legacy
-   * step that maps elsewhere is still noindex.
-   */
-  return stepNumber === 1 ? base : { ...base, robots: { index: false, follow: true } };
+    }
+  );
 }
 
 export default async function OnboardingStepPage({ params }: StepPageProps) {
