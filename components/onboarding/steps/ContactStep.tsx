@@ -10,32 +10,7 @@ import { useFunnelStore } from "@/lib/funnel/useFunnelStore";
 import { useStepAnswer, useStepGate } from "@/lib/funnel/useStepAnswer";
 
 /**
- * Step 1 — name, WhatsApp number, email. Collected once, before any question.
- *
- * ── Why this moved to the front ──────────────────────────────────────────
- * The three real abandoned leads stopped at steps 8, 17 and 19. Contact
- * details were asked at step 14, so the one who left at step 8 is
- * unreachable — there is nothing to email and nothing to call. A recovery
- * system that only has details for people who got two-thirds of the way
- * through cannot recover the third who did not.
- *
- * Talha's call, and it is the right one for a business whose delivery
- * channel *is* WhatsApp: the number is not marketing data here, it is the
- * address the assessment gets sent to. The framing below says exactly that,
- * because a bare mandatory phone field on a first screen reads as a toll
- * gate, and the same field explained as "where your report goes" reads as
- * the form doing its job.
- *
- * ⚠️ Known cost, accepted deliberately: asking before the user has invested
- * anything is the highest-friction placement there is, and it will reduce
- * *starts*. The trade is fewer starts against every start being reachable.
- * With three leads of data that is a judgement call, not a measurement —
- * `funnel_step` now records where people stop, so it becomes measurable.
- *
- * ── One-time collection ──────────────────────────────────────────────────
- * AboutYouStep (step 14) no longer asks for name or email. Asking twice
- * makes a long form feel longer and invites two different spellings of the
- * same address into one record.
+ * Step 15 — name, phone number, email. Collected once (About You is step 1).
  */
 
 const inputClassName =

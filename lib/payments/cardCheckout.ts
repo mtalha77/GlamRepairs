@@ -149,8 +149,10 @@ export async function startCardCheckout(leadId: string): Promise<{ ok: true; url
       leadId,
       amountMinor: eligible.amountMinor,
       currency: eligible.currency,
-      redirectUrl: `${appUrl}/payment/success/${row.id}/${returnSig}`,
-      cancelUrl: `${appUrl}/payment/cancel/${row.id}/${returnSig}`,
+      // Query return (not path /:p/:s): path segments 404'd when the URL was
+      // split. cleanReturnParam strips Safepay's second "?order_id=" junk from s.
+      redirectUrl: `${appUrl}/onboarding/payment/return?result=success&p=${row.id}&s=${returnSig}`,
+      cancelUrl: `${appUrl}/onboarding/payment/return?result=cancel&p=${row.id}&s=${returnSig}`,
     });
     await admin.from("card_payments").update({ tracker: checkout.tracker, updated_at: new Date().toISOString() }).eq("id", row.id);
     return { ok: true, url: checkout.url };

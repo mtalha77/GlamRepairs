@@ -1,13 +1,9 @@
 import NotAloneStep from "@/components/booking/steps/NotAloneStep";
 import DailyRoutineStep from "@/components/booking/steps/DailyRoutineStep";
 import EventDateStep from "@/components/booking/steps/EventDateStep";
-import GlamImproveGoalsStep from "@/components/booking/steps/GlamImproveGoalsStep";
 import ImproveAreasStep from "@/components/booking/steps/ImproveAreasStep";
-import IngredientsFitStep from "@/components/booking/steps/IngredientsFitStep";
-import LocationStep from "@/components/booking/steps/LocationStep";
 import SkinConditionWorseningStep from "@/components/booking/steps/SkinConditionWorseningStep";
 import SkinResultsTimelineStep from "@/components/booking/steps/SkinResultsTimelineStep";
-import SkincareJourneyFeelStep from "@/components/booking/steps/SkincareJourneyFeelStep";
 import SkincareProductsStep from "@/components/booking/steps/SkincareProductsStep";
 import SkinToneStep from "@/components/booking/steps/SkinToneStep";
 import SkinTypeStep from "@/components/booking/steps/SkinTypeStep";
@@ -15,7 +11,6 @@ import SpecialEventStep from "@/components/booking/steps/SpecialEventStep";
 import TreatmentFitStep from "@/components/booking/steps/TreatmentFitStep";
 import AboutYouStep from "@/components/onboarding/steps/AboutYouStep";
 import ConcernDurationStep from "@/components/onboarding/steps/ConcernDurationStep";
-import ContactStep from "@/components/onboarding/steps/ContactStep";
 import LifestyleStep from "@/components/onboarding/steps/LifestyleStep";
 import PrimaryConcernStep from "@/components/onboarding/steps/PrimaryConcernStep";
 import ProgramIntroContent from "@/components/onboarding/ProgramIntroContent";
@@ -41,16 +36,15 @@ function StepPlaceholder({ stepNumber }: { stepNumber: number }) {
 }
 
 /**
- * Single funnel — URL step N === progress N/26.
+ * Single funnel — URL step N === progress N/20.
  *
- * Steps 2 and 22 (plan selection, early and confirmation) and 26 (consent)
- * are rendered by the step page rather than here, because they need the
- * pricing region resolved server-side.
+ * Steps 2 (plan) and 20 (consent) are rendered by the step page rather
+ * than here, because they need the pricing region resolved server-side.
  */
 export default function OnboardingStepContent({ stepNumber }: StepContentProps) {
   switch (stepNumber) {
     case 1:
-      return <ContactStep />;
+      return <AboutYouStep />;
     case 3:
       return <ProgramIntroContent />;
     case 4:
@@ -72,28 +66,18 @@ export default function OnboardingStepContent({ stepNumber }: StepContentProps) 
     case 12:
       return <TreatmentFitStep />;
     case 13:
-      return <LocationStep />;
-    case 14:
-      return <IngredientsFitStep />;
-    case 15:
-      return <AboutYouStep />;
-    case 16:
       return <LifestyleStep />;
-    case 17:
-      return <GlamImproveGoalsStep />;
-    case 18:
-      return <SkincareJourneyFeelStep />;
-    case 19:
+    case 14:
       return <SkinConditionWorseningStep />;
-    case 20:
+    case 15:
       return <SpecialEventStep />;
-    case 21:
+    case 16:
       return <EventDateStep />;
-    case 23:
+    case 17:
       return <UploadInstructionStep />;
-    case 24:
+    case 18:
       return <UploadPhotosStep />;
-    case 25:
+    case 19:
       return <SkinResultsTimelineStep />;
     default:
       return <StepPlaceholder stepNumber={stepNumber} />;

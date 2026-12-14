@@ -71,11 +71,11 @@ const REASON_COPY: Record<
   },
   rate_limited: {
     tone: "bad",
-    text: "Too many tries. Wait a few minutes, or send us the code on WhatsApp and we'll apply it for you.",
+    text: "Too many tries. Wait a few minutes, or email us the code and we'll apply it for you.",
   },
   error: {
     tone: "bad",
-    text: "We couldn't check that just now. Try again, or carry on and tell us on WhatsApp.",
+    text: "We couldn't check that just now. Try again, or carry on and tell us by email.",
   },
 };
 

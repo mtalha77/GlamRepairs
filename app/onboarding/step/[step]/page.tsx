@@ -38,7 +38,8 @@ const TOTAL_STEPS = ONBOARDING_TOTAL_STEPS;
 const STEP_METADATA: Record<number, Metadata> = {
   1: {
     title: "Welcome",
-    description: "Start your personalized skin guidance assessment.",
+    description:
+      "Share your details, age, gender, and city to start your skin assessment.",
   },
   2: {
     title: "Choose Your Plan",
@@ -86,58 +87,34 @@ const STEP_METADATA: Record<number, Metadata> = {
     description: "See how well your personalized skincare program matches your skin profile.",
   },
   13: {
-    title: "Location",
-    description: "Share your location so we can tailor recommendations to your climate.",
-  },
-  14: {
-    title: "Ingredients Fit",
-    description: "See how well your skincare program matches your goals.",
-  },
-  15: {
-    title: "About You",
-    description: "Share a few basics to personalize your skin guidance report.",
-  },
-  16: {
     title: "Lifestyle",
     description: "Share sleep, water, stress, and diet habits that affect your skin.",
   },
-  17: {
-    title: "Improvement Goals",
-    description: "Select what you hope Glam repair will help you improve.",
-  },
-  18: {
-    title: "Skincare Journey Feelings",
-    description: "Select how you want to feel during your glam skincare journey.",
-  },
-  19: {
+  14: {
     title: "Skin Condition Trend",
     description: "See how skin condition can worsen without glam.",
   },
-  20: {
+  15: {
     title: "Special Event",
     description: "Select if you have a special event coming up.",
   },
-  21: {
+  16: {
     title: "Event Date",
     description: "Tell us when your special event is.",
   },
-  22: {
-    title: "Plan Selection",
-    description: "Confirm your plan to continue.",
-  },
-  23: {
+  17: {
     title: "Photo Guide",
     description: "Learn how to take clear photos for an accurate skin assessment.",
   },
-  24: {
+  18: {
     title: "Photo Upload",
     description: "Upload front face and concern area photos in clear, natural light.",
   },
-  25: {
+  19: {
     title: "Skin Results Timeline",
     description: "See when most users notice skin improvements.",
   },
-  26: {
+  20: {
     title: "Consent and Trust",
     description: "Review and agree to our privacy and photo usage terms.",
   },
@@ -192,7 +169,7 @@ export default async function OnboardingStepPage({ params }: StepPageProps) {
       : "/";
 
   const nextLabel =
-    stepNumber === 12 || stepNumber === 14 || stepNumber === 19
+    stepNumber === 12 || stepNumber === 14
       ? "Let's make it 100%"
       : stepNumber === ONBOARDING_FORM.welcome
         ? "Get My Skin Assessment →"
@@ -203,11 +180,8 @@ export default async function OnboardingStepPage({ params }: StepPageProps) {
   // HOTFIX-7 §1: resolved fresh per request (getServerPricingRegion() reads
   // cookies()/headers(), which is what keeps this route dynamic instead of
   // caching one visitor's currency for everyone — see PricingSection.tsx).
-  // Only these two steps show a price, so only these two pay for the lookup.
-  if (
-    stepNumber === ONBOARDING_FORM.earlyPlanSelection ||
-    stepNumber === ONBOARDING_FORM.planSelection
-  ) {
+  // Only the early plan step shows a price, so only it pays for the lookup.
+  if (stepNumber === ONBOARDING_FORM.earlyPlanSelection) {
     const [region, regions] = await Promise.all([
       getServerPricingRegion(),
       listActivePricingRegions(),
@@ -263,10 +237,7 @@ export default async function OnboardingStepPage({ params }: StepPageProps) {
     );
   }
 
-  // Step 1 used to be a pure welcome screen with nothing to fill in, so its
-  // Next was ungated. It now collects name, number and email, so it must gate
-  // like any other input step — otherwise the whole point of moving contact
-  // capture to the front is bypassable with one click.
+  // Step 1 is About You (gated). Info-only steps below stay ungated.
   const isIntroInfo =
     stepNumber === ONBOARDING_FORM.program ||
     stepNumber === ONBOARDING_FORM.notAlone ||

@@ -1,5 +1,5 @@
 import { ChatIcon, PhoneIcon } from "@/components/ui/ContactIcons";
-import { SITE } from "@/lib/seo/site";
+import { BUSINESS, SITE } from "@/lib/seo/site";
 
 /**
  * HOTFIX-9 §4 — help, at the point where people actually get stuck.
@@ -13,10 +13,6 @@ import { SITE } from "@/lib/seo/site";
  * HOTFIX-8 folded the old separate support number into SITE.phone — there
  * is one business number now, shared with the Google Business Profile.
  *
- * Both actions are one tap because in Pakistan plenty of people will prefer
- * WhatsApp to a call. The digits are not printed (Talha, 30 October 2026):
- * the links are the contact.
- *
  * Tone is deliberately "help is here if you want it", not "this step is
  * hard" — telling someone a step is difficult right before they attempt it
  * is its own kind of abandonment.
@@ -29,7 +25,7 @@ export default function UploadSupportNote() {
   return (
     <div className="mt-4 rounded-2xl border border-brand-border-light/60 bg-white px-3.5 py-3 text-center shadow-sm sm:mt-5 sm:px-4 sm:py-3.5">
       <p className="text-xs leading-relaxed text-brand-gray sm:text-[0.8125rem]">
-        Trouble uploading? Call or WhatsApp us and we&apos;ll help you get it done.
+        Trouble uploading? Call or email us and we&apos;ll help you get it done.
       </p>
       <div className="mt-2.5 flex items-center justify-center gap-2">
         <a
@@ -40,13 +36,11 @@ export default function UploadSupportNote() {
           Call
         </a>
         <a
-          href={`https://wa.me/${SITE.phone.digits}`}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={`mailto:${BUSINESS.email}`}
           className="inline-flex items-center gap-1.5 rounded-full border border-brand-border-light bg-white px-3.5 py-1.5 text-xs font-medium text-brand-primary transition-colors hover:border-brand-lavender sm:text-[0.8125rem]"
         >
           <ChatIcon className="h-3.5 w-3.5" />
-          WhatsApp
+          Email
         </a>
       </div>
     </div>

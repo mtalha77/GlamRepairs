@@ -19,9 +19,7 @@ import {
 import { deleteUnreferencedPhotos } from "@/lib/leads/deleteLeadPhotos";
 import { extendHoldOnSubmit } from "@/lib/consultation/slots";
 import { formatMoney } from "@/lib/pricing/money";
-import { cardEligibility, cardPayUrl } from "@/lib/payments/cardCheckout";
-// cardPayUrl is the signed /pay page: card when live, bank details and the
-// proof upload always (Handover 78).
+import { cardEligibility } from "@/lib/payments/cardCheckout";
 import { resolvePricingRegion } from "@/lib/pricing/regions";
 import { logSuppressedEmail } from "@/lib/testPortal/email";
 import { getTestSession, scopedSessionId } from "@/lib/testPortal/session";
@@ -359,9 +357,9 @@ export async function POST(request: Request) {
   // A test lead can only ever reach the Safepay sandbox (cardEligibility).
   const cardAvailable = !gifted ? (await cardEligibility(lead.leadId)).ok : false;
 
-  // Handover 78: the one place a client pays and sends proof, offered
-  // whenever something is owed, card or not. Never a WhatsApp screenshot.
-  const payUrl = !gifted && includeBankDetails && body.selectedPlan !== "free" ? cardPayUrl(lead.leadId) : null;
+  // Client payment is Safepay card only. No bank-transfer /pay link in email
+  // or on the completion screen.
+  const paymentDue = !gifted && includeBankDetails && body.selectedPlan !== "free";
 
   // A code that took part of the price off: the client is told, and
   // emailed, the discounted amount the row now carries, not the list price.
@@ -372,32 +370,36 @@ export async function POST(request: Request) {
     amountDue = formatMoney(Math.round(finalPrice * 10 ** region.minorUnits), region.currency, region.minorUnits, region.code);
   }
 
-  if (test) {
-    await logSuppressedEmail({
-      leadId: lead.leadId,
-      toEmail: body.email ?? "",
-      subject: `Your ${body.planName ?? "assessment"} plan is confirmed | GlamRepairs`,
-      kind: "welcome",
-      templateKey: "plan_thank_you",
-    });
-  } else if (isResendConfigured()) {
-    const emailResult = await sendPlanThankYouEmail({
-      fullName: body.fullName,
-      email: body.email,
-      planName: body.planName,
-      planPrice: amountDue ?? body.planPrice,
-      selectedPlan: body.selectedPlan,
-      sessionId: body.sessionId,
-      showBankDetails: includeBankDetails,
-      international: Boolean(body.pricingRegion && body.pricingRegion !== "PK"),
-      payUrl,
-      leadId: lead.leadId,
-    });
-    if (!emailResult.ok) {
-      console.error(
-        "[api/leads] Lead saved but thank-you email failed:",
-        emailResult.message,
-      );
+  // Thank-you email only when nothing is owed (free / gift). Paid plans
+  // get it after Safepay confirms payment (confirmLeadPayment).
+  if (!paymentDue) {
+    if (test) {
+      await logSuppressedEmail({
+        leadId: lead.leadId,
+        toEmail: body.email ?? "",
+        subject: `Your ${body.planName ?? "assessment"} plan is confirmed | GlamRepairs`,
+        kind: "welcome",
+        templateKey: "plan_thank_you",
+      });
+    } else if (isResendConfigured()) {
+      const emailResult = await sendPlanThankYouEmail({
+        fullName: body.fullName,
+        email: body.email,
+        planName: body.planName,
+        planPrice: amountDue ?? body.planPrice,
+        selectedPlan: body.selectedPlan,
+        sessionId: body.sessionId,
+        showBankDetails: false,
+        international: Boolean(body.pricingRegion && body.pricingRegion !== "PK"),
+        payUrl: null,
+        leadId: lead.leadId,
+      });
+      if (!emailResult.ok) {
+        console.error(
+          "[api/leads] Lead saved but thank-you email failed:",
+          emailResult.message,
+        );
+      }
     }
   }
 
@@ -407,11 +409,11 @@ export async function POST(request: Request) {
     imageUrl: imageUrls[0] ?? null,
     imageUrls,
     payment: {
-      showBankDetails: includeBankDetails,
+      showBankDetails: paymentDue,
       isGifted: gifted,
       amountDue,
       cardAvailable,
-      payUrl,
+      payUrl: null,
     },
   });
 }

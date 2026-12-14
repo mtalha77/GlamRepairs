@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import ThankYouStep from "@/components/onboarding/steps/ThankYouStep";
 import { renderMarkdown } from "@/lib/blog/markdown";
@@ -7,12 +8,10 @@ import { getPlanSettings } from "@/lib/plans/planSettings";
 import { getServerPricingRegion } from "@/lib/pricing/geo";
 import { getTestSession } from "@/lib/testPortal/session";
 
-// Suffix-free: the root layout template appends "| GlamRepairs", so the
-// old value rendered "Thank You | GlamRepairs | GlamRepairs" — the same
-// fault /pricing already documents and fixed for itself.
+// Suffix-free: the root layout template appends "| GlamRepairs".
 export const metadata: Metadata = {
-  title: "Thank You",
-  description: "Your skin assessment submission has been received.",
+  title: "Complete your assessment",
+  description: "Pay by card to submit your skin assessment, or view your confirmation.",
 };
 
 /**
@@ -36,13 +35,17 @@ export default async function OnboardingCompletePage() {
       .map((plan) => [plan.planKey, plan.videoMinutes ?? 15]),
   );
   return (
-    <ThankYouStep
-      region={region}
-      testMode={Boolean(test)}
-      consultation={{
-        videoPlans,
-        guidelinesHtml: consultation.guidelinesMarkdown ? renderMarkdown(consultation.guidelinesMarkdown) : "",
-      }}
-    />
+    <Suspense fallback={null}>
+      <ThankYouStep
+        region={region}
+        testMode={Boolean(test)}
+        consultation={{
+          videoPlans,
+          guidelinesHtml: consultation.guidelinesMarkdown
+            ? renderMarkdown(consultation.guidelinesMarkdown)
+            : "",
+        }}
+      />
+    </Suspense>
   );
 }

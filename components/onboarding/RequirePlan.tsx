@@ -35,7 +35,7 @@ export default function RequirePlan() {
   useEffect(() => {
     if (!hydrated) return;
     const step = Number(pathname.match(/^\/onboarding\/step\/(\d+)/)?.[1]);
-    if (!Number.isInteger(step) || step <= ONBOARDING_FORM.earlyPlanSelection || step === ONBOARDING_FORM.planSelection) return;
+    if (!Number.isInteger(step) || step <= ONBOARDING_FORM.earlyPlanSelection) return;
     const { selectedPlan, setSelectedPlan, setPlanPreselected } = useFunnelStore.getState();
     if (selectedPlan && (offered as string[]).includes(selectedPlan)) return;
     if (selectedPlan) {

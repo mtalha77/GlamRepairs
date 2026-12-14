@@ -28,12 +28,12 @@ const td = "px-3 py-2 text-sm text-brand-ink";
 
 const STEP_NAME: Record<number, string> = {
   [ONBOARDING_FORM.welcome]: "Welcome",
-  [ONBOARDING_FORM.earlyPlanSelection]: "Plan (early)",
+  [ONBOARDING_FORM.planSelection]: "Plan",
   [ONBOARDING_FORM.program]: "Program",
   [ONBOARDING_FORM.notAlone]: "You are not alone",
+  [ONBOARDING_FORM.treatmentFit]: "Treatment fit",
   [ONBOARDING_FORM.specialEvent]: "Special event",
   [ONBOARDING_FORM.eventDate]: "Event date",
-  [ONBOARDING_FORM.planSelection]: "Plan confirmation",
   [ONBOARDING_FORM.uploadPhotos]: "Photos",
   [ONBOARDING_FORM.consent]: "Consent",
 };
@@ -148,7 +148,8 @@ export default async function FunnelPage({ searchParams }: { searchParams: Promi
         <h2 className="font-serif text-lg text-brand-primary">Leads by furthest questionnaire step</h2>
         <p className="mt-1 text-xs text-brand-gray">
           Everyone who left an email in the window: {leadRows.length}. Submitted: {submitted}. Paid: {paid}. The rest
-          stopped at the step shown (of {ONBOARDING_TOTAL_STEPS}).
+          stopped at the step shown (of {ONBOARDING_TOTAL_STEPS}). Leads saved before 15 December 2026 used the
+          earlier, longer numbering, so read a window that crosses that date with care.
         </p>
         {steps.length === 0 ? (
           <p className="mt-3 text-sm text-brand-gray">No unfinished leads in this window.</p>

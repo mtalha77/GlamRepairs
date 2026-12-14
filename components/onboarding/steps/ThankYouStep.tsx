@@ -1,17 +1,89 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import FunnelStepGuard from "@/components/funnel/FunnelStepGuard";
 import OnboardingShell from "@/components/onboarding/OnboardingShell";
 import { ONBOARDING_TOTAL_STEPS } from "@/components/onboarding/onboardingConfig";
 import { getOnboardingFirstName } from "@/components/onboarding/onboardingStorage";
-import PaymentDetails from "@/components/onboarding/PaymentDetails";
+import PayByCardButton from "@/components/payments/PayByCardButton";
 import TestMarkPaid from "@/components/testPortal/TestMarkPaid";
 import ConsultationAfterSubmit from "@/components/consultation/ConsultationAfterSubmit";
 import { StepHeader } from "@/components/steps";
 import { ONBOARDING_COMPLETE_UNLOCK } from "@/lib/funnel/funnelProgress";
+import { useFunnelStore } from "@/lib/funnel/useFunnelStore";
 import type { PricingRegion } from "@/lib/pricing/regions";
+
+/** Opens Safepay immediately — no intermediate payment card. */
+function RedirectToSafepay({ testMode }: { testMode: boolean }) {
+  const sessionId = useFunnelStore((state) => state.sessionId);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!sessionId) {
+      setError("We could not start payment. Go back and try again.");
+      return;
+    }
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch("/api/payments/create", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sessionId }),
+        });
+        const data = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          url?: string;
+          message?: string;
+        };
+        if (cancelled) return;
+        if (data.ok && data.url) {
+          window.location.assign(data.url);
+          return;
+        }
+        setError(data.message ?? "Card payment could not be started. Please try again.");
+      } catch {
+        if (!cancelled) {
+          setError("Card payment could not be started. Check your connection and try again.");
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [sessionId]);
+
+  return (
+    <div className="text-center">
+      <StepHeader
+        title="Opening secure payment…"
+        subtitle="You are being taken to Safepay to pay by card."
+        titleClassName="mt-2 font-serif text-[1.75rem] leading-tight text-brand-ink sm:text-[2rem]"
+        subtitleClassName="mt-2 text-sm font-normal text-brand-ink sm:text-[0.9375rem]"
+      />
+      {error ? (
+        <div className="mt-6">
+          <p role="alert" className="text-sm text-brand-error-strong">
+            {error}
+          </p>
+          <button
+            type="button"
+            className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brand-primary px-6 text-sm font-semibold text-white"
+            onClick={() => {
+              setError(null);
+              window.location.reload();
+            }}
+          >
+            Try again
+          </button>
+        </div>
+      ) : null}
+      {testMode ? <TestMarkPaid /> : null}
+    </div>
+  );
+}
 
 const nextSteps = [
   {
@@ -82,13 +154,12 @@ function ContactNotice() {
       </span>
       <p className="text-sm leading-relaxed text-brand-gray sm:text-[0.9375rem]">
         We&apos;ll reach out via the contact details you provided. Keep an eye
-        on your WhatsApp or email.
+        on your email.
       </p>
     </div>
   );
 }
 
-/** The stored name never changes while this screen is mounted. */
 function subscribeToNothing() {
   return () => {};
 }
@@ -99,106 +170,165 @@ function getServerFirstName() {
 
 type ThankYouStepProps = {
   currentStep?: number;
-  /**
-   * HANDOVER-9 §1 — resolved server-side by the completion page so the
-   * payment amount comes from country_pricing (through plans_public) for this visitor's
-   * region rather than a hardcoded number.
-   */
   region: PricingRegion;
-  /** HANDOVER-50 — plans with a video call (plan → minutes) and the guidelines. */
   consultation?: { videoPlans: Record<string, number>; guidelinesHtml: string };
-  /** Handover 63 — a test portal session: offers "mark paid" under the real bank block. */
   testMode?: boolean;
 };
 
+/**
+ * After consent / Safepay return:
+ * - unpaid → open Safepay
+ * - ?paid=1 → thank you
+ * - ?failed=1 → failed message on this same page + retry
+ * - free / gift → thank you
+ */
 export default function ThankYouStep({
   currentStep = ONBOARDING_TOTAL_STEPS,
-  region,
+  region: _region,
   consultation,
   testMode = false,
 }: ThankYouStepProps) {
-  // The name lives in sessionStorage, which does not exist on the server.
-  // useSyncExternalStore renders the empty server snapshot first and swaps
-  // in the stored name on the client, without a hydration mismatch and
-  // without setState-inside-an-effect.
+  const searchParams = useSearchParams();
+  const paidParam = searchParams.get("paid") === "1";
+  const failedParam = searchParams.get("failed") === "1";
+  const sessionId = useFunnelStore((state) => state.sessionId);
+  const selectedPlan = useFunnelStore((state) => state.selectedPlan);
+  const paymentOutcome = useFunnelStore((state) => state.paymentOutcome);
+
+  const needsPayment =
+    selectedPlan !== "free" &&
+    !paymentOutcome?.isGifted &&
+    paymentOutcome?.showBankDetails !== false;
+
+  const showThankYou = paidParam || (!needsPayment && !failedParam);
+
   const firstName = useSyncExternalStore(
     subscribeToNothing,
     getOnboardingFirstName,
     getServerFirstName,
   );
 
+  if (failedParam) {
+    return (
+      <>
+        <FunnelStepGuard flow="onboarding" step={ONBOARDING_COMPLETE_UNLOCK} />
+        <OnboardingShell
+          currentStep={currentStep}
+          progressCompleted
+          footer={
+            <Link
+              href="/"
+              className="subscribe-fill-btn min-h-12 block w-full rounded-full border border-brand-border-light bg-white px-6 py-3 text-center text-xs font-normal uppercase tracking-[0.08em] text-brand-ink sm:py-3.5 sm:text-sm"
+            >
+              Back to Home
+            </Link>
+          }
+        >
+          <div className="text-center">
+            <StepHeader
+              title="Payment did not go through"
+              subtitle="Nothing was charged. You can try again with the same or a different card."
+              titleClassName="mt-2 font-serif text-[1.75rem] leading-tight text-brand-ink sm:text-[2rem]"
+              subtitleClassName="mt-2 text-sm font-normal text-brand-ink sm:text-[0.9375rem]"
+            />
+            {sessionId ? (
+              <div className="mt-6">
+                <PayByCardButton sessionId={sessionId} label="Try payment again" />
+              </div>
+            ) : (
+              <p className="mt-6 text-sm text-brand-gray">
+                Open your assessment from the start, or reply to your confirmation email for help.
+              </p>
+            )}
+            {testMode ? <TestMarkPaid /> : null}
+          </div>
+        </OnboardingShell>
+      </>
+    );
+  }
+
+  if (!showThankYou) {
+    return (
+      <>
+        <FunnelStepGuard flow="onboarding" step={ONBOARDING_COMPLETE_UNLOCK} />
+        <OnboardingShell currentStep={currentStep} progressCompleted showProgress={false}>
+          <RedirectToSafepay testMode={testMode} />
+        </OnboardingShell>
+      </>
+    );
+  }
+
   const headline = firstName ? `Thank you, ${firstName}!` : "Thank you!";
+  const doneSubtitle = paidParam
+    ? "Your payment is confirmed and your assessment has been submitted."
+    : paymentOutcome?.isGifted
+      ? "Your gifted assessment has been submitted."
+      : "Your assessment has been submitted.";
 
   return (
     <>
       <FunnelStepGuard flow="onboarding" step={ONBOARDING_COMPLETE_UNLOCK} />
       <OnboardingShell
-      currentStep={currentStep}
-      progressCompleted
-      footer={
-        <Link
-          href="/"
-          className="subscribe-fill-btn min-h-12 block w-full rounded-full bg-brand-light px-6 py-3 text-center text-xs font-normal uppercase tracking-[0.08em] text-white sm:py-3.5 sm:text-sm"
-        >
-          Back to Home
-        </Link>
-      }
-    >
-      <div className="text-center">
-        <SuccessIcon />
+        currentStep={currentStep}
+        progressCompleted
+        footer={
+          <Link
+            href="/"
+            className="subscribe-fill-btn min-h-12 block w-full rounded-full bg-brand-light px-6 py-3 text-center text-xs font-normal uppercase tracking-[0.08em] text-white sm:py-3.5 sm:text-sm"
+          >
+            Back to Home
+          </Link>
+        }
+      >
+        <div className="text-center">
+          <SuccessIcon />
 
-        <StepHeader
-          title={headline}
-          subtitle="Your submission was successful."
-          titleClassName="mt-5 font-serif text-[1.75rem] leading-tight text-brand-ink sm:mt-6 sm:text-[2rem]"
-          subtitleClassName="mt-2 text-sm font-normal text-brand-ink sm:text-[0.9375rem]"
-        />
-
-        {/* HOTFIX-9 §3 — paying is the only thing the user still has to
-            do, so it sits directly under the header, above the reassurance
-            copy, rather than below it. */}
-        <PaymentDetails region={region} />
-        {testMode ? <TestMarkPaid /> : null}
-
-        {consultation ? (
-          <ConsultationAfterSubmit
-            videoPlans={consultation.videoPlans}
-            guidelinesHtml={consultation.guidelinesHtml}
+          <StepHeader
+            title={headline}
+            subtitle={doneSubtitle}
+            titleClassName="mt-5 font-serif text-[1.75rem] leading-tight text-brand-ink sm:mt-6 sm:text-[2rem]"
+            subtitleClassName="mt-2 text-sm font-normal text-brand-ink sm:text-[0.9375rem]"
           />
-        ) : null}
 
-        <p className="mx-auto mt-5 max-w-[20rem] text-sm leading-relaxed text-brand-gray sm:mt-6 sm:max-w-none sm:text-[0.9375rem]">
-          Our certified practitioner will review your skin assessment and deliver your
-          personalized report within 24 hours.
-        </p>
+          {consultation ? (
+            <ConsultationAfterSubmit
+              videoPlans={consultation.videoPlans}
+              guidelinesHtml={consultation.guidelinesHtml}
+            />
+          ) : null}
 
-        <ContactNotice />
+          <p className="mx-auto mt-5 max-w-[20rem] text-sm leading-relaxed text-brand-gray sm:mt-6 sm:max-w-none sm:text-[0.9375rem]">
+            Our certified practitioner will review your skin assessment and deliver your
+            personalized report within 24 hours.
+          </p>
 
-        <div className="mt-6 text-left sm:mt-7">
-          <h2 className="text-base font-semibold text-brand-ink sm:text-[1.0625rem]">
-            What happens next
-          </h2>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-3.5">
-            {nextSteps.map((step) => (
-              <article
-                key={step.number}
-                className="rounded-2xl bg-white px-3.5 py-3.5 shadow-sm sm:px-4 sm:py-4"
-              >
-                <span className="text-lg font-medium leading-none text-brand-light sm:text-xl">
-                  {step.number}
-                </span>
-                <h3 className="mt-2 text-sm font-semibold leading-snug text-brand-ink sm:text-[0.9375rem]">
-                  {step.title}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-brand-gray sm:text-[0.8125rem]">
-                  {step.description}
-                </p>
-              </article>
-            ))}
+          <ContactNotice />
+
+          <div className="mt-6 text-left sm:mt-7">
+            <h2 className="text-base font-semibold text-brand-ink sm:text-[1.0625rem]">
+              What happens next
+            </h2>
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-3.5">
+              {nextSteps.map((step) => (
+                <article
+                  key={step.number}
+                  className="rounded-2xl bg-white px-3.5 py-3.5 shadow-sm sm:px-4 sm:py-4"
+                >
+                  <span className="text-lg font-medium leading-none text-brand-light sm:text-xl">
+                    {step.number}
+                  </span>
+                  <h3 className="mt-2 text-sm font-semibold leading-snug text-brand-ink sm:text-[0.9375rem]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-brand-gray sm:text-[0.8125rem]">
+                    {step.description}
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-    </OnboardingShell>
+      </OnboardingShell>
     </>
   );
 }
