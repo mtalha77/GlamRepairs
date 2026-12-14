@@ -360,7 +360,7 @@ const LAHORE_WEEKLY_SEASON_2026: Series = {
   ],
   guideline: { value: 15, label: "WHO 24-hour guideline, 15" },
   desc: "Lahore's weekly average PM2.5 ran from 53.8 in mid October to a peak of 166.1 in the week of 30 November, then fell to 68.6 in the week of 7 December.",
-  caption: "The season did not build in a straight line: two bad fortnights, late October and late November, with the worst week ending 6 December.",
+  caption: "Not a straight line: a jump in the week of 19 October, an uneven climb through November, the worst week from 30 November to 6 December, then a sharp fall.",
 };
 
 const LAHORE_HOURS_WINTER_2026: Series = {
