@@ -111,6 +111,8 @@ export const SITE = {
     "https://www.instagram.com/glam.repairs/",
     "https://web.facebook.com/profile.php?id=61590698607527",
     "https://www.linkedin.com/company/glamrepairs/",
+    // Handover 80 Part 2.4: the Google Business Profile (5.0, 4 reviews).
+    "https://www.google.com/maps/place/Glam+Repairs/data=!4m2!3m1!1s0x0:0xe1a47c7dfe640a40",
   ] as string[],
 } as const;
 
@@ -468,21 +470,28 @@ export const MANAGING_DIRECTOR = {
  * reworded. /terms, /refunds, /contact, the footer and the Organization
  * schema all read from here.
  *
- * Address confirmed by Talha on 25 November 2026 as "90 D2, Phase 1, Johar
- * Town", matching the merchant onboarding form. If the form changes, this
- * changes with it, or the reviewer sees two addresses.
+ * Handover 80 (14 December 2026): Talha moved the address to Bahria Town,
+ * Lahore, as given, with no street number. It replaces "90 D2, Phase 1,
+ * Johar Town" (25 November). His decision is not to notify Safepay, whose
+ * onboarding documents still carry Johar Town: keep proof of the Bahria
+ * Town address ready in case their reviewer compares the two.
+ *
+ * The Google Business Profile address is deliberately NOT changed with
+ * this (re-verification risk); see Handover 80 Part 2.
  */
 export const BUSINESS = {
   tradingName: "Glam Repairs",
   owner: MANAGING_DIRECTOR.name,
   ownershipSentence: `This website is owned and operated by ${MANAGING_DIRECTOR.name}.`,
   address: {
-    street: "90 D2, Phase 1, Johar Town",
+    // No house or street number was given, so the schema's streetAddress
+    // carries exactly what is displayed, nothing more specific.
+    street: "Bahria Town",
     locality: "Lahore",
     country: "Pakistan",
     countryCode: "PK",
   },
-  addressLine: "90 D2, Phase 1, Johar Town, Lahore, Pakistan",
+  addressLine: "Bahria Town, Lahore, Pakistan",
   email: "glamrepairs@gmail.com",
 } as const;
 
