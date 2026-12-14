@@ -34,6 +34,20 @@ function HeroHeading({ text }: { text: string }) {
       </>
     );
   }
+  // Handover 81: "Online Skin Assessment, Read by a Named Practitioner"
+  // breaks at the comma, with the second line's first word in sans.
+  const clause = text.trim().match(/^(.+?,)\s+(\S+)\s+(.+)$/);
+  if (clause) {
+    const [, first, plain, rest] = clause;
+    return (
+      <>
+        <span className="block">{first}</span>{" "}
+        <span className="block">
+          <span className="font-sans font-medium not-italic">{plain}</span> {rest}
+        </span>
+      </>
+    );
+  }
   const words = text.trim().split(/\s+/);
   if (words.length < 3) return <>{text}</>;
   const lead = words.slice(0, -2).join(" ");
@@ -98,16 +112,22 @@ export default function Hero({ h1 = "A person reads your skin. Not an algorithm.
         <p className="mb-4 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-primary sm:mb-5 sm:text-xs sm:text-white/90">
           Certified Aesthetics Practitioner · Qualification published with its reference number
         </p>
-        <h1 className="font-serif text-[40px] italic leading-[1.05] tracking-[-0.32px] text-brand-primary sm:text-[56px] sm:text-white lg:text-[72px]">
+        <h1
+          className={`font-serif italic leading-[1.05] tracking-[-0.32px] text-brand-primary sm:text-white ${
+            // A descriptive H1 (Handover 81) is about twice the slogan's length.
+            h1.length > 32 ? "text-[32px] sm:text-[46px] lg:text-[60px]" : "text-[40px] sm:text-[56px] lg:text-[72px]"
+          }`}
+        >
           <HeroHeading text={h1} />
         </h1>
 
         <p className="mt-5 max-w-[659px] font-sans text-base font-normal leading-[1.35] text-brand-ink sm:mt-6 sm:text-lg sm:text-white lg:mt-[54px] lg:text-[24px]">
-          Share your concerns &amp; receive a personalized skincare routine from
-          a certified{" "}
-          <span className="font-serif italic">Aesthetics Practitioner</span>, with
-          complete privacy, delivered to you within{" "}
-          <span className="font-serif italic">24&nbsp;hours</span>.
+          {/* Handover 81 Part 3: what the service is, how it works, and who it
+              is for, in one sentence each. */}
+          Answer a detailed questionnaire, send your photographs, and a certified{" "}
+          <span className="font-serif italic">aesthetics practitioner</span> writes your routine by
+          hand within <span className="font-serif italic">24&nbsp;hours</span>. For clients
+          worldwide.
         </p>
 
         <Link
