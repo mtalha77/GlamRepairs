@@ -305,6 +305,83 @@ const LAHORE_HOURS_OCTOBER_2026: Series = {
   caption: "The early morning is twice as dirty as the early afternoon. Cold, still night air holds the smoke near the ground until the sun warms it.",
 };
 
+/*
+ * Season to date, 1 October to 13 December 2026 (14 December refresh of
+ * /blog/lahore-aqi-pakistan-cities-comparison, Handover 79 Priority 1).
+ * Same method as the October series: every reading, one fixed point per
+ * city, complete days in Pakistan time. Computed from air_quality_readings.
+ */
+const OWN_READINGS_SEASON =
+  "GlamRepairs hourly readings (WeatherAPI.com air quality), 1 October to 13 December 2026, about 1,950 readings per city";
+
+const PAKISTAN_CITIES_SEASON_2026: Series = {
+  id: "pakistan-cities-pm25-season-2026",
+  title: "Average PM2.5 in 11 Pakistani cities, smog season 2026",
+  subtitle: "Mean of every reading from 1 October to 13 December.",
+  unit: "pm25",
+  source: OWN_READINGS_SEASON,
+  points: [
+    { label: "Faisalabad", value: 111.3 },
+    { label: "Lahore", value: 89.2 },
+    { label: "Gujranwala", value: 85.2 },
+    { label: "Sialkot", value: 80.2 },
+    { label: "Multan", value: 78.6 },
+    { label: "Bahawalpur", value: 72.6 },
+    { label: "Peshawar", value: 47.7 },
+    { label: "Islamabad", value: 43.8 },
+    { label: "Karachi", value: 30.5 },
+    { label: "Hyderabad", value: 30.3 },
+    { label: "Quetta", value: 18.9 },
+  ],
+  guideline: { value: 15, label: "WHO 24-hour guideline, 15" },
+  desc: "From 1 October to 13 December 2026, Faisalabad averaged 111.3 micrograms per cubic metre and Lahore 89.2; Quetta was cleanest at 18.9. Every city is above the WHO 24-hour guideline of 15.",
+  caption:
+    "Six Punjab cities now sit between 73 and 111. Quetta, Hyderabad and Karachi are the only three under 35.",
+};
+
+const LAHORE_WEEKLY_SEASON_2026: Series = {
+  id: "lahore-weekly-season-2026",
+  title: "Lahore, average PM2.5 by week",
+  subtitle: "Week of 28 September to week of 7 December 2026, Monday to Sunday.",
+  unit: "pm25",
+  source: OWN_READINGS_SEASON.replace("1 October", "28 September"),
+  points: [
+    { label: "28 Sep", value: 66.7 },
+    { label: "5 Oct", value: 58.4 },
+    { label: "12 Oct", value: 53.8 },
+    { label: "19 Oct", value: 85.8 },
+    { label: "26 Oct", value: 73.6 },
+    { label: "2 Nov", value: 82.3 },
+    { label: "9 Nov", value: 101.6 },
+    { label: "16 Nov", value: 82.2 },
+    { label: "23 Nov", value: 135.5 },
+    { label: "30 Nov", value: 166.1 },
+    { label: "7 Dec", value: 68.6 },
+  ],
+  guideline: { value: 15, label: "WHO 24-hour guideline, 15" },
+  desc: "Lahore's weekly average PM2.5 ran from 53.8 in mid October to a peak of 166.1 in the week of 30 November, then fell to 68.6 in the week of 7 December.",
+  caption: "Not a straight line: a jump in the week of 19 October, an uneven climb through November, the worst week from 30 November to 6 December, then a sharp fall.",
+};
+
+const LAHORE_HOURS_WINTER_2026: Series = {
+  id: "lahore-hours-winter-2026",
+  title: "Lahore, average PM2.5 by time of day",
+  subtitle: "Pakistan time, every reading from 1 November to 13 December 2026.",
+  unit: "pm25",
+  source: OWN_READINGS_SEASON.replace("1 October", "1 November"),
+  points: [
+    { label: "12am", value: 118.4, note: "to 3am" },
+    { label: "3am", value: 115.6, note: "to 6am" },
+    { label: "6am", value: 134.8, note: "to 9am" },
+    { label: "9am", value: 105.6, note: "to 12pm" },
+    { label: "12pm", value: 66.3, note: "to 3pm" },
+    { label: "3pm", value: 67.9, note: "to 6pm" },
+    { label: "6pm", value: 108.4, note: "to 9pm" },
+    { label: "9pm", value: 125.2, note: "to 12am" },
+  ],
+  caption: "Early morning is still twice as dirty as early afternoon, and in winter the evening climbs back almost as high.",
+};
+
 export const SERIES: Record<string, Series> = {
   [LAHORE_MONTHLY_2026.id]: LAHORE_MONTHLY_2026,
   [LAHORE_SEASON.id]: LAHORE_SEASON,
@@ -313,6 +390,9 @@ export const SERIES: Record<string, Series> = {
   [PAKISTAN_CITIES_OCTOBER_2026.id]: PAKISTAN_CITIES_OCTOBER_2026,
   [LAHORE_WEEKLY_AUTUMN_2026.id]: LAHORE_WEEKLY_AUTUMN_2026,
   [LAHORE_HOURS_OCTOBER_2026.id]: LAHORE_HOURS_OCTOBER_2026,
+  [PAKISTAN_CITIES_SEASON_2026.id]: PAKISTAN_CITIES_SEASON_2026,
+  [LAHORE_WEEKLY_SEASON_2026.id]: LAHORE_WEEKLY_SEASON_2026,
+  [LAHORE_HOURS_WINTER_2026.id]: LAHORE_HOURS_WINTER_2026,
 };
 
 export function getSeries(id: string): Series | undefined {

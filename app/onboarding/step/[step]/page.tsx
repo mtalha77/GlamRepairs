@@ -130,6 +130,9 @@ export async function generateMetadata({ params }: StepPageProps): Promise<Metad
   const legacy = mapLegacyOnboardingStep(stepNumber);
   const metaStep = legacy ?? stepNumber;
 
+  // Every step, step 1 included, is noindex, follow through
+  // app/onboarding/step/layout.tsx (since 20 October 2026). Do not add a
+  // per-step robots here: the layout is the one source.
   return (
     STEP_METADATA[metaStep] ?? {
       // Suffix-free for the same reason as the entries above — the
