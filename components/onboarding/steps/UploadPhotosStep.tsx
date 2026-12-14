@@ -342,6 +342,19 @@ export default function UploadPhotosStep() {
         ))}
       </ul>
 
+      {/* Handover 81 Part 6: the full guide, in a new tab so the step and its
+          photos stay exactly where they are. */}
+      <p className="mt-2 text-[0.8125rem] text-brand-gray sm:text-sm">
+        <Link
+          href="/how-to-photograph-your-skin"
+          target="_blank"
+          rel="noopener"
+          className="font-medium text-brand-primary underline underline-offset-2"
+        >
+          How to take a photo we can read
+        </Link>
+      </p>
+
       <SamplePhotosButton slots={photoLimit} onFile={addPhoto} />
 
       <input

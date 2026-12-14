@@ -383,6 +383,34 @@ export type Database = {
         Relationships: [];
       };
       /** Handover 76: append only (a trigger refuses update and delete). */
+      funnel_events: {
+        Row: {
+          id: number;
+          event: string;
+          session_id: string | null;
+          lead_id: string | null;
+          dedupe_key: string;
+          source: string;
+          plan: string | null;
+          path: string | null;
+          ga_client_id: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: number;
+          event: string;
+          session_id?: string | null;
+          lead_id?: string | null;
+          dedupe_key: string;
+          source: string;
+          plan?: string | null;
+          path?: string | null;
+          ga_client_id?: string | null;
+          created_at?: string;
+        };
+        Update: Record<string, never>;
+        Relationships: [];
+      };
       payment_webhook_events: {
         Row: {
           id: number;
@@ -2570,6 +2598,16 @@ export type Database = {
       };
     };
     Views: {
+      funnel_session_progress: {
+        Row: {
+          session_id: string | null;
+          lead_id: string | null;
+          furthest_rank: number | null;
+          first_seen: string | null;
+          last_seen: string | null;
+        };
+        Relationships: [];
+      };
       /** Handover 66 — each practitioner against the version in force for their track. */
       practitioner_agreement_status: {
         Row: {

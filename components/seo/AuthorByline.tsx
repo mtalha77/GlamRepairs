@@ -28,6 +28,7 @@ export default function AuthorByline({
   reviewer,
   datePublished,
   reviewedAt,
+  dateModified,
 }: {
   author: Author;
   reviewer?: Author;
@@ -37,9 +38,17 @@ export default function AuthorByline({
    * happened. Not updated_at: an edit is not a review.
    */
   reviewedAt?: string | null;
-  /** Accepted for older callers; the review date is what is shown. */
+  /**
+   * Handover 81: shown as "Updated" only when the article changed more than
+   * a day after its last review, so a review date never reads as covering
+   * an edit the reviewer has not seen.
+   */
   dateModified?: string;
 }) {
+  const DAY = 24 * 60 * 60 * 1000;
+  const showUpdated =
+    Boolean(dateModified) &&
+    new Date(dateModified!).getTime() - new Date(reviewedAt ?? datePublished).getTime() > DAY;
   return (
     <div className="flex flex-col gap-3 border-y border-black/10 py-5 text-sm">
       <div className="flex items-center gap-3">
@@ -86,6 +95,12 @@ export default function AuthorByline({
               </>
             ) : null}
             <time dateTime={datePublished}>Published {fmt(datePublished)}</time>
+            {showUpdated ? (
+              <>
+                {" · "}
+                <time dateTime={dateModified}>Updated {fmt(dateModified!)}</time>
+              </>
+            ) : null}
           </p>
         </div>
       </div>

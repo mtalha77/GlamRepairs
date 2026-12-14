@@ -26,6 +26,7 @@ import { resolvePricingRegion } from "@/lib/pricing/regions";
 import { logSuppressedEmail } from "@/lib/testPortal/email";
 import { getTestSession, scopedSessionId } from "@/lib/testPortal/session";
 import { listAcceptedPlanKeys } from "@/lib/plans/planSettings";
+import { gaClientIdFromCookie, recordFunnelEvent } from "@/lib/analytics/funnelServer";
 
 function isConfigured() {
   return Boolean(
@@ -327,6 +328,19 @@ export async function POST(request: Request) {
   // HANDOVER-50 §1 — a consultation time held mid-funnel is re-armed now,
   // so the payment window runs from when the bank details are shown. A
   // no-op when nothing is held; never fails the submission.
+  // Handover 81 Part 7: assessment_submit is the consent step completed and
+  // the lead saved. Recorded here, on the server, so it cannot be inflated.
+  if (!test) {
+    await recordFunnelEvent({
+      event: "assessment_submit",
+      source: "server",
+      sessionId: body.sessionId,
+      leadId: lead.leadId,
+      plan: body.selectedPlan ?? null,
+      gaClientId: gaClientIdFromCookie(request.headers.get("cookie")),
+    });
+  }
+
   if (!test) {
     await extendHoldOnSubmit(lead.leadId).catch((err) =>
       console.error("[api/leads] extend hold", (err as Error).message),

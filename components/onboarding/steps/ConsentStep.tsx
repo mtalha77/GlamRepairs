@@ -24,6 +24,7 @@ import { buildWhatsAppBookingSummaryText } from "@/lib/funnel/whatsapp";
 import { CONSENT_POINTS, CONSENT_VERSION } from "@/lib/legal/consent";
 import { submitLead } from "@/lib/leads/submitLead";
 import { leadDisplayRef } from "@/lib/leads/displayRef";
+import { trackFunnel } from "@/lib/analytics/funnel";
 import { buildPaymentLines } from "@/lib/leads/paymentDetails";
 import {
   formatRegionPrice,
@@ -397,6 +398,8 @@ export default function ConsentStep({
         : planId !== "free";
     if (submitResult?.ok === true) {
       store.setPaymentOutcome(submitResult.payment);
+      // GA4 only: the stored assessment_submit is written by /api/leads.
+      trackFunnel("assessment_submit", { sessionId: store.sessionId, plan: store.selectedPlan });
     }
 
     const reference = leadDisplayRef(store.sessionId);

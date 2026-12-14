@@ -15,6 +15,7 @@ import {
   onboardingTotalStepsFor,
 } from "@/lib/funnel/funnelProgress";
 import { useOnboardingSkips } from "@/lib/funnel/useOnboardingSkips";
+import { trackFunnel } from "@/lib/analytics/funnel";
 import { trackMeta } from "@/lib/analytics/meta";
 
 type OnboardingShellProps = {
@@ -116,6 +117,16 @@ export default function OnboardingShell({
     if (currentStep >= 2 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) trackMeta("Lead", { email, phone });
     if (currentStep >= 3 && selectedPlan) trackMeta("PlanSelected");
   }, [isOnboarding, currentStep, email, phone, selectedPlan]);
+
+  // Handover 81 Part 7: assessment_view when step 1 renders, and
+  // assessment_start once the first answer is in (the client has moved past
+  // step 1). Once per funnel session each; neither is a conversion.
+  const funnelSessionId = useFunnelStore((state) => state.sessionId);
+  useEffect(() => {
+    if (!isOnboarding || typeof currentStep !== "number" || !funnelSessionId) return;
+    if (currentStep === 1) trackFunnel("assessment_view", { sessionId: funnelSessionId });
+    if (currentStep >= 2) trackFunnel("assessment_start", { sessionId: funnelSessionId, plan: selectedPlan });
+  }, [isOnboarding, currentStep, funnelSessionId, selectedPlan]);
 
   return (
     <div className="flex min-h-[100dvh] items-center justify-center bg-gradient-to-b from-brand-purple-soft via-white to-brand-lavender/30 px-4 py-10 sm:px-6">
