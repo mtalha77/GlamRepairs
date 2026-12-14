@@ -77,6 +77,16 @@ const nextConfig: NextConfig = {
    */
   async headers() {
     const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+    /*
+     * Handover 81 Part 2: no non-production build is ever indexable. Vercel
+     * sets VERCEL_ENV at build time; preview and development builds send
+     * noindex on every path. Production (www.glamrepairs.com) is untouched.
+     * The production alias glam-repairscom.vercel.app is handled separately,
+     * by the 308 to www in redirects() below.
+     */
+    if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production") {
+      return [{ source: "/:path*", headers: noindex }];
+    }
     return [
       { source: "/test", headers: noindex },
       { source: "/test/:path*", headers: noindex },

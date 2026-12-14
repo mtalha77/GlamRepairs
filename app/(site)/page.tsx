@@ -77,7 +77,7 @@ export default async function Home() {
         faqs.map((faq) => ({ question: faq.q, answer: faq.a })),
         "/",
       ))} />
-      <Hero h1={await pageH1("/", "A person reads your skin. Not an algorithm.")} />
+      <Hero h1={await pageH1("/", "Online Skin Assessment, Read by a Named Practitioner")} />
       <SkinAssessment />
       {/* Talha, 30 October 2026: moved up from above the reviews. The hero
           says a person reads your skin; this is that person, straight
