@@ -2242,6 +2242,34 @@ export type Database = {
         };
         Relationships: [];
       };
+      gsc_page_query: {
+        Row: {
+          page: string;
+          query: string;
+          country: string;
+          clicks: number;
+          impressions: number;
+          ctr: number;
+          position: number;
+          window_from: string;
+          window_to: string;
+          synced_at: string;
+        };
+        Insert: {
+          page: string;
+          query: string;
+          country: string;
+          clicks?: number;
+          impressions?: number;
+          ctr?: number;
+          position?: number;
+          window_from: string;
+          window_to: string;
+          synced_at?: string;
+        };
+        Update: Record<string, never>;
+        Relationships: [];
+      };
       gsc_query_daily: {
         Row: {
           date: string;
@@ -2330,7 +2358,7 @@ export type Database = {
       gsc_sync_log: {
         Row: {
           id: number;
-          kind: "totals" | "queries" | "pages" | "index";
+          kind: "totals" | "queries" | "pages" | "index" | "page_query";
           date_from: string | null;
           date_to: string | null;
           rows_written: number;
@@ -2339,7 +2367,7 @@ export type Database = {
           ran_at: string;
         };
         Insert: {
-          kind: "totals" | "queries" | "pages" | "index";
+          kind: "totals" | "queries" | "pages" | "index" | "page_query";
           date_from?: string | null;
           date_to?: string | null;
           rows_written?: number;

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { gscConfigured, submitSitemap } from "@/lib/gsc/client";
-import { syncBackfill, syncDaily, syncIndexStatus } from "@/lib/gsc/sync";
+import { syncBackfill, syncDaily, syncIndexStatus, syncPageQueries } from "@/lib/gsc/sync";
 
 /**
  * Search Console sync — HANDOVER-46 §3.
@@ -10,6 +10,8 @@ import { syncBackfill, syncDaily, syncIndexStatus } from "@/lib/gsc/sync";
  *                            16-month backfill, if it has never run)
  *   ?mode=backfill&from&to   a date range, YYYY-MM-DD; both optional
  *   ?mode=inspect            URL Inspection for every sitemap URL
+ *   ?mode=pagequery          page x query x country, last 90 days, into
+ *                            gsc_page_query (Handover 81 Part 5)
  *   ?mode=sitemap            resubmit /sitemap.xml to Search Console, after
  *                            a batch of posts goes live by SQL (13 Nov 2026).
  *                            The only automated nudge Google offers; there
@@ -59,6 +61,8 @@ export async function GET(request: Request) {
   const results =
     mode === "inspect"
       ? [await syncIndexStatus()]
+      : mode === "pagequery"
+        ? [await syncPageQueries()]
       : mode === "backfill"
         ? await syncBackfill(from, to)
         : mode === "daily"

@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "daily, backfill, inspect or sitemap"
+        description: "daily, backfill, inspect, sitemap or pagequery"
         default: daily
         required: true
       from:
@@ -84,4 +84,9 @@ jobs:
             [ "${failed}" = "0" ] || { echo "::error::Part of the backfill failed. See the summary."; exit 1; }
           else
             call "${BASE}?mode=${mode}" || { echo "::error::Sync failed. See the summary and gsc_sync_log."; exit 1; }
+            # Handover 81 Part 5: the weekly run also refreshes the
+            # page x query snapshot behind the keyword-to-URL map.
+            if [ "${EVENT_SCHEDULE:-}" = "17 0 * * 1" ]; then
+              call "${BASE}?mode=pagequery" || { echo "::error::Page x query sync failed."; exit 1; }
+            fi
           fi

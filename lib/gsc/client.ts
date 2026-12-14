@@ -122,7 +122,7 @@ export type GscRow = {
 export async function searchAnalytics(opts: {
   startDate: string;
   endDate: string;
-  dimensions: ("date" | "query" | "page")[];
+  dimensions: ("date" | "query" | "page" | "country")[];
 }): Promise<GscRow[]> {
   const url = `${API}/webmasters/v3/sites/${encodeURIComponent(GSC_SITE)}/searchAnalytics/query`;
   const rows: GscRow[] = [];
