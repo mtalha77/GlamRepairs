@@ -19,12 +19,8 @@ import {
   useStepAnswer,
   useStepRequiredError,
 } from "@/lib/funnel/useStepAnswer";
-import { openWhatsAppWithMessage } from "@/lib/funnel/shareWhatsApp";
-import { buildWhatsAppBookingSummaryText } from "@/lib/funnel/whatsapp";
 import { CONSENT_POINTS, CONSENT_VERSION } from "@/lib/legal/consent";
 import { submitLead } from "@/lib/leads/submitLead";
-import { leadDisplayRef } from "@/lib/leads/displayRef";
-import { buildPaymentLines } from "@/lib/leads/paymentDetails";
 import {
   formatRegionPrice,
   priceForPlan,
@@ -133,10 +129,15 @@ function ConsentCheckbox({
 }
 
 function ConsentFooter({ backHref }: { backHref: string }) {
-  const { canSubmit, isSubmitting, onSubmit } = useConsent();
+  const { canSubmit, isSubmitting, onSubmit, freePlan } = useConsent();
   const requestStepValidation = useFunnelStore(
     (state) => state.requestStepValidation,
   );
+  const goesToPayment = !freePlan;
+  const cta = goesToPayment
+    ? "Agree & Continue to Payment"
+    : "Agree & Continue";
+  const busyLabel = goesToPayment ? "Going to payment…" : "Continuing…";
 
   return (
     <div className="flex items-center justify-between gap-4">
@@ -169,7 +170,7 @@ function ConsentFooter({ backHref }: { backHref: string }) {
           disabled={isSubmitting}
           className="subscribe-fill-btn flex-1 rounded-full bg-brand-light px-6 py-3 text-center text-xs font-normal tracking-[0.08em] text-white disabled:cursor-wait disabled:opacity-70 sm:py-3.5 sm:text-sm"
         >
-          {isSubmitting ? "Sending…" : "Agree & Send on WhatsApp"}
+          {isSubmitting ? busyLabel : cta}
         </button>
       ) : (
         <button
@@ -177,7 +178,7 @@ function ConsentFooter({ backHref }: { backHref: string }) {
           onClick={requestStepValidation}
           className="subscribe-fill-btn flex-1 rounded-full bg-brand-light px-6 py-3 text-center text-xs font-normal tracking-[0.08em] text-white sm:py-3.5 sm:text-sm"
         >
-          Agree &amp; Send on WhatsApp
+          {cta}
         </button>
       )}
     </div>
@@ -268,8 +269,7 @@ function ConsentContent() {
       </div>
 
       <p className="mt-5 text-xs leading-relaxed text-brand-gray sm:mt-6 sm:text-[0.8125rem]">
-        After you agree, we&apos;ll open WhatsApp with all your answers and selected plan
-        ready to send.
+        After you agree, we&apos;ll save your answers and take you to payment.
       </p>
     </div>
   );
@@ -320,7 +320,7 @@ export default function ConsentStep({
   const onPickerState = useCallback(
     (state: PickerState) => {
       setPicker(state);
-      // Carried into the WhatsApp summary and the studio's answer list.
+      // Carried into the studio's answer list.
       setAnswer("onboarding.consultationTime", state.held ? formatSlot(state.held.startsAt) : null);
     },
     [setAnswer],
@@ -355,9 +355,7 @@ export default function ConsentStep({
       photoDataUrls.push(store.answers["booking.selfie"]);
     }
 
-    // Storage upload happens regardless — the funnel needs the photos on the
-    // lead row. The result's image URLs are never fed into the WhatsApp
-    // message below (see formatBookingSummary.ts for why).
+    // Storage upload happens regardless — the funnel needs the photos on the lead row.
     const submitResult = await submitLead({
       sessionId: store.sessionId,
       fullName: store.fullName || String(store.answers["onboarding.firstName"] ?? ""),
@@ -377,50 +375,43 @@ export default function ConsentStep({
       markTest: store.markTest,
     });
 
-    /*
-     * HANDOVER-9 §1 — the bank details travel with the summary so the client
-     * has them in their own chat history, not just on a screen they are
-     * about to navigate away from.
-     *
-     * HANDOVER-28 §1.1 — this is one of the four places the block must not
-     * reach a gifted client, and it is the worst of them to get wrong: a
-     * WhatsApp message cannot be unsent, so an account number and an IBAN
-     * sent to someone who owes nothing sits in their chat permanently.
-     *
-     * Gated on what the SERVER returned, not on `store.giftCode`. A typed
-     * code that turned out invalid leaves the lead at full price, and that
-     * client does need the transfer details.
-     */
-    const showBank =
-      submitResult?.ok === true
-        ? submitResult.payment.showBankDetails
-        : planId !== "free";
     if (submitResult?.ok === true) {
       store.setPaymentOutcome(submitResult.payment);
     }
 
-    const reference = leadDisplayRef(store.sessionId);
-    const paymentLines =
-      planId && planId !== "free" && showBank
-        ? buildPaymentLines({ amount: planPrice, reference })
-        : null;
-
-    const message = buildWhatsAppBookingSummaryText({
-      answers: store.answers,
-      fullName: store.fullName || String(store.answers["onboarding.firstName"] ?? ""),
-      email: store.email || String(store.answers["onboarding.email"] ?? ""),
-      sessionId: store.sessionId,
-      selectedPlan: store.selectedPlan,
-      planName: planName ?? null,
-      planPrice: planPrice ?? null,
-      paymentLines,
-    });
-
     unlockFlowStep("onboarding", ONBOARDING_COMPLETE_UNLOCK);
     store.setPlanPreselected(false);
-    openWhatsAppWithMessage(message);
+
+    const gifted = submitResult?.ok === true && submitResult.payment.isGifted;
+    const needsCardPay = Boolean(planId && planId !== "free" && !gifted);
+
+    // Paid plans go straight to Safepay — no intermediate payment card.
+    if (needsCardPay && store.sessionId) {
+      try {
+        const res = await fetch("/api/payments/create", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sessionId: store.sessionId }),
+        });
+        const data = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          url?: string;
+        };
+        if (data.ok && data.url) {
+          window.location.assign(data.url);
+          return;
+        }
+      } catch {
+        // Fall through to complete, which will retry Safepay.
+      }
+    }
+
     setIsSubmitting(false);
-    router.push(nextHref);
+    const paymentHref =
+      planId && planId !== "free" && !gifted
+        ? "/onboarding/complete"
+        : "/onboarding/complete?paid=1";
+    router.push(nextHref === "/onboarding/complete" ? paymentHref : nextHref);
   };
 
   return (

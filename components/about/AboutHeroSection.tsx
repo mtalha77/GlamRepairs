@@ -30,11 +30,11 @@ export default function AboutHeroSection({
       <div className="absolute inset-0 bg-brand-ink/40" aria-hidden />
 
       <div className="relative z-10 flex min-h-[80svh] flex-col items-center justify-center px-5 pb-12 pt-[92px] text-center sm:px-6 lg:min-h-[100svh] lg:pb-16 lg:pt-[72px]">
-        <h1 className="mx-auto max-w-[46rem] font-sans text-[40px] leading-[1.1] tracking-[-0.72px] text-white sm:text-[56px] lg:text-[72px] lg:leading-[0.95]">
+        <h1 className="mx-auto max-w-[58rem] font-sans text-[40px] leading-[1.1] tracking-[-0.72px] text-white sm:text-[56px] lg:text-[72px] lg:leading-[0.95]">
           {lead ? <>{lead}{" "}</> : null}
           <span className="font-serif italic">{emphasis}</span>
         </h1>
-        <p className="mx-auto mt-6 max-w-[34rem] font-sans text-base font-normal leading-[1.4] text-white sm:text-lg lg:mt-7 lg:text-[24px]">
+        <p className="mx-auto mt-6 max-w-[52rem] font-sans text-base font-normal leading-[1.4] text-white sm:text-lg lg:mt-7 lg:text-[24px]">
           {aboutHero.subtitle}
         </p>
       </div>

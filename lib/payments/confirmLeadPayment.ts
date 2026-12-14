@@ -2,24 +2,23 @@ import "server-only";
 
 import { metaConfigured, sendMetaServerEvent } from "@/lib/analytics/metaServer";
 import { bookConsultationForLead } from "@/lib/consultation/booking";
+import { isResendConfigured } from "@/lib/email/resendClient";
+import { sendPlanThankYouEmail } from "@/lib/email/sendPlanThankYouEmail";
 import { getPublicAppUrl } from "@/lib/leads/photoShortLink";
+import { toMinorUnits, minorUnitExponent } from "@/lib/payments/minorUnits";
+import { formatMoney } from "@/lib/pricing/money";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 
 /**
- * Everything that follows a confirmed payment, in one place, so a bank
- * transfer the studio verifies and a card payment Safepay confirms do
- * exactly the same thing (31 October 2026):
+ * Everything that follows a confirmed payment, in one place:
  *
  *   payment_status -> verified, with the method and reference
  *   the held consultation time becomes a booking (HANDOVER-50 §6)
- *   (no email: Handover 78 retired "payment confirmed". A paying client gets
- *    two emails in all, the confirmation when the form is completed and the
- *    report; card payers also get Safepay's own receipt)
+ *   thank-you / submission email (deferred until payment for paid plans)
  *   the Meta Purchase event, server side, once per lead (Handover 64 §6.4)
  *
  * Safe to call twice: the email and the Purchase go only on the change to
  * verified, and booking a lead that is already booked is a no-op there.
- * Returns the booking outcome the studio shows.
  */
 export async function confirmLeadPayment(
   leadId: string,
@@ -61,24 +60,59 @@ export async function confirmLeadPayment(
     booking = "error";
   }
 
-  // Paid from credit: the money arrived on an earlier assessment and was
-  // reported then, so a second Purchase would count it twice.
-  if (changed && metaConfigured() && opts.method !== "credit" && !opts.sandbox) {
+  if (changed) {
     const { data: paid } = await admin
       .from("leads")
-      .select("email, phone_e164, final_price, currency, is_test")
+      .select(
+        "email, full_name, phone_e164, final_price, currency, is_test, selected_plan, session_id, pricing_region",
+      )
       .eq("id", leadId)
       .maybeSingle();
-    if (paid && !paid.is_test && Number(paid.final_price ?? 0) > 0) {
-      await sendMetaServerEvent({
-        event: "Purchase",
-        eventId: `purchase-${leadId}`,
+
+    if (paid && !paid.is_test && isResendConfigured()) {
+      const currency = (paid.currency ?? "PKR").toUpperCase();
+      let planPrice: string | null = null;
+      try {
+        const minor = toMinorUnits(Number(paid.final_price ?? 0), currency);
+        if (minor > 0) {
+          planPrice = formatMoney(
+            minor,
+            currency,
+            minorUnitExponent(currency),
+            paid.pricing_region,
+          );
+        }
+      } catch {
+        planPrice = null;
+      }
+      const emailResult = await sendPlanThankYouEmail({
+        fullName: paid.full_name,
         email: paid.email,
-        phone: paid.phone_e164,
-        value: Number(paid.final_price),
-        currency: paid.currency ?? "PKR",
-        actionSource: "system_generated",
+        planPrice,
+        selectedPlan: paid.selected_plan,
+        sessionId: paid.session_id,
+        showBankDetails: false,
+        leadId,
       });
+      if (!emailResult.ok) {
+        console.error("[confirmLeadPayment] thank-you email", emailResult.message);
+      }
+    }
+
+    // Paid from credit: the money arrived on an earlier assessment and was
+    // reported then, so a second Purchase would count it twice.
+    if (metaConfigured() && opts.method !== "credit" && !opts.sandbox) {
+      if (paid && !paid.is_test && Number(paid.final_price ?? 0) > 0) {
+        await sendMetaServerEvent({
+          event: "Purchase",
+          eventId: `purchase-${leadId}`,
+          email: paid.email,
+          phone: paid.phone_e164,
+          value: Number(paid.final_price),
+          currency: paid.currency ?? "PKR",
+          actionSource: "system_generated",
+        });
+      }
     }
   }
 

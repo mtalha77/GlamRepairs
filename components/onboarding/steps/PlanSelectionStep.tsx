@@ -195,21 +195,18 @@ type PlanSelectionStepProps = {
    */
   plans: PublicPlan[];
   /**
-   * HANDOVER-22 §4 — this component now renders at two points in the funnel:
-   * step 2 (the first real choice) and step 22 (the confirmation before
-   * payment). The step number drives the progress bar and the wording, so
-   * neither one has to lie about where the reader is.
+   * Plan is chosen once at step 2. The late confirmation card was removed.
    */
   step?: number;
 };
 
 export default function PlanSelectionStep({
-  backHref = `/onboarding/step/${ONBOARDING_FORM.planSelection - 1}`,
-  nextHref = `/onboarding/step/${ONBOARDING_FORM.planSelection + 1}`,
+  backHref = `/onboarding/step/${ONBOARDING_FORM.earlyPlanSelection - 1}`,
+  nextHref = `/onboarding/step/${ONBOARDING_FORM.earlyPlanSelection + 1}`,
   region,
   regions,
   plans,
-  step = ONBOARDING_PROGRESS.planSelection,
+  step = ONBOARDING_PROGRESS.earlyPlanSelection,
 }: PlanSelectionStepProps) {
   const isEarly = step === ONBOARDING_FORM.earlyPlanSelection;
   const paidPlan = plans.find((p) => p.planKey === PAID_PLAN_KEY);

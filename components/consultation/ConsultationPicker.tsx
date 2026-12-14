@@ -213,7 +213,7 @@ export default function ConsultationPicker(props: Props) {
         <p className="mt-4 text-sm text-brand-gray">Loading available times…</p>
       ) : days.length === 0 ? (
         <p className="mt-4 text-sm leading-relaxed text-brand-gray">
-          No consultation times are open right now. Carry on, and we will arrange your time with you on WhatsApp once your
+          No consultation times are open right now. Carry on, and we will arrange your time with you by email once your
           payment is confirmed.
         </p>
       ) : activeHold?.status === "booked" ? null : (

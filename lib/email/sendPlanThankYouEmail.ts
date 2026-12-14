@@ -4,20 +4,10 @@ import { escapeHtml, getResendConfig } from "@/lib/email/resendClient";
 import { leadDisplayRef } from "@/lib/leads/displayRef";
 
 /**
- * Email 1 of 2: the confirmation (Handover 78, 3 December 2026).
+ * Email 1 of 2: the confirmation.
  *
- * The old welcome email and the payment-confirmed email landed minutes
- * apart saying nearly the same thing; this is the one that remains. It is
- * sent when the form is completed, and:
- *
- *   payment due   one button, "Pay for your assessment", to the signed /pay
- *                 page (card when live, bank details, and the upload field
- *                 for a transfer screenshot). Nothing else competes.
- *   nothing due   no button. We have it, and the report arrives in 24 hours.
- *
- * Nothing here tells a client to use WhatsApp: payment proof is uploaded
- * on the /pay page. Written for a phone: short subject, the point in the
- * first line, the button above the fold. Replies go to a person.
+ * Payment is by card (Safepay) on the confirmation page. No bank transfer
+ * and no signed /pay link in this email.
  */
 
 export type PlanThankYouPayload = {
@@ -31,9 +21,9 @@ export type PlanThankYouPayload = {
   /** False when nothing is owed (a gift covered it, or the free plan). */
   showBankDetails?: boolean;
   international?: boolean;
-  /** The signed /pay link. Present whenever payment is due. */
+  /** Kept for callers; client emails no longer include a pay link. */
   payUrl?: string | null;
-  /** @deprecated the same link under its first name; read when payUrl is absent. */
+  /** @deprecated read when payUrl is absent. */
   cardPayUrl?: string | null;
 };
 
@@ -50,21 +40,27 @@ export async function sendPlanThankYouEmail(
   const amount = payload.planPrice?.trim() || null;
   const reference = leadDisplayRef(payload.sessionId);
   const isPaidPlan = Boolean(payload.selectedPlan && payload.selectedPlan !== "free");
-  const payUrl = payload.payUrl ?? payload.cardPayUrl ?? null;
-  const paymentDue = isPaidPlan && payload.showBankDetails !== false && Boolean(payUrl);
+  const paymentDue = isPaidPlan && payload.showBankDetails !== false;
 
-  const subject = paymentDue ? "We have your assessment: one step left" : "We have your assessment";
-  const opening = `Hi ${first}, we have your assessment and your photographs.`;
-  const due = amount ? `To start, pay ${amount}.` : "To start, pay for your assessment.";
+  // Paid-plan thank-you is sent only after payment (showBankDetails false).
+  const subject = paymentDue
+    ? "We have your assessment: one step left"
+    : "Thank you — your assessment is submitted";
+  const opening = paymentDue
+    ? `Hi ${first}, we have your answers and photographs saved.`
+    : `Hi ${first}, thank you. Your payment is confirmed and your assessment has been submitted.`;
+  const due = amount
+    ? `To submit, pay ${amount} by card on the page you just completed.`
+    : "To submit, pay by card on the page you just completed.";
   const after = paymentDue
-    ? "Your practitioner starts as soon as the payment is confirmed, and your report arrives within 24 hours of that."
+    ? "Your practitioner starts once payment is confirmed, and your report arrives within 24 hours of that."
     : "Your practitioner is reading them now, and your report arrives within 24 hours.";
   const refLine = reference ? `Your reference is ${reference}.` : "";
 
   const text = [
     opening,
     "",
-    ...(paymentDue ? [`${due} Card or bank transfer, on one page:`, payUrl!, ""] : []),
+    ...(paymentDue ? [due, ""] : []),
     after,
     "",
     ...(refLine ? [refLine] : []),
@@ -73,9 +69,8 @@ export async function sendPlanThankYouEmail(
     "The GlamRepairs Team",
   ].join("\n");
 
-  const button = paymentDue
-    ? `<p style="margin: 0 0 6px;">${escapeHtml(due)} Card or bank transfer, on one page.</p>
-       <p style="margin: 0 0 18px;"><a href="${escapeHtml(payUrl!)}" style="display: inline-block; background: #662d91; color: #ffffff; text-decoration: none; padding: 13px 26px; border-radius: 999px; font-weight: 600;">Pay for your assessment</a></p>`
+  const dueHtml = paymentDue
+    ? `<p style="margin: 0 0 18px;">${escapeHtml(due)}</p>`
     : "";
 
   const { data: sent, error } = await config.resend.emails.send({
@@ -86,7 +81,7 @@ export async function sendPlanThankYouEmail(
     html: `
       <div style="font-family: Arial, Helvetica, sans-serif; line-height: 1.6; color: #2b2b2b; max-width: 520px;">
         <p style="margin: 0 0 14px; font-size: 16px;">${escapeHtml(opening)}</p>
-        ${button}
+        ${dueHtml}
         <p style="margin: 0 0 14px;">${escapeHtml(after)}</p>
         ${refLine ? `<p style="margin: 0 0 14px; color: #4a4a4a;">${escapeHtml(refLine)}</p>` : ""}
         <p style="margin: 0 0 14px; color: #4a4a4a;">Questions? Reply to this email and a person will answer.</p>
@@ -100,8 +95,7 @@ export async function sendPlanThankYouEmail(
     leadId: payload.leadId,
     toEmail: email,
     subject,
-    // The pay link is a signed credential; the record keeps the wording.
-    body: payUrl ? text.split(payUrl).join("[pay link]") : text,
+    body: text,
     kind: "welcome",
     templateKey: "plan_thank_you",
     resendId: sent?.id ?? null,
