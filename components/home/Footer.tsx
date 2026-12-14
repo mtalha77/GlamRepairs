@@ -45,11 +45,13 @@ const resourceLinks = [
   { label: "See a real assessment", href: "/sample-assessment" },
   { label: "Online consultation in Pakistan", href: "/online-skin-consultation-pakistan" },
   { label: "How an assessment works", href: "/how-assessments-work" },
+  { label: "How to photograph your skin", href: "/how-to-photograph-your-skin" },
   { label: "Compare the options", href: "/compare" },
   { label: "Blog", href: "/blog" },
   { label: "Air quality and your skin", href: "/air-quality" },
   { label: "Credentials", href: "/credentials" },
   { label: "Editorial policy", href: "/editorial-policy" },
+  { label: "Press", href: "/press" },
 ];
 
 const socialLinks = [

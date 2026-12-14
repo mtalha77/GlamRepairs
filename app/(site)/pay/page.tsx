@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import PayByCardButton from "@/components/payments/PayByCardButton";
 import PaymentShell from "@/components/payments/PaymentShell";
 import { leadDisplayRef } from "@/lib/leads/displayRef";
+import TrackFunnelEvent from "@/components/analytics/TrackFunnelEvent";
 import { cardEligibility, verifyCardPayLink } from "@/lib/payments/cardCheckout";
 import { toMinorUnits } from "@/lib/payments/minorUnits";
 import { leadForPay, payState } from "@/lib/payments/proof";
@@ -78,6 +79,8 @@ export default async function PayPage({ searchParams }: Props) {
 
   return (
     <PaymentShell title="Pay for your assessment">
+      {/* Handover 81 Part 7: checkout_start, in the browser only. */}
+      <TrackFunnelEvent event="checkout_start" leadId={l} s={s} />
       <div className="rounded-2xl border border-brand-lavender/70 bg-white p-5">
         <p className="text-sm text-brand-gray">Amount</p>
         <p className="mt-1 font-serif text-3xl text-brand-ink">

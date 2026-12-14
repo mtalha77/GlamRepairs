@@ -63,6 +63,9 @@ const STATIC_ROUTES: {
   { path: "/editorial-policy", priority: 0.4, changeFrequency: "yearly" },
   // Handover 73 Part 3.2 — the assessment process, linked from every article.
   { path: "/how-assessments-work", priority: 0.5, changeFrequency: "monthly" },
+  // Handover 81 Parts 6 and 7.
+  { path: "/how-to-photograph-your-skin", priority: 0.5, changeFrequency: "yearly" },
+  { path: "/press", priority: 0.4, changeFrequency: "yearly" },
   { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
   // Handover 75 Part 3: Safepay requires a findable refund policy.

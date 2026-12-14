@@ -70,7 +70,7 @@ function toRecord(kind: Kind, r: GscRow, syncedAt: string) {
 }
 
 async function log(entry: {
-  kind: Kind | "index";
+  kind: Kind | "index" | "page_query";
   date_from?: string | null;
   date_to?: string | null;
   rows_written: number;
@@ -241,4 +241,45 @@ async function notConfigured(kind: "totals" | "index"): Promise<SyncResult> {
   const error = "GSC_SERVICE_ACCOUNT_KEY is not set in this deployment.";
   await log({ kind, rows_written: 0, ok: false, error });
   return { kind: "config", rows: 0, ok: false, error };
+}
+
+/**
+ * Handover 81 Part 5: page x query x country over the last `days` days,
+ * for the keyword-to-URL map. A snapshot: rows from earlier runs are
+ * removed once the new set is in, so the table always describes one window.
+ */
+export async function syncPageQueries(days = 90): Promise<SyncResult> {
+  const supabase = createAdminSupabaseClient();
+  const syncedAt = new Date().toISOString();
+  const from = isoDate(daysAgo(days + 2));
+  const to = isoDate(daysAgo(2));
+  try {
+    const rows = await searchAnalytics({ startDate: from, endDate: to, dimensions: ["page", "query", "country"] });
+    const records = rows.map((r) => ({
+      page: r.keys[0],
+      query: r.keys[1],
+      country: r.keys[2],
+      clicks: Math.round(r.clicks),
+      impressions: Math.round(r.impressions),
+      ctr: r.ctr,
+      position: r.position,
+      window_from: from,
+      window_to: to,
+      synced_at: syncedAt,
+    }));
+    for (let i = 0; i < records.length; i += BATCH) {
+      const { error } = await supabase
+        .from("gsc_page_query")
+        .upsert(records.slice(i, i + BATCH) as never, { onConflict: "page,query,country" });
+      if (error) throw new Error(`upsert gsc_page_query: ${error.message}`);
+    }
+    const { error: delError } = await supabase.from("gsc_page_query").delete().lt("synced_at", syncedAt);
+    if (delError) throw new Error(`prune gsc_page_query: ${delError.message}`);
+    await log({ kind: "page_query", date_from: from, date_to: to, rows_written: records.length, ok: true });
+    return { kind: "page_query", from, to, rows: records.length, ok: true };
+  } catch (err) {
+    const message = (err as Error).message.slice(0, 1000);
+    await log({ kind: "page_query", date_from: from, date_to: to, rows_written: 0, ok: false, error: message });
+    return { kind: "page_query", from, to, rows: 0, ok: false, error: message };
+  }
 }

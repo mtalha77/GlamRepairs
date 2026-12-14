@@ -269,6 +269,7 @@ export default async function BlogPostPage({
           reviewer={reviewer}
           datePublished={post.publishedAt ?? post.createdAt}
           reviewedAt={post.reviewedAt}
+          dateModified={post.updatedAt}
         />
       </div>
 

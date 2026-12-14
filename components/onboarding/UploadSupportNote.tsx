@@ -1,5 +1,5 @@
 import { ChatIcon, PhoneIcon } from "@/components/ui/ContactIcons";
-import { SITE } from "@/lib/seo/site";
+import { BUSINESS, SITE } from "@/lib/seo/site";
 
 /**
  * HOTFIX-9 §4 — help, at the point where people actually get stuck.
@@ -36,7 +36,7 @@ export default function UploadSupportNote() {
           Call
         </a>
         <a
-          href={`mailto:${SITE.email}`}
+          href={`mailto:${BUSINESS.email}`}
           className="inline-flex items-center gap-1.5 rounded-full border border-brand-border-light bg-white px-3.5 py-1.5 text-xs font-medium text-brand-primary transition-colors hover:border-brand-lavender sm:text-[0.8125rem]"
         >
           <ChatIcon className="h-3.5 w-3.5" />

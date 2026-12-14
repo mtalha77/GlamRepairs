@@ -9,6 +9,8 @@ import {
   settleCardPayment,
 } from "@/lib/payments/cardCheckout";
 import { verifySafepayWebhook } from "@/lib/payments/safepay";
+import { recordFunnelEvent, sendGaPaymentSuccess } from "@/lib/analytics/funnelServer";
+import { minorUnitExponent } from "@/lib/payments/minorUnits";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 
 /**
@@ -98,6 +100,19 @@ export async function handleSafepayWebhook(request: Request): Promise<Response> 
       const outcome = await settleCardPayment(row, payload);
       if (outcome === "error" || outcome === "mismatch") {
         console.error("[safepay webhook] settle", outcome, row.id, tracker);
+      }
+      // Handover 81 Part 7: payment_success, from here and nowhere else. The
+      // signature is verified above and the reporter API has confirmed the
+      // amount; the dedupe key makes a repeated webhook one event.
+      if (outcome === "paid" && row.lead_id && row.environment !== "sandbox") {
+        await recordFunnelEvent({ event: "payment_success", source: "webhook", leadId: row.lead_id });
+        let value: number | null = null;
+        try {
+          value = row.amount_minor / 10 ** minorUnitExponent(row.currency);
+        } catch {
+          value = null;
+        }
+        await sendGaPaymentSuccess({ leadId: row.lead_id, value, currency: row.currency });
       }
     } catch (err) {
       console.error("[safepay webhook] after", (err as Error).message);

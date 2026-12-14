@@ -2,6 +2,7 @@ import { logClientEmail } from "@/lib/email/logClientEmail";
 import { clientReplyTo } from "@/lib/email/replyTo";
 import { escapeHtml, getResendConfig } from "@/lib/email/resendClient";
 import { leadDisplayRef } from "@/lib/leads/displayRef";
+import { SITE } from "@/lib/seo/site";
 
 /**
  * Email 1 of 2: the confirmation.
@@ -56,6 +57,10 @@ export async function sendPlanThankYouEmail(
     ? "Your practitioner starts once payment is confirmed, and your report arrives within 24 hours of that."
     : "Your practitioner is reading them now, and your report arrives within 24 hours.";
   const refLine = reference ? `Your reference is ${reference}.` : "";
+  // Handover 81 Part 6. A retake is the most common delay; the guide is
+  // where we would point anyone asked for one.
+  const photoGuideUrl = `${SITE.url}/how-to-photograph-your-skin`;
+  const photoLine = "If a photograph is too dark or blurred to read, we will email you to ask for another. This shows how to take one:";
 
   const text = [
     opening,
@@ -64,6 +69,9 @@ export async function sendPlanThankYouEmail(
     after,
     "",
     ...(refLine ? [refLine] : []),
+    photoLine,
+    photoGuideUrl,
+    "",
     "Questions? Reply to this email and a person will answer.",
     "",
     "The GlamRepairs Team",
@@ -84,6 +92,7 @@ export async function sendPlanThankYouEmail(
         ${dueHtml}
         <p style="margin: 0 0 14px;">${escapeHtml(after)}</p>
         ${refLine ? `<p style="margin: 0 0 14px; color: #4a4a4a;">${escapeHtml(refLine)}</p>` : ""}
+        <p style="margin: 0 0 14px; color: #4a4a4a;">${escapeHtml(photoLine)} <a href="${escapeHtml(photoGuideUrl)}" style="color: #662d91;">how to photograph your skin</a>.</p>
         <p style="margin: 0 0 14px; color: #4a4a4a;">Questions? Reply to this email and a person will answer.</p>
         <p style="margin: 20px 0 0; color: #4a4a4a;">The GlamRepairs Team</p>
       </div>

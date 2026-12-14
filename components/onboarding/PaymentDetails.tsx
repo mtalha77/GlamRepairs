@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import PayByCardButton from "@/components/payments/PayByCardButton";
+import { trackFunnel } from "@/lib/analytics/funnel";
 import { trackMeta } from "@/lib/analytics/meta";
 import { useFunnelStore } from "@/lib/funnel/useFunnelStore";
 import { leadDisplayRef } from "@/lib/leads/displayRef";
@@ -36,6 +37,12 @@ export default function PaymentDetails({ region }: { region: PricingRegion }) {
   useEffect(() => {
     if (due > 0) trackMeta("InitiateCheckout", { value: due, currency: region.currency });
   }, [due, region.currency]);
+
+  // Handover 81 Part 7: the in-funnel pay screen is the first pay page a
+  // client sees. checkout_start, once per funnel session.
+  useEffect(() => {
+    if (due > 0 && sessionId) trackFunnel("checkout_start", { sessionId, plan: planId });
+  }, [due, sessionId, planId]);
 
   useEffect(() => {
     if (!sessionId || paymentOutcome?.isGifted) return;
