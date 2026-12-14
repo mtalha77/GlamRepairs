@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ClusterHub from "@/components/blog/ClusterHub";
 import EditorialStandards from "@/components/blog/EditorialStandards";
+import ContextualCta from "@/components/blog/ContextualCta";
 import RelatedReading from "@/components/blog/RelatedReading";
 import { clusterFor, isPublishableHub } from "@/lib/blog/clusters";
 import Breadcrumbs, { type Crumb } from "@/components/seo/Breadcrumbs";
@@ -293,6 +294,9 @@ export default async function BlogPostPage({
         className="prose-gr mt-10"
         dangerouslySetInnerHTML={{ __html: html }}
       />
+
+      {/* Handover 79 Priority 3: one line tied to this post's subject. */}
+      <ContextualCta slug={post.slug} cluster={post.cluster} />
 
       {post.faq.length ? (
         <section className="mt-14" aria-labelledby="post-faq">
