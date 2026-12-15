@@ -7,7 +7,10 @@ import { createHmac, timingSafeEqual } from "node:crypto";
  * "- " and "1. " lists, and [text](https://...) links. Everything is escaped
  * first, so copy edited in the studio cannot inject HTML.
  *
- * Variables: {{first_name}} and {{company}}. A [square-bracket blank] that
+ * Variables: {{first_name}}, {{company}} and {{why_them}}, the contact's
+ * personal line written at qualification from its fit reasons (Handover 84
+ * Part 5 step 6). A step that uses {{why_them}} refuses a contact without one.
+ * A [square-bracket blank] that
  * is not a link is unfinished copy; renderStep refuses it, and the database
  * refuses to activate a sequence that contains one.
  *
@@ -16,7 +19,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
  * make it one click in Gmail and Apple Mail.
  */
 
-export type RenderContact = { id: string; first_name: string | null; company: string | null };
+export type RenderContact = { id: string; first_name: string | null; company: string | null; personal_line?: string | null };
 export type RenderStep = { step_no: number; subject: string; body_md: string };
 
 const SITE = "https://www.glamrepairs.com";
@@ -63,7 +66,8 @@ function track(url: string, sequenceCode: string, contactId: string): string {
 function fill(text: string, c: RenderContact): string {
   return text
     .replace(/\{\{\s*first_name\s*\}\}/g, c.first_name?.trim() || "there")
-    .replace(/\{\{\s*company\s*\}\}/g, c.company?.trim() || "your brand");
+    .replace(/\{\{\s*company\s*\}\}/g, c.company?.trim() || "your brand")
+    .replace(/\{\{\s*why_them\s*\}\}/g, c.personal_line?.trim() || "[why_them]");
 }
 
 function inline(text: string, link: (url: string) => string): string {
@@ -107,6 +111,7 @@ export function renderStep(input: {
   const subject = fill(input.step.subject, input.contact);
   const body = fill(input.step.body_md, input.contact);
   const blanks = unresolvedPlaceholders(`${subject}\n${body}`);
+  if (blanks.includes("[why_them]")) return { ok: false, reason: "No personal line for this contact" };
   if (blanks.length) return { ok: false, reason: `Unfilled: ${blanks.join(", ")}` };
   if (!input.businessAddress.trim()) return { ok: false, reason: "No business address set." };
 
@@ -114,7 +119,7 @@ export function renderStep(input: {
   const unsub = unsubscribeUrl(input.contact.id);
   const why =
     input.audience === "practitioner"
-      ? "You are receiving this because you were in touch with Glam Repairs about working with us."
+      ? "You are receiving this because of your work with skin. We write to a small number of practitioners, by hand."
       : "You are receiving this because of your role at your company. We write to a small number of brands, by hand.";
 
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;line-height:1.6;color:#2b2b2b;max-width:560px;font-size:15px;">${toHtml(body, link)}

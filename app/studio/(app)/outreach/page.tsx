@@ -3,7 +3,9 @@ import { redirect } from "next/navigation";
 
 import { CsvImport, PauseControl, SettingsForm, SuppressForm } from "@/components/studio/outreach/OutreachAdmin";
 import { formatDay } from "@/lib/consultation/format";
+import { ClassifyEventButtons, DomainSuppressForm, ResumeSegmentForm } from "@/components/studio/outreach/Targeting";
 import { loadOutreachDashboard, rate } from "@/lib/outreach/studio";
+import { AUDIENCE_LABEL, loadApprovalQueue, loadTargetingHealth } from "@/lib/outreach/targeting";
 import { requireStudioMember } from "@/lib/studio/member";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +23,7 @@ export default async function OutreachPage() {
   if (!member) redirect("/studio/login");
   if (!member.isSuperAdmin) redirect("/studio");
 
-  const d = await loadOutreachDashboard();
+  const [d, t, approvals] = await Promise.all([loadOutreachDashboard(), loadTargetingHealth(), loadApprovalQueue()]);
   const s = d.settings;
   const m = d.metrics;
   const tile = (title: string, value: string, note?: string, strong?: boolean) => (
@@ -38,7 +40,19 @@ export default async function OutreachPage() {
     { ok: Boolean(s?.business_address?.trim()), text: s?.business_address?.trim() ? "Business address set" : "No business address: nothing sends without one" },
     { ok: !s?.paused, text: s?.paused ? `Paused: ${s.paused_reason ?? "no reason recorded"}` : "Not paused" },
     { ok: true, text: s?.non_pk_enabled ? "Sending outside Pakistan is on" : "Pakistan only (outside Pakistan is gated pending legal advice)" },
+    ...t.health.map((h) => ({
+      ok: !h.pause?.paused,
+      text: h.pause?.paused ? `${AUDIENCE_LABEL[h.audience]} paused for targeting: ${h.pause.reason ?? ""}` : `${AUDIENCE_LABEL[h.audience]}: not paused for targeting`,
+    })),
+    {
+      ok: true,
+      text: t.settings?.require_approval
+        ? `A person approves every new enrolment (${approvals.length} waiting)`
+        : "Approval is automatic while the health metrics hold",
+    },
   ];
+  const pctText = (v: number | null) => (v == null ? "no data" : `${v}%`);
+  const flag = (bad: boolean) => (bad ? "border-brand-error/50 bg-brand-error/5" : "border-brand-lavender/60");
 
   return (
     <div className="space-y-6">
@@ -63,6 +77,86 @@ export default async function OutreachPage() {
           ))}
         </ul>
         <PauseControl paused={Boolean(s?.paused)} />
+      </section>
+
+      <section className={card}>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className={h2}>Are we reaching the right people?</h2>
+          <p className="text-sm">
+            <Link href="/studio/outreach/approvals" className="text-brand-primary underline underline-offset-2">
+              Approvals ({approvals.length})
+            </Link>
+            {" · "}
+            <Link href="/studio/outreach/review" className="text-brand-primary underline underline-offset-2">
+              Weekly review and ICP weights
+            </Link>
+          </p>
+        </div>
+        <p className="text-sm text-brand-gray">
+          Misdirect is the headline: the share of classified replies saying we reached the wrong person or the wrong company. Opens
+          cannot tell you this. The run pauses a segment above {t.settings?.misdirect_pause_pct ?? 20}% misdirect or below{" "}
+          {t.settings?.positive_pause_pct ?? 15}% positive, once it has {t.settings?.min_sample_sends ?? 25} sends to judge.
+        </p>
+        {t.health.map((h) => (
+          <div key={h.audience} className="space-y-2">
+            <h3 className="text-sm font-semibold text-brand-ink">
+              {AUDIENCE_LABEL[h.audience]}: {h.sent} sent, {h.replies} replies ({h.classified} classified)
+            </h3>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+              <div className={`rounded-xl border p-3 ${flag((h.rates.misdirect ?? 0) > 10)}`}>
+                <p className="text-xs uppercase tracking-[0.06em] text-brand-gray">Misdirect</p>
+                <p className="mt-1 font-serif text-2xl text-brand-primary">{pctText(h.rates.misdirect)}</p>
+                <p className="text-xs text-brand-gray">healthy under 10%, pause over 20%</p>
+              </div>
+              <div className={`rounded-xl border p-3 ${flag(h.rates.positive != null && h.rates.positive < 25)}`}>
+                <p className="text-xs uppercase tracking-[0.06em] text-brand-gray">Positive</p>
+                <p className="mt-1 font-serif text-xl text-brand-ink">{pctText(h.rates.positive)}</p>
+                <p className="text-xs text-brand-gray">healthy over 40%, review ICP under 25%</p>
+              </div>
+              <div className={`rounded-xl border p-3 ${flag((h.rates.bounce ?? 0) >= 2)}`}>
+                <p className="text-xs uppercase tracking-[0.06em] text-brand-gray">Bounce</p>
+                <p className="mt-1 font-serif text-xl text-brand-ink">{pctText(h.rates.bounce)}</p>
+                <p className="text-xs text-brand-gray">under 2%</p>
+              </div>
+              <div className={`rounded-xl border p-3 ${flag((h.rates.complaint ?? 0) >= 0.1)}`}>
+                <p className="text-xs uppercase tracking-[0.06em] text-brand-gray">Complaint</p>
+                <p className="mt-1 font-serif text-xl text-brand-ink">{pctText(h.rates.complaint)}</p>
+                <p className="text-xs text-brand-gray">under 0.1%</p>
+              </div>
+              <div className={`rounded-xl border p-3 ${flag((h.rates.yield ?? 0) > 80)}`}>
+                <p className="text-xs uppercase tracking-[0.06em] text-brand-gray">Qualification yield</p>
+                <p className="mt-1 font-serif text-xl text-brand-ink">{pctText(h.rates.yield)}</p>
+                <p className="text-xs text-brand-gray">
+                  {h.qualified} of {h.sourced} sourced; {h.held} held, {h.rejected} rejected.{" "}
+                  {(h.rates.yield ?? 0) > 80 ? "Over 80%: the gate is not filtering. Tighten it." : "Healthy 30 to 60%."}
+                </p>
+              </div>
+            </div>
+            {h.pause?.paused ? <ResumeSegmentForm audience={h.audience} /> : null}
+          </div>
+        ))}
+        {t.unclassified.length ? (
+          <div className="space-y-2 rounded-xl bg-brand-lavender/30 p-4">
+            <p className="text-sm font-semibold text-brand-ink">
+              {t.unclassified.length} replies need a class. Unclassified replies mean no misdirect rate.
+            </p>
+            <ul className="space-y-2">
+              {t.unclassified.map((u) => (
+                <li key={u.eventId} className="space-y-1 text-sm">
+                  <Link href={`/studio/outreach/contacts/${u.contactId}`} className="text-brand-primary underline underline-offset-2">
+                    {u.company ? `${u.company}, ` : ""}
+                    {u.email}
+                  </Link>{" "}
+                  <span className={u.overdue ? "text-brand-error-strong" : "text-brand-gray"}>
+                    replied {formatDay(u.at)}
+                    {u.overdue ? ", over 24 hours ago" : ""}
+                  </span>
+                  <ClassifyEventButtons eventId={u.eventId} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </section>
 
       <section className={card}>
@@ -178,6 +272,7 @@ export default async function OutreachPage() {
       <section className={card}>
         <h2 className={h2}>Never email an address</h2>
         <SuppressForm />
+        <DomainSuppressForm />
         {d.recentSuppressions.length ? (
           <ul className="space-y-0.5 text-xs text-brand-gray">
             {d.recentSuppressions.map((x) => (
