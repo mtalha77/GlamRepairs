@@ -31,13 +31,14 @@ export type CsvPreview = {
   total: number;
   importable: number;
   invalid: number;
+  noSource: number;
   alreadyContacts: number;
   blocked: { email: string; reason: string }[];
   noCountry: number;
   sample: ParsedContact[];
 };
 
-async function readCsv(formData: FormData): Promise<{ contacts: ParsedContact[]; invalid: number } | { error: string }> {
+async function readCsv(formData: FormData): Promise<{ contacts: ParsedContact[]; invalid: number; noSource: number } | { error: string }> {
   const file = formData.get("file");
   if (!(file instanceof File)) return { error: "Choose a CSV file." };
   const bytes = new Uint8Array(await file.arrayBuffer());
@@ -46,7 +47,7 @@ async function readCsv(formData: FormData): Promise<{ contacts: ParsedContact[];
   const country = String(formData.get("defaultCountry") ?? "").trim().toUpperCase() || null;
   const mapped = mapRows(parseCsv(new TextDecoder().decode(bytes)), country);
   if (mapped.error) return { error: mapped.error };
-  return { contacts: mapped.contacts, invalid: mapped.invalid };
+  return { contacts: mapped.contacts, invalid: mapped.invalid, noSource: mapped.noSource };
 }
 
 /** Handover 68 §4.1: what the file holds and what would happen, before anything is stored. */
@@ -69,9 +70,10 @@ export async function previewOutreachCsv(formData: FormData): Promise<OutreachRe
     ok: true,
     message: "Preview ready.",
     data: {
-      total: parsed.contacts.length + parsed.invalid,
+      total: parsed.contacts.length + parsed.invalid + parsed.noSource,
       importable: fresh.length,
       invalid: parsed.invalid,
+      noSource: parsed.noSource,
       alreadyContacts: existingSet.size,
       blocked,
       noCountry: fresh.filter((c) => !c.country_code).length,
@@ -105,10 +107,12 @@ export async function importOutreachCsv(formData: FormData): Promise<OutreachRes
   const rows = parsed.contacts.map((c) => ({
     ...c,
     list_id: list.id,
+    audience,
     // Handover 69 §2.4: only addresses someone has checked are ever sent to.
     email_status: checked ? "valid" : "unknown",
     email_status_set_by: checked ? g.userId : null,
     email_status_set_at: checked ? now : null,
+    email_verified_at: checked ? now : null,
   }));
   const { data: inserted, error } = rows.length
     ? await db.from("outreach_contacts").upsert(rows, { onConflict: "email", ignoreDuplicates: true }).select("id")
@@ -117,7 +121,7 @@ export async function importOutreachCsv(formData: FormData): Promise<OutreachRes
   revalidate();
   return {
     ok: true,
-    message: `Imported ${inserted?.length ?? 0} contacts into "${name}". ${rows.length - (inserted?.length ?? 0)} were already on another list. Nobody has been emailed.`,
+    message: `Imported ${inserted?.length ?? 0} contacts into "${name}". ${rows.length - (inserted?.length ?? 0)} were already on another list.${parsed.noSource ? ` ${parsed.noSource} rows had no source URL and were left out.` : ""} Nobody is qualified yet: score each one on its contact page before it can be enrolled.`,
     data: { listId: list.id },
   };
 }
@@ -126,10 +130,28 @@ export async function setContactsEmailStatus(input: { contactIds: string[]; stat
   const g = await superAdmin();
   if ("error" in g) return { ok: false, error: g.error as string };
   if (!input.contactIds.length) return { ok: false, error: "Select contacts first." };
-  const { error } = await outreachDb()
-    .from("outreach_contacts")
-    .update({ email_status: input.status, email_status_set_by: g.userId, email_status_set_at: new Date().toISOString() })
-    .in("id", input.contactIds.slice(0, 2000));
+  const now = new Date().toISOString();
+  const ids = input.contactIds.slice(0, 2000);
+  const db = outreachDb();
+  // Handover 84: a mailbox that is no longer verified can no longer be qualified.
+  const { error } =
+    input.status === "valid"
+      ? await db
+          .from("outreach_contacts")
+          .update({ email_status: "valid", email_status_set_by: g.userId, email_status_set_at: now, email_verified_at: now })
+          .in("id", ids)
+          .is("email_verified_at", null)
+      : await db
+          .from("outreach_contacts")
+          .update({ email_status: input.status, email_status_set_by: g.userId, email_status_set_at: now, email_verified_at: null, qualified_at: null, qualified_by: null })
+          .in("id", ids);
+  if (!error && input.status !== "valid") {
+    await db
+      .from("outreach_enrolments")
+      .update({ status: "exited", exit_reason: `address marked ${input.status}`, next_send_at: null })
+      .in("contact_id", ids)
+      .in("status", ["active", "paused"]);
+  }
   if (error) return { ok: false, error: error.message };
   revalidate();
   return { ok: true, message: `Marked ${input.contactIds.length} as ${input.status}.` };
@@ -141,14 +163,22 @@ export type EnrolPreview = { sequenceName: string; eligible: number; excluded: R
 
 async function eligibleFor(listId: string, sequenceId: string) {
   const db = outreachDb();
-  const { data: contacts } = await db.from("outreach_contacts").select("id, email, email_status, status").eq("list_id", listId);
+  const { data: contacts } = await db
+    .from("outreach_contacts")
+    .select("id, email, email_status, status, qualified_at, disqualified, fit_score")
+    .eq("list_id", listId);
   const { data: enrolled } = await db.from("outreach_enrolments").select("contact_id").eq("sequence_id", sequenceId);
   const already = new Set((enrolled ?? []).map((e: { contact_id: string }) => e.contact_id));
   const eligible: string[] = [];
   const excluded: Record<string, number> = {};
   const bump = (k: string) => (excluded[k] = (excluded[k] ?? 0) + 1);
-  for (const c of (contacts ?? []) as { id: string; email: string; email_status: string; status: string }[]) {
+  type Row = { id: string; email: string; email_status: string; status: string; qualified_at: string | null; disqualified: boolean; fit_score: number | null };
+  for (const c of (contacts ?? []) as Row[]) {
     if (already.has(c.id)) bump("already in this sequence");
+    // Handover 84 Part 2: the job refuses anyone not qualified. The database refuses them too.
+    else if (c.disqualified) bump("disqualified");
+    else if (c.fit_score == null) bump("not scored yet");
+    else if (!c.qualified_at) bump("not qualified (hold, reject or a gate missing)");
     else if (c.email_status === "invalid") bump("invalid address");
     else if (!["new", "complete"].includes(c.status)) bump(`status: ${c.status}`);
     else {
@@ -203,7 +233,7 @@ export async function enrolList(input: { listId: string; sequenceCode: string; c
   revalidate();
   return {
     ok: true,
-    message: `Enrolled ${eligible.length} in "${seq.name}". Step 1 goes out from the next hourly run, within the daily cap, in business hours, and only to validated addresses with the sequence switched on.`,
+    message: `Enrolled ${eligible.length} in "${seq.name}". While approval is required, each waits in Outreach > Approvals; once approved, step 1 goes out from the next hourly run, within the daily cap and business hours, with the sequence switched on.`,
   };
 }
 

@@ -74,7 +74,12 @@ export type ParsedContact = {
   company: string | null;
   role_title: string | null;
   country_code: string | null;
+  /** Handover 84: where this contact was found. Required; a row without one is not imported. */
+  source_url: string;
+  second_source_url: string | null;
 };
+
+const URL_RE = /^https?:\/\/\S+\.\S+/i;
 
 const HEADER_ALIASES: Record<keyof ParsedContact, string[]> = {
   email: ["email", "email address", "e-mail", "work email"],
@@ -82,20 +87,37 @@ const HEADER_ALIASES: Record<keyof ParsedContact, string[]> = {
   company: ["company", "brand", "organisation", "organization", "company name"],
   role_title: ["role_title", "role", "title", "job title", "position"],
   country_code: ["country_code", "country", "country code"],
+  source_url: ["source_url", "source", "source url", "url", "website", "instagram"],
+  second_source_url: ["second_source_url", "second source", "second_source", "linkedin", "source 2"],
 };
 
 /** Header row mapped by name, so column order does not matter. Email is required. */
-export function mapRows(rows: string[][], defaultCountry: string | null): { contacts: ParsedContact[]; invalid: number; error: string | null } {
-  if (rows.length < 2) return { contacts: [], invalid: 0, error: "The file needs a header row and at least one contact." };
-  if (rows.length - 1 > MAX_ROWS) return { contacts: [], invalid: 0, error: `At most ${MAX_ROWS} contacts per file.` };
+export function mapRows(
+  rows: string[][],
+  defaultCountry: string | null,
+): { contacts: ParsedContact[]; invalid: number; noSource: number; error: string | null } {
+  if (rows.length < 2) return { contacts: [], invalid: 0, noSource: 0, error: "The file needs a header row and at least one contact." };
+  if (rows.length - 1 > MAX_ROWS) return { contacts: [], invalid: 0, noSource: 0, error: `At most ${MAX_ROWS} contacts per file.` };
   const header = rows[0].map((h) => h.trim().toLowerCase());
   const col = (k: keyof ParsedContact) => header.findIndex((h) => HEADER_ALIASES[k].includes(h));
-  const idx = { email: col("email"), first_name: col("first_name"), company: col("company"), role_title: col("role_title"), country_code: col("country_code") };
-  if (idx.email < 0) return { contacts: [], invalid: 0, error: 'No "email" column found in the header row.' };
+  const idx = {
+    email: col("email"),
+    first_name: col("first_name"),
+    company: col("company"),
+    role_title: col("role_title"),
+    country_code: col("country_code"),
+    source_url: col("source_url"),
+    second_source_url: col("second_source_url"),
+  };
+  if (idx.email < 0) return { contacts: [], invalid: 0, noSource: 0, error: 'No "email" column found in the header row.' };
+  if (idx.source_url < 0) {
+    return { contacts: [], invalid: 0, noSource: 0, error: 'No "source_url" column. Every contact needs the link where it was found.' };
+  }
 
   const seen = new Set<string>();
   const contacts: ParsedContact[] = [];
   let invalid = 0;
+  let noSource = 0;
   for (const r of rows.slice(1)) {
     const email = (r[idx.email] ?? "").trim().toLowerCase();
     if (!EMAIL_RE.test(email)) {
@@ -106,17 +128,29 @@ export function mapRows(rows: string[][], defaultCountry: string | null): { cont
     seen.add(email);
     const get = (i: number) => (i >= 0 ? (r[i] ?? "").trim().slice(0, 120) || null : null);
     const country = (get(idx.country_code) ?? defaultCountry ?? "").toUpperCase();
+    const url = (i: number) => {
+      const v = i >= 0 ? (r[i] ?? "").trim().slice(0, 500) : "";
+      return URL_RE.test(v) ? v : null;
+    };
+    const source = url(idx.source_url);
+    if (!source) {
+      noSource++;
+      continue;
+    }
+    const second = url(idx.second_source_url);
     contacts.push({
       email,
       first_name: get(idx.first_name)?.split(/\s+/)[0] ?? null,
       company: get(idx.company),
       role_title: get(idx.role_title),
       country_code: /^[A-Z]{2}$/.test(country) ? country : null,
+      source_url: source,
+      second_source_url: second && second.toLowerCase() !== source.toLowerCase() ? second : null,
     });
   }
   const total = rows.length - 1;
   if (total > 0 && invalid / total > MAX_INVALID_SHARE) {
-    return { contacts: [], invalid, error: `${invalid} of ${total} rows are not valid email addresses. That is usually the wrong file, so nothing was imported.` };
+    return { contacts: [], invalid, noSource, error: `${invalid} of ${total} rows are not valid email addresses. That is usually the wrong file, so nothing was imported.` };
   }
-  return { contacts, invalid, error: null };
+  return { contacts, invalid, noSource, error: null };
 }
