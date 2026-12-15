@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { outreachDb } from "@/lib/outreach/config";
-import { checkCsvBytes, mapRows, parseCsv, type ParsedContact } from "@/lib/outreach/csv";
+import { checkCsvBytes, mapRows, parseCsv, type DropReason, type ParsedContact } from "@/lib/outreach/csv";
 import { suppressAddress } from "@/lib/outreach/suppress";
 import { requireStudioMember } from "@/lib/studio/member";
 
@@ -27,27 +27,42 @@ const revalidate = () => revalidatePath(PATH, "layout");
 
 // ── Lists ───────────────────────────────────────────────────────────────
 
+function describeDropped(dropped: Partial<Record<DropReason, number>>): string {
+  const parts = Object.entries(dropped).map(([why, n]) => `${n} ${why}`);
+  return parts.length ? ` Left out: ${parts.join(", ")}.` : "";
+}
+
 export type CsvPreview = {
   total: number;
   importable: number;
   invalid: number;
-  noSource: number;
+  dropped: Partial<Record<DropReason, number>>;
+  emDashesReplaced: number;
   alreadyContacts: number;
   blocked: { email: string; reason: string }[];
   noCountry: number;
   sample: ParsedContact[];
 };
 
-async function readCsv(formData: FormData): Promise<{ contacts: ParsedContact[]; invalid: number; noSource: number } | { error: string }> {
+type ReadCsv = {
+  contacts: ParsedContact[];
+  invalid: number;
+  dropped: Partial<Record<DropReason, number>>;
+  emDashesReplaced: number;
+};
+
+async function readCsv(formData: FormData): Promise<ReadCsv | { error: string }> {
   const file = formData.get("file");
   if (!(file instanceof File)) return { error: "Choose a CSV file." };
   const bytes = new Uint8Array(await file.arrayBuffer());
   const bad = checkCsvBytes(bytes);
   if (bad) return { error: bad };
   const country = String(formData.get("defaultCountry") ?? "").trim().toUpperCase() || null;
-  const mapped = mapRows(parseCsv(new TextDecoder().decode(bytes)), country);
+  const audience = String(formData.get("audience") ?? "");
+  if (audience !== "brand" && audience !== "practitioner") return { error: "Choose who the list is for. Rows for the other audience are left out." };
+  const mapped = mapRows(parseCsv(new TextDecoder().decode(bytes)), country, audience);
   if (mapped.error) return { error: mapped.error };
-  return { contacts: mapped.contacts, invalid: mapped.invalid, noSource: mapped.noSource };
+  return { contacts: mapped.contacts, invalid: mapped.invalid, dropped: mapped.dropped, emDashesReplaced: mapped.emDashesReplaced };
 }
 
 /** Handover 68 §4.1: what the file holds and what would happen, before anything is stored. */
@@ -70,10 +85,11 @@ export async function previewOutreachCsv(formData: FormData): Promise<OutreachRe
     ok: true,
     message: "Preview ready.",
     data: {
-      total: parsed.contacts.length + parsed.invalid + parsed.noSource,
+      total: parsed.contacts.length + parsed.invalid + Object.values(parsed.dropped).reduce((n, x) => n + (x ?? 0), 0),
       importable: fresh.length,
       invalid: parsed.invalid,
-      noSource: parsed.noSource,
+      dropped: parsed.dropped,
+      emDashesReplaced: parsed.emDashesReplaced,
       alreadyContacts: existingSet.size,
       blocked,
       noCountry: fresh.filter((c) => !c.country_code).length,
@@ -107,12 +123,11 @@ export async function importOutreachCsv(formData: FormData): Promise<OutreachRes
   const rows = parsed.contacts.map((c) => ({
     ...c,
     list_id: list.id,
-    audience,
     // Handover 69 §2.4: only addresses someone has checked are ever sent to.
+    // The mailbox itself is verified at qualification, not at import (import spec).
     email_status: checked ? "valid" : "unknown",
     email_status_set_by: checked ? g.userId : null,
     email_status_set_at: checked ? now : null,
-    email_verified_at: checked ? now : null,
   }));
   const { data: inserted, error } = rows.length
     ? await db.from("outreach_contacts").upsert(rows, { onConflict: "email", ignoreDuplicates: true }).select("id")
@@ -121,7 +136,7 @@ export async function importOutreachCsv(formData: FormData): Promise<OutreachRes
   revalidate();
   return {
     ok: true,
-    message: `Imported ${inserted?.length ?? 0} contacts into "${name}". ${rows.length - (inserted?.length ?? 0)} were already on another list.${parsed.noSource ? ` ${parsed.noSource} rows had no source URL and were left out.` : ""} Nobody is qualified yet: score each one on its contact page before it can be enrolled.`,
+    message: `Imported ${inserted?.length ?? 0} contacts into "${name}". ${rows.length - (inserted?.length ?? 0)} were already on another list.${describeDropped(parsed.dropped)} Nobody is qualified yet: score each one on its contact page before it can be enrolled.`,
     data: { listId: list.id },
   };
 }

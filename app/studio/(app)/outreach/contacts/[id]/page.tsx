@@ -32,6 +32,7 @@ export default async function OutreachContactPage({ params }: { params: Promise<
     email_verified_at: string | null;
     qualified_at: string | null;
     personal_line: string | null;
+    custom: { last_name?: string; website?: string; notes?: string } | null;
   };
   const db = outreachDb();
   const [icp, { data: sends }] = await Promise.all([
@@ -64,6 +65,13 @@ export default async function OutreachContactPage({ params }: { params: Promise<
         <p className={`mt-1 text-sm ${q.qualified_at ? "text-brand-success-strong" : "text-brand-error-strong"}`}>
           {AUDIENCE_LABEL[q.audience]} · {state}
         </p>
+        {q.custom?.last_name || q.custom?.website || q.custom?.notes ? (
+          <p className="mt-1 text-sm text-brand-gray">
+            {[q.custom?.last_name ? `Surname: ${q.custom.last_name}` : null, q.custom?.website ? `Website: ${q.custom.website}` : null, q.custom?.notes ? `Notes: ${q.custom.notes}` : null]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+        ) : null}
       </div>
       <section className="space-y-3 rounded-2xl border border-brand-lavender/70 bg-white p-5">
         <h2 className="font-serif text-lg text-brand-primary">Qualify</h2>

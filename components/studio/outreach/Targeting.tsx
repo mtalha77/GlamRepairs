@@ -145,12 +145,14 @@ export function QualifyForm({
         <span>The mailbox is verified (a verification tool says deliverable, or they published it themselves).</span>
       </label>
       <label className={label}>
-        <span className="text-brand-gray">Why them, one sentence from what you checked (fills {"{{why_them}}"} in the email)</span>
+        <span className="text-brand-gray">
+          Why them: one or two true sentences, checkable from the source, that could not be sent to anyone else (fills {"{{why_them}}"}, under the greeting)
+        </span>
         <textarea
           value={v.personalLine}
           onChange={(e) => setV({ ...v, personalLine: e.target.value })}
           rows={2}
-          maxLength={300}
+          maxLength={400}
           placeholder="Your vitamin C serum launch last month is exactly the kind of product customers start too strong."
           className={formInputClassName}
         />
