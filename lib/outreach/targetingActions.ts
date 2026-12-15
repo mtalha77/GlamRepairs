@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import type { OutreachResult } from "@/lib/outreach/actions";
 import { outreachDb } from "@/lib/outreach/config";
+import { WHY_THEM_MAX } from "@/lib/outreach/csv";
 import { loadIcp } from "@/lib/outreach/icp";
 import { gate, isReplyClass, isUrl, scoreContact, type ReplyClass } from "@/lib/outreach/scoring";
 import { suppressAddress } from "@/lib/outreach/suppress";
@@ -55,7 +56,8 @@ export async function qualifyContact(input: QualifyInput): Promise<OutreachResul
   const second = input.secondSourceUrl.trim() || null;
   if (!isUrl(sourceUrl)) return { ok: false, error: "The source URL must be a full link, starting https://." };
   if (second && !isUrl(second)) return { ok: false, error: "The second source must be a full link, starting https://." };
-  const personalLine = input.personalLine.trim().slice(0, 300) || null;
+  const personalLine = input.personalLine.trim() || null;
+  if (personalLine && personalLine.length > WHY_THEM_MAX) return { ok: false, error: `Keep why them to ${WHY_THEM_MAX} characters, one or two sentences.` };
   if (personalLine?.includes("—")) return { ok: false, error: "No em dashes. Use a comma or a full stop." };
 
   const icp = await loadIcp(c.audience);
