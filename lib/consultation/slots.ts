@@ -139,8 +139,14 @@ async function leadFacts(where: {
   let query = supabase
     .from("leads")
     .select("id, is_test, deleted_at, selected_plan, includes_video_call, payment_status")
+    .order("created_at", { ascending: false })
     .limit(1);
-  query = where.leadId ? query.eq("id", where.leadId) : query.eq("session_id", where.sessionId ?? "");
+  if (where.leadId) {
+    query = query.eq("id", where.leadId);
+  } else {
+    // Ignore soft-deleted rows so a reused browser session can book again.
+    query = query.eq("session_id", where.sessionId ?? "").is("deleted_at", null);
+  }
   const { data } = await query.maybeSingle();
   if (!data) return null;
   // Consent picker sends the plan from the funnel store (e.g. transform /
@@ -155,7 +161,12 @@ async function leadFacts(where: {
       .select("includes_video_call")
       .eq("plan_key", planKey)
       .maybeSingle();
-    if (plan) includesVideoCall = Boolean(plan.includes_video_call);
+    if (plan) {
+      includesVideoCall = Boolean(plan.includes_video_call);
+    } else if (planKey === "transform") {
+      // Same fallback as lib/plans/planSettings FALLBACKS when the row is missing.
+      includesVideoCall = true;
+    }
   }
   return {
     id: data.id,
@@ -173,7 +184,16 @@ export type HoldResult =
 const TAKEN = "That time was just taken, please choose another.";
 
 async function holdForLead(lead: LeadFacts, slotId: string): Promise<HoldResult> {
-  if (lead.deleted || !lead.includesVideoCall) {
+  // Keep these messages separate — a soft-deleted lead used to share the
+  // "plan does not include video" copy and confused Transform (Rs 3,000) clients.
+  if (lead.deleted) {
+    return {
+      ok: false,
+      reason: "not_eligible",
+      message: "This booking session was closed. Please refresh the page and try again.",
+    };
+  }
+  if (!lead.includesVideoCall) {
     return { ok: false, reason: "not_eligible", message: "Your plan does not include a video consultation." };
   }
   // §9 — test leads cannot book: a test on production would otherwise take

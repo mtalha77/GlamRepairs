@@ -100,8 +100,10 @@ async function findLeadBySession(sessionId: string) {
   const config = restConfig();
   if (!config) return null;
 
+  // Soft-deleted leads must not block a returning browser that still has the
+  // same session id (hold then wrongly said "plan does not include video").
   const response = await fetch(
-    `${config.base}/rest/v1/leads?session_id=eq.${encodeURIComponent(sessionId)}&select=id,photos_expire_at,funnel_complete&limit=1`,
+    `${config.base}/rest/v1/leads?session_id=eq.${encodeURIComponent(sessionId)}&deleted_at=is.null&select=id,photos_expire_at,funnel_complete&order=created_at.desc&limit=1`,
     { headers: restHeaders(config.key) },
   );
 
