@@ -25,6 +25,8 @@ import { logSuppressedEmail } from "@/lib/testPortal/email";
 import { getTestSession, scopedSessionId } from "@/lib/testPortal/session";
 import { listAcceptedPlanKeys } from "@/lib/plans/planSettings";
 import { gaClientIdFromCookie, recordFunnelEvent } from "@/lib/analytics/funnelServer";
+import { checkGiftCode } from "@/lib/gifts/issueGiftCode";
+import { normaliseGiftCode } from "@/lib/gifts/giftCodes";
 
 function isConfigured() {
   return Boolean(
@@ -177,6 +179,19 @@ export async function POST(request: Request) {
   const test = await getTestSession();
   body.sessionId = scopedSessionId(body.sessionId, test);
   if (test) body.giftCode = null;
+
+  // Drop a stale/spent coupon before insert. The browser may still show a
+  // localStorage code that was already redeemed — Safepay then charged full
+  // price while the UI said Rs 10.
+  if (body.giftCode) {
+    const code = normaliseGiftCode(body.giftCode);
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      request.headers.get("x-real-ip") ||
+      `submit-${body.sessionId.slice(0, 8)}`;
+    const gift = await checkGiftCode(code, null, ip);
+    body.giftCode = gift.valid ? code : null;
+  }
 
   // Handover 70 §2.4: a submitted assessment names a plan plan_settings has.
   // The plan step gates this in the browser; this is the check that holds.

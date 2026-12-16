@@ -66,6 +66,7 @@ type ConsentContextValue = {
   } | null;
   practitioners: ChoosablePractitioner[];
   freePlan: boolean;
+  giftWarn: string | null;
 };
 
 const ConsentContext = createContext<ConsentContextValue | null>(null);
@@ -195,6 +196,7 @@ function ConsentContent() {
     consultation,
     practitioners,
     freePlan,
+    giftWarn,
   } = useConsent();
   const chosen = useFunnelStore((s) => s.answers[PREFERRED_PRACTITIONER_KEY]);
   const chosenSlug = typeof chosen === "string" && practitioners.some((p) => p.slug === chosen) ? chosen : null;
@@ -269,6 +271,12 @@ function ConsentContent() {
         </div>
       </div>
 
+      {giftWarn ? (
+        <p role="alert" className="mt-5 text-sm leading-relaxed text-brand-error-strong">
+          {giftWarn}
+        </p>
+      ) : null}
+
       <p className="mt-5 text-xs leading-relaxed text-brand-gray sm:mt-6 sm:text-[0.8125rem]">
         After you agree, we&apos;ll save your answers and take you to payment.
       </p>
@@ -295,6 +303,7 @@ export default function ConsentStep({
 }: ConsentStepProps) {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [giftWarn, setGiftWarn] = useState<string | null>(null);
   const [privateReview, setPrivateReview] = useStepAnswer<boolean>(
     "onboarding.consentPrivateReview",
     false,
@@ -336,8 +345,29 @@ export default function ConsentStep({
     // The wording on screen right now, recorded on the lead by insertLead.
     setAnswer("onboarding.consentVersion", CONSENT_VERSION);
 
+    setGiftWarn(null);
     const store = useFunnelStore.getState();
-    const planId = store.selectedPlan as PlanId | null;
+    const hadGift = Boolean(store.giftCode);
+    // Re-check the coupon so a spent/stale code cannot show "Rs 10" then
+    // open Safepay at Rs 3,000.
+    if (store.giftCode) {
+      const { checkGiftCodeAction } = await import("@/lib/gifts/checkCodeAction");
+      const gift = await checkGiftCodeAction(store.giftCode);
+      if (!gift.code) {
+        store.setGiftCode(null);
+      } else {
+        store.setGiftCode(gift.code, gift.discountPct);
+      }
+    }
+    const fresh = useFunnelStore.getState();
+    if (hadGift && !fresh.giftCode) {
+      setIsSubmitting(false);
+      setGiftWarn(
+        "That coupon is no longer valid (already used or expired). Go back to the plan step, apply a new code, or continue at the full price.",
+      );
+      return;
+    }
+    const planId = fresh.selectedPlan as PlanId | null;
     const planName = planId ? PLAN_NAMES[planId] : undefined;
     const planPrice = planId ? formatRegionPrice(region, planId) : undefined;
 
@@ -358,10 +388,10 @@ export default function ConsentStep({
 
     // Storage upload happens regardless — the funnel needs the photos on the lead row.
     const submitResult = await submitLead({
-      sessionId: store.sessionId,
-      fullName: store.fullName || String(store.answers["onboarding.firstName"] ?? ""),
-      email: store.email || String(store.answers["onboarding.email"] ?? ""),
-      selectedPlan: store.selectedPlan,
+      sessionId: fresh.sessionId,
+      fullName: fresh.fullName || String(fresh.answers["onboarding.firstName"] ?? ""),
+      email: fresh.email || String(fresh.answers["onboarding.email"] ?? ""),
+      selectedPlan: fresh.selectedPlan,
       planName,
       planPrice,
       // HOTFIX-7 §1 — record what was quoted, not a server-side re-guess.
@@ -370,10 +400,10 @@ export default function ConsentStep({
       listPrice: planId ? priceForPlan(region, planId) : undefined,
       selfieDataUrl: photoDataUrls[0] ?? null,
       photoDataUrls,
-      answers: store.answers,
+      answers: fresh.answers,
       // HANDOVER-20 Part 2 — the trigger validates and redeems this.
-      giftCode: store.giftCode,
-      markTest: store.markTest,
+      giftCode: fresh.giftCode,
+      markTest: fresh.markTest,
     });
 
     if (submitResult?.ok === true) {
@@ -389,12 +419,12 @@ export default function ConsentStep({
     const needsCardPay = Boolean(planId && planId !== "free" && !gifted);
 
     // Paid plans go straight to Safepay — no intermediate payment card.
-    if (needsCardPay && store.sessionId) {
+    if (needsCardPay && fresh.sessionId) {
       try {
         const res = await fetch("/api/payments/create", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sessionId: store.sessionId }),
+          body: JSON.stringify({ sessionId: fresh.sessionId }),
         });
         const data = (await res.json().catch(() => ({}))) as {
           ok?: boolean;
@@ -429,6 +459,7 @@ export default function ConsentStep({
         onSubmit,
         practitioners,
         freePlan: selectedPlan === "free",
+        giftWarn,
         consultation:
           videoMinutes !== undefined && sessionId
             ? {

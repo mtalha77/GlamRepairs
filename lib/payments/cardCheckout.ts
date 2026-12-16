@@ -263,13 +263,21 @@ export async function markCardPaymentFailed(id: string, event: unknown) {
 export type CardPaymentView = "confirmed" | "processing" | "failed" | "mismatch";
 
 /**
- * What the return page shows. READ ONLY: it may ask Safepay what happened,
- * but it never writes a payment or a lead. "processing" is normal: the
- * webhook can land after the client does.
+ * What the return page shows. Asks Safepay; if the tracker has already
+ * ended, settles here so a slow/missed webhook cannot leave the client on
+ * "Confirming your payment" forever. Settlement still requires Safepay to
+ * report TRACKER_ENDED for the right amount — a forged return URL cannot pay.
  */
 export async function viewCardPayment(row: CardPaymentRow): Promise<{ view: CardPaymentView; providerState: string | null }> {
   if (row.status === "paid") return { view: "confirmed", providerState: "TRACKER_ENDED" };
   if (row.status === "mismatch") return { view: "mismatch", providerState: null };
+
+  if (row.tracker && row.status !== "failed") {
+    const outcome = await settleCardPayment(row);
+    if (outcome === "paid") return { view: "confirmed", providerState: "TRACKER_ENDED" };
+    if (outcome === "mismatch") return { view: "mismatch", providerState: null };
+  }
+
   let providerState: string | null = null;
   if (row.tracker) {
     try {
@@ -279,6 +287,12 @@ export async function viewCardPayment(row: CardPaymentRow): Promise<{ view: Card
     }
   }
   if (row.status === "failed" && providerState !== "TRACKER_ENDED") return { view: "failed", providerState };
+  if (providerState === "TRACKER_ENDED") {
+    // Race: ended between settle attempt and this read — settle once more.
+    const again = await settleCardPayment(row);
+    if (again === "paid") return { view: "confirmed", providerState: "TRACKER_ENDED" };
+    if (again === "mismatch") return { view: "mismatch", providerState };
+  }
   return { view: "processing", providerState };
 }
 
