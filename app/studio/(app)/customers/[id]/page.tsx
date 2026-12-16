@@ -7,6 +7,7 @@ import ClientNotesCard from "@/components/studio/ClientNotesCard";
 import PreviousReportPanel from "@/components/studio/PreviousReportPanel";
 import RepeatSubmissionBanner from "@/components/studio/RepeatSubmissionBanner";
 import ComposeEmailForm from "@/components/studio/ComposeEmailForm";
+import ResendConfirmationButton from "@/components/studio/ResendConfirmationButton";
 import CreateReportForm from "@/components/studio/CreateReportForm";
 import ReportGuidelines from "@/components/studio/ReportGuidelines";
 import CustomerStatusForm from "@/components/studio/CustomerStatusForm";
@@ -493,6 +494,11 @@ export default async function CustomerDetailPage({
           <h2 className="mb-4 font-serif text-xl text-brand-primary">
             Email customer
           </h2>
+          {manages ? (
+            <div className="mb-5 border-b border-brand-lavender/60 pb-5">
+              <ResendConfirmationButton leadId={customer.id} paymentDue={customer.paymentStatus === "pending"} />
+            </div>
+          ) : null}
           <ComposeEmailForm
             leadId={customer.id}
             toEmail={customer.email ?? ""}
