@@ -38,6 +38,7 @@ export default function ResumeFunnel({
         phone: saved.phone,
         selectedPlan: saved.selectedPlan,
         giftCode: saved.giftCode,
+        giftDiscountPct: null,
         answers: saved.answers,
         onboardingUnlockedStep: step,
         paymentOutcome: null,

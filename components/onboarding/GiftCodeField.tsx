@@ -12,23 +12,10 @@ import { useFunnelStore } from "@/lib/funnel/useFunnelStore";
 /**
  * "Have a gift code?" on the plan step — HANDOVER-28 §2.1.
  *
- * ── Why it starts collapsed ──────────────────────────────────────────────
- * An open, empty code box on a payment step is a message: other people are
- * paying less than you. Most readers have no code, and the ones who do are
- * looking for where to put it. A link that opens a field serves the second
- * group without taxing the first.
- *
- * Someone arriving through /gift/<code> never sees this at all — the code is
- * already in the store and already confirmed above.
- *
- * ── Only the code is stored ──────────────────────────────────────────────
- * §2.2: the browser never sends a price, a discount or a payment status.
- * `discountPct` below is used to write a sentence and then discarded. The
- * lead insert carries the code string, and the database recomputes what it
- * is worth from the code's own row.
+ * Collapsed until opened. Once a code is in the store, AppliedGiftSummary
+ * (on the plan step) shows the cutoff and amount due — this field hides.
  */
 
-/** Every state this field can be in, and what the reader is told. */
 const REASON_COPY: Record<
   GiftFieldResult["reason"],
   { tone: "good" | "bad"; text: string }
@@ -88,16 +75,13 @@ export default function GiftCodeField() {
   const [result, setResult] = useState<GiftFieldResult | null>(null);
   const [pending, startTransition] = useTransition();
 
-  // Arrived through a gift link, or already applied one — the confirmation
-  // above says so, and a second box asking for a code would read as though
-  // the first one had not worked.
   if (giftCode) return null;
 
   function apply() {
     startTransition(async () => {
       const next = await checkGiftCodeAction(value);
       setResult(next);
-      if (next.code) setGiftCode(next.code);
+      if (next.code) setGiftCode(next.code, next.discountPct);
     });
   }
 
@@ -131,13 +115,9 @@ export default function GiftCodeField() {
           value={value}
           onChange={(e) => {
             setValue(e.target.value);
-            // A stale "we don't recognise that" under a box the reader is
-            // mid-way through retyping is just wrong.
             if (result) setResult(null);
           }}
           onKeyDown={(e) => {
-            // The field sits inside the funnel's own markup; Enter must
-            // apply the code, not do whatever the surrounding page does.
             if (e.key === "Enter") {
               e.preventDefault();
               apply();
@@ -147,7 +127,7 @@ export default function GiftCodeField() {
           autoCapitalize="characters"
           autoComplete="off"
           spellCheck={false}
-          placeholder="GLAM-GIFT-ABC123"
+          placeholder="GR-XXXXX-XXXXX"
           className={`${formInputClassName} font-mono uppercase disabled:opacity-60`}
         />
         <button
@@ -160,7 +140,7 @@ export default function GiftCodeField() {
         </button>
       </div>
 
-      {copy ? (
+      {copy && !applied ? (
         <p
           role="status"
           className={`mt-2 text-sm leading-relaxed ${
@@ -169,16 +149,7 @@ export default function GiftCodeField() {
               : "text-brand-error-strong"
           }`}
         >
-          {/*
-            A valid code says what it is actually worth. "Code applied" alone
-            leaves someone with a 20% code expecting to pay nothing, and the
-            moment they find out otherwise is the payment screen.
-          */}
-          {applied && result?.discountPct != null && result.discountPct < 100
-            ? `Code applied: ${result.discountPct}% off. The rest is payable as usual.`
-            : applied
-              ? "Code applied. Your assessment is covered."
-              : copy.text}
+          {copy.text}
         </p>
       ) : null}
     </div>

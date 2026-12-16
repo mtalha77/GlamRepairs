@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
+import AppliedGiftSummary, {
+  giftAmounts,
+} from "@/components/onboarding/AppliedGiftSummary";
 import GiftCodeField from "@/components/onboarding/GiftCodeField";
 import OnboardingShell from "@/components/onboarding/OnboardingShell";
 import {
@@ -49,6 +52,7 @@ function highlightFor(plan: PublicPlan): string {
 function PlanCard({
   name,
   price,
+  duePrice,
   highlights,
   note,
   selected,
@@ -56,6 +60,8 @@ function PlanCard({
 }: {
   name: string;
   price: string;
+  /** When a coupon applies: amount the client is charged. */
+  duePrice?: string | null;
   highlights: string;
   /** e.g. the free tier's countdown — HANDOVER-27 §1.3. */
   note?: React.ReactNode;
@@ -86,11 +92,24 @@ function PlanCard({
           <span className="text-base font-semibold sm:text-lg">{name}</span>
         </div>
         <span
-          className={`font-serif text-xl leading-none sm:text-2xl ${
+          className={`text-right font-serif text-xl leading-none sm:text-2xl ${
             selected ? "text-white" : "text-brand-light"
           }`}
         >
-          {price}
+          {duePrice ? (
+            <>
+              <span
+                className={`block text-sm font-sans font-normal line-through ${
+                  selected ? "text-white/70" : "text-brand-gray"
+                }`}
+              >
+                {price}
+              </span>
+              <span>{duePrice}</span>
+            </>
+          ) : (
+            price
+          )}
         </span>
       </div>
       {note ? (
@@ -218,6 +237,7 @@ export default function PlanSelectionStep({
   ) as PlanKey | null;
   const planPreselected = useFunnelStore((state) => state.planPreselected);
   const giftCode = useFunnelStore((state) => state.giftCode);
+  const giftDiscountPct = useFunnelStore((state) => state.giftDiscountPct);
   const setSelectedPlan = useFunnelStore((state) => state.setSelectedPlan);
   const unlockFlowStep = useFunnelStore((state) => state.unlockFlowStep);
   const clearStepValidationAttempt = useFunnelStore(
@@ -283,13 +303,6 @@ export default function PlanSelectionStep({
           to explain any more and the copy gets simpler rather than needing
           a second sentence.
         */}
-        {giftCode && paidPlan ? (
-          <p className="mt-4 rounded-2xl border border-brand-primary/30 bg-brand-lavender/20 px-4 py-3 text-sm leading-relaxed text-brand-ink">
-            <strong className="font-medium">Your gift covers this.</strong>{" "}
-            {paidPlan.label} is already paid for, so there is nothing to pay.
-          </p>
-        ) : null}
-
         {/* HOTFIX-7 §1, trap (b) — geo set this region as the default;
             never hard-lock by it. A Pakistani student in Manchester, or
             someone in Lahore buying for family abroad, needs this. */}
@@ -304,37 +317,51 @@ export default function PlanSelectionStep({
         </div>
 
         <div className="mt-6 space-y-3 sm:mt-7 sm:space-y-4">
-          {plans.map((plan) => (
-            <PlanCard
-              key={plan.planKey}
-              name={plan.label}
-              price={plan.price === 0 ? "Free" : formatPlanPrice(plan)}
-              highlights={highlightFor(plan)}
-              note={
-                plan.availableUntil ? (
-                  <OfferCountdown
-                    until={plan.availableUntil}
-                    label={`Free until ${formatOfferEndDate(plan.availableUntil)}.`}
-                  />
-                ) : undefined
-              }
-              selected={selectedPlan === plan.planKey}
-              onSelect={() => {
-                setSelectedPlan(plan.planKey);
-                clearStepValidationAttempt();
-              }}
-            />
-          ))}
+          {plans.map((plan) => {
+            const giftOnPaid =
+              Boolean(giftCode) &&
+              plan.planKey === PAID_PLAN_KEY &&
+              plan.price > 0;
+            const amounts =
+              giftOnPaid && paidPlan
+                ? giftAmounts(paidPlan, giftDiscountPct ?? 100)
+                : null;
+            return (
+              <PlanCard
+                key={plan.planKey}
+                name={plan.label}
+                price={plan.price === 0 ? "Free" : formatPlanPrice(plan)}
+                duePrice={
+                  amounts
+                    ? amounts.fullyCovered
+                      ? "Free"
+                      : amounts.dueLabel
+                    : null
+                }
+                highlights={highlightFor(plan)}
+                note={
+                  plan.availableUntil ? (
+                    <OfferCountdown
+                      until={plan.availableUntil}
+                      label={`Free until ${formatOfferEndDate(plan.availableUntil)}.`}
+                    />
+                  ) : undefined
+                }
+                selected={selectedPlan === plan.planKey}
+                onSelect={() => {
+                  setSelectedPlan(plan.planKey);
+                  clearStepValidationAttempt();
+                }}
+              />
+            );
+          })}
         </div>
+
+        {paidPlan ? <AppliedGiftSummary paidPlan={paidPlan} /> : null}
+
         {/*
           HANDOVER-28 §2.1 — somewhere to type a code, collapsed.
-
-          Rendered on both passes of this step, not just the confirmation
-          one. Someone holding a published code (AYESHA20 from an
-          influencer's post) meets the price here first, and a price with no
-          visible way to apply their code is a reason to close the tab. It
-          collapses to a single link, and hides itself entirely once a code
-          is applied or the reader arrived through a gift link.
+          Hides once a code is applied; AppliedGiftSummary shows the math.
         */}
         <GiftCodeField />
 

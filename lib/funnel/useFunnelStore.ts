@@ -33,6 +33,11 @@ type FunnelState = {
    */
   giftCode: string | null;
   /**
+   * Display-only: discount % from the last successful code check.
+   * Never sent on lead insert — the database recomputes from the code row.
+   */
+  giftDiscountPct: number | null;
+  /**
    * HANDOVER-28 §1.1/§2.3 — what the SERVER decided after the triggers ran.
    *
    * Null until the lead is submitted. `giftCode` above is a claim the client
@@ -79,7 +84,7 @@ type FunnelState = {
   setAnswer: (key: string, value: unknown) => void;
   setContact: (contact: { email?: string; fullName?: string; phone?: string }) => void;
   setSelectedPlan: (plan: string | null) => void;
-  setGiftCode: (code: string | null) => void;
+  setGiftCode: (code: string | null, discountPct?: number | null) => void;
   setPaymentOutcome: (
     outcome: { showBankDetails: boolean; isGifted: boolean; amountDue?: string | null; cardAvailable?: boolean; payUrl?: string | null } | null,
   ) => void;
@@ -110,6 +115,7 @@ export const useFunnelStore = create<FunnelState>()(
       phone: "",
       selectedPlan: null,
       giftCode: null,
+      giftDiscountPct: null,
       paymentOutcome: null,
       planPreselected: false,
       markTest: false,
@@ -133,7 +139,11 @@ export const useFunnelStore = create<FunnelState>()(
           phone: contact.phone ?? state.phone,
         })),
       setSelectedPlan: (plan) => set({ selectedPlan: plan }),
-      setGiftCode: (code) => set({ giftCode: code }),
+      setGiftCode: (code, discountPct) =>
+        set({
+          giftCode: code,
+          giftDiscountPct: code ? (discountPct ?? get().giftDiscountPct) : null,
+        }),
       setPaymentOutcome: (outcome) => set({ paymentOutcome: outcome }),
       setPlanPreselected: (preselected) => set({ planPreselected: preselected }),
       setMarkTest: () => set({ markTest: true }),
@@ -166,6 +176,7 @@ export const useFunnelStore = create<FunnelState>()(
           // next assessment, where the trigger would reject it as already
           // used — harmless, but it would show the wrong thing in the funnel.
           giftCode: null,
+          giftDiscountPct: null,
           planPreselected: false,
           selfieUrl: null,
           bookingUnlockedStep: 1,
@@ -175,7 +186,7 @@ export const useFunnelStore = create<FunnelState>()(
     }),
     {
       name: "glam-funnel",
-      version: 3,
+      version: 4,
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         sessionId: state.sessionId,
@@ -185,6 +196,7 @@ export const useFunnelStore = create<FunnelState>()(
         phone: state.phone,
         selectedPlan: state.selectedPlan,
         giftCode: state.giftCode,
+        giftDiscountPct: state.giftDiscountPct,
         paymentOutcome: state.paymentOutcome,
         planPreselected: state.planPreselected,
         markTest: state.markTest,
@@ -207,6 +219,7 @@ export const useFunnelStore = create<FunnelState>()(
           onboardingUnlockedStep: state.onboardingUnlockedStep ?? 1,
           planPreselected: state.planPreselected ?? false,
           markTest: state.markTest ?? false,
+          giftDiscountPct: state.giftDiscountPct ?? null,
         };
       },
     },
