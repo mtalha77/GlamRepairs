@@ -7,8 +7,10 @@ import { SITE } from "@/lib/seo/site";
 /**
  * Email 1 of 2: the confirmation.
  *
- * Payment is by card (Safepay) on the confirmation page. No bank transfer
- * and no signed /pay link in this email.
+ * Payment is by card (Safepay) on the confirmation page. No bank transfer.
+ * The signed card-only /pay link is included only when a caller passes
+ * payUrl: the studio's "Resend confirmation" does, because by then the
+ * client has left the page they would otherwise pay on.
  */
 
 export type PlanThankYouPayload = {
@@ -22,7 +24,7 @@ export type PlanThankYouPayload = {
   /** False when nothing is owed (a gift covered it, or the free plan). */
   showBankDetails?: boolean;
   international?: boolean;
-  /** Kept for callers; client emails no longer include a pay link. */
+  /** The signed card-only /pay link. Only the studio resend passes it. */
   payUrl?: string | null;
   /** @deprecated read when payUrl is absent. */
   cardPayUrl?: string | null;
@@ -46,13 +48,18 @@ export async function sendPlanThankYouEmail(
   // Paid-plan thank-you is sent only after payment (showBankDetails false).
   const subject = paymentDue
     ? "We have your assessment: one step left"
-    : "Thank you — your assessment is submitted";
+    : "Thank you, your assessment is submitted";
   const opening = paymentDue
     ? `Hi ${first}, we have your answers and photographs saved.`
     : `Hi ${first}, thank you. Your payment is confirmed and your assessment has been submitted.`;
-  const due = amount
-    ? `To submit, pay ${amount} by card on the page you just completed.`
-    : "To submit, pay by card on the page you just completed.";
+  const payUrl = payload.payUrl ?? null;
+  const due = payUrl
+    ? amount
+      ? `To submit, pay ${amount} by card:`
+      : "To submit, pay by card:"
+    : amount
+      ? `To submit, pay ${amount} by card on the page you just completed.`
+      : "To submit, pay by card on the page you just completed.";
   const after = paymentDue
     ? "Your practitioner starts once payment is confirmed, and your report arrives within 24 hours of that."
     : "Your practitioner is reading them now, and your report arrives within 24 hours.";
@@ -65,7 +72,7 @@ export async function sendPlanThankYouEmail(
   const text = [
     opening,
     "",
-    ...(paymentDue ? [due, ""] : []),
+    ...(paymentDue ? [due, ...(payUrl ? [payUrl] : []), ""] : []),
     after,
     "",
     ...(refLine ? [refLine] : []),
@@ -78,7 +85,10 @@ export async function sendPlanThankYouEmail(
   ].join("\n");
 
   const dueHtml = paymentDue
-    ? `<p style="margin: 0 0 18px;">${escapeHtml(due)}</p>`
+    ? payUrl
+      ? `<p style="margin: 0 0 6px;">${escapeHtml(due)}</p>
+         <p style="margin: 0 0 18px;"><a href="${escapeHtml(payUrl)}" style="display: inline-block; background: #662d91; color: #ffffff; text-decoration: none; padding: 13px 26px; border-radius: 999px; font-weight: 600;">Pay by card</a></p>`
+      : `<p style="margin: 0 0 18px;">${escapeHtml(due)}</p>`
     : "";
 
   const { data: sent, error } = await config.resend.emails.send({
@@ -104,7 +114,8 @@ export async function sendPlanThankYouEmail(
     leadId: payload.leadId,
     toEmail: email,
     subject,
-    body: text,
+    // The pay link is a signed credential; the record keeps the wording.
+    body: payUrl ? text.split(payUrl).join("[pay link]") : text,
     kind: "welcome",
     templateKey: "plan_thank_you",
     resendId: sent?.id ?? null,
