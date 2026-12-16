@@ -19,7 +19,8 @@
  */
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
+import EnquiryClickTracker from "@/components/analytics/EnquiryClickTracker";
+import VercelAnalytics from "@/components/analytics/VercelAnalytics";
 import GoogleTag from "@/components/analytics/GoogleTag";
 import MetaPixel from "@/components/analytics/MetaPixel";
 import StickyGetStartedTab from "@/components/cta/StickyGetStartedTab";
@@ -221,7 +222,8 @@ export default async function RootLayout({
         {/* HANDOVER-22 §2 — mounted site-wide; it suppresses itself across
             /onboarding/* and while the plans are on screen. */}
         <StickyGetStartedTab />
-        <Analytics />
+        <VercelAnalytics />
+        <EnquiryClickTracker />
       </body>
     </html>
   );

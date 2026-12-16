@@ -21,6 +21,7 @@ import {
 } from "@/lib/funnel/useStepAnswer";
 import { CONSENT_POINTS, CONSENT_VERSION } from "@/lib/legal/consent";
 import { submitLead } from "@/lib/leads/submitLead";
+import { trackFunnel } from "@/lib/analytics/funnel";
 import {
   formatRegionPrice,
   priceForPlan,
@@ -377,6 +378,8 @@ export default function ConsentStep({
 
     if (submitResult?.ok === true) {
       store.setPaymentOutcome(submitResult.payment);
+      // GA4 only: the stored assessment_submit is written by /api/leads.
+      trackFunnel("assessment_submit", { sessionId: store.sessionId, plan: store.selectedPlan });
     }
 
     unlockFlowStep("onboarding", ONBOARDING_COMPLETE_UNLOCK);

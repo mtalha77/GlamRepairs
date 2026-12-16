@@ -141,7 +141,7 @@ export function CsvImport() {
             <option value="" disabled>
               Choose
             </option>
-            <option value="practitioner">Practitioners (warm: they contacted us)</option>
+            <option value="practitioner">Experts (aesthetics, cosmetology, beauty therapy)</option>
             <option value="brand">Brands</option>
           </select>
         </label>
@@ -154,7 +154,13 @@ export function CsvImport() {
           <input name="defaultCountry" maxLength={2} placeholder="PK" className={`${formInputClassName} uppercase`} />
         </label>
         <label className={label}>
-          <span className="text-brand-gray">CSV file (needs an &quot;email&quot; column)</span>
+          <span className="text-brand-gray">
+            CSV file in the{" "}
+            <a href="/studio/outreach-import-template.csv" download className="text-brand-primary underline underline-offset-2">
+              import template
+            </a>{" "}
+            format. Every row needs first_name, role_title, email, source_url and a why_them that fits no other row; brands need company.
+          </span>
           <input name="file" type="file" accept=".csv,text/csv" className="text-sm" />
         </label>
       </div>
@@ -201,8 +207,18 @@ export function CsvImport() {
         <div className="space-y-2 rounded-xl bg-brand-lavender/30 p-4 text-sm text-brand-ink">
           <p>
             {preview.total} rows. {preview.importable} new, {preview.alreadyContacts} already on a list, {preview.invalid} not valid addresses.
+            {preview.emDashesReplaced ? ` ${preview.emDashesReplaced} em dashes in why_them replaced with commas.` : ""}
             {preview.noCountry ? ` ${preview.noCountry} have no country and will not be sent to until one is set.` : ""}
           </p>
+          {Object.keys(preview.dropped).length ? (
+            <p className="text-brand-error-strong">
+              Left out:{" "}
+              {Object.entries(preview.dropped)
+                .map(([why, n]) => `${n} ${why}`)
+                .join("; ")}
+              . Fix those rows and import them in a new file.
+            </p>
+          ) : null}
           {preview.blocked.length ? (
             <p className="text-brand-error-strong">
               {preview.blocked.length} would be blocked at enrolment:{" "}

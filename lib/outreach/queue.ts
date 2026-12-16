@@ -19,6 +19,9 @@ import { renderStep } from "@/lib/outreach/render";
  *   the address is validated, not suppressed, not a client, practitioner,
  *   applicant or studio member
  *   the recipient is in Pakistan, unless non-Pakistan sending is enabled
+ *   Handover 84: the contact is still qualified and not disqualified, its
+ *   audience is not paused for targeting, and, while approval is required,
+ *   a person approved this enrolment
  *   it is a weekday, inside business hours, in the recipient's country
  *
  * Each send is claimed in outreach_sends before it goes; unique
@@ -34,6 +37,7 @@ type Settings = {
   business_address: string | null;
   business_hours_start: number;
   business_hours_end: number;
+  require_approval: boolean;
 };
 
 type Due = {
@@ -42,9 +46,21 @@ type Due = {
   sequence_id: string;
   current_step: number;
   created_at: string;
+  approved_at: string | null;
 };
 
-type Contact = { id: string; email: string; first_name: string | null; company: string | null; country_code: string | null; email_status: string };
+type Contact = {
+  id: string;
+  email: string;
+  first_name: string | null;
+  company: string | null;
+  country_code: string | null;
+  email_status: string;
+  audience: "practitioner" | "brand";
+  qualified_at: string | null;
+  disqualified: boolean;
+  personal_line: string | null;
+};
 type Sequence = { id: string; code: string; audience: "practitioner" | "brand"; active: boolean };
 type Step = { sequence_id: string; step_no: number; delay_days: number; subject: string; body_md: string };
 
@@ -88,7 +104,7 @@ export async function runOutreachQueue(): Promise<QueueRun> {
 
   const { data: dueRows } = await db
     .from("outreach_enrolments")
-    .select("id, contact_id, sequence_id, current_step, created_at")
+    .select("id, contact_id, sequence_id, current_step, created_at, approved_at")
     .eq("status", "active")
     .lte("next_send_at", new Date(now).toISOString())
     .order("next_send_at")
@@ -96,11 +112,16 @@ export async function runOutreachQueue(): Promise<QueueRun> {
   const due = (dueRows ?? []) as Due[];
   if (!due.length) return run;
 
-  const [{ data: contacts }, { data: sequences }, { data: steps }] = await Promise.all([
-    db.from("outreach_contacts").select("id, email, first_name, company, country_code, email_status").in("id", due.map((d) => d.contact_id)),
+  const [{ data: contacts }, { data: sequences }, { data: steps }, { data: segmentPauses }] = await Promise.all([
+    db
+      .from("outreach_contacts")
+      .select("id, email, first_name, company, country_code, email_status, audience, qualified_at, disqualified, personal_line")
+      .in("id", due.map((d) => d.contact_id)),
     db.from("outreach_sequences").select("id, code, audience, active").in("id", [...new Set(due.map((d) => d.sequence_id))]),
     db.from("outreach_steps").select("sequence_id, step_no, delay_days, subject, body_md").in("sequence_id", [...new Set(due.map((d) => d.sequence_id))]),
+    db.from("outreach_segment_pauses").select("audience").eq("paused", true),
   ]);
+  const pausedAudiences = new Set(((segmentPauses ?? []) as { audience: string }[]).map((p) => p.audience));
   const contactById = new Map(((contacts ?? []) as Contact[]).map((c) => [c.id, c]));
   const seqById = new Map(((sequences ?? []) as Sequence[]).map((q) => [q.id, q]));
   const stepsFor = (seqId: string) => ((steps ?? []) as Step[]).filter((x) => x.sequence_id === seqId).sort((a, b) => a.step_no - b.step_no);
@@ -115,6 +136,19 @@ export async function runOutreachQueue(): Promise<QueueRun> {
     }
     if (!seq.active) {
       skip("sequence not active");
+      continue;
+    }
+    if (pausedAudiences.has(contact.audience)) {
+      skip(`${contact.audience} segment paused for targeting`);
+      continue;
+    }
+    if (!contact.qualified_at || contact.disqualified) {
+      await db.from("outreach_enrolments").update({ status: "exited", exit_reason: "no longer qualified", next_send_at: null }).eq("id", e.id);
+      skip("not qualified");
+      continue;
+    }
+    if (s.require_approval && !e.approved_at) {
+      skip("waiting for approval");
       continue;
     }
     if (contact.email_status !== "valid") {

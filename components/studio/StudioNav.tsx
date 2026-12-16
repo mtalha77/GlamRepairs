@@ -47,6 +47,8 @@ const STUDIO_ADMIN_LINKS = [
   { href: "/studio/outreach", label: "Outreach" },
   { href: "/studio/payouts", label: "Payouts" },
   { href: "/studio/revenue", label: "Revenue" },
+  // Handover 81 Part 7: drop-off by furthest step, without SQL.
+  { href: "/studio/funnel", label: "Funnel" },
   // HANDOVER-58 — country switches, legal status and prices.
   { href: "/studio/countries", label: "Countries" },
   { href: "/studio/admin/archive", label: "Archive" },

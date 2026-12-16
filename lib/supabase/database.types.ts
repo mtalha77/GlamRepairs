@@ -383,6 +383,34 @@ export type Database = {
         Relationships: [];
       };
       /** Handover 76: append only (a trigger refuses update and delete). */
+      funnel_events: {
+        Row: {
+          id: number;
+          event: string;
+          session_id: string | null;
+          lead_id: string | null;
+          dedupe_key: string;
+          source: string;
+          plan: string | null;
+          path: string | null;
+          ga_client_id: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: number;
+          event: string;
+          session_id?: string | null;
+          lead_id?: string | null;
+          dedupe_key: string;
+          source: string;
+          plan?: string | null;
+          path?: string | null;
+          ga_client_id?: string | null;
+          created_at?: string;
+        };
+        Update: Record<string, never>;
+        Relationships: [];
+      };
       payment_webhook_events: {
         Row: {
           id: number;
@@ -2214,6 +2242,34 @@ export type Database = {
         };
         Relationships: [];
       };
+      gsc_page_query: {
+        Row: {
+          page: string;
+          query: string;
+          country: string;
+          clicks: number;
+          impressions: number;
+          ctr: number;
+          position: number;
+          window_from: string;
+          window_to: string;
+          synced_at: string;
+        };
+        Insert: {
+          page: string;
+          query: string;
+          country: string;
+          clicks?: number;
+          impressions?: number;
+          ctr?: number;
+          position?: number;
+          window_from: string;
+          window_to: string;
+          synced_at?: string;
+        };
+        Update: Record<string, never>;
+        Relationships: [];
+      };
       gsc_query_daily: {
         Row: {
           date: string;
@@ -2302,7 +2358,7 @@ export type Database = {
       gsc_sync_log: {
         Row: {
           id: number;
-          kind: "totals" | "queries" | "pages" | "index";
+          kind: "totals" | "queries" | "pages" | "index" | "page_query";
           date_from: string | null;
           date_to: string | null;
           rows_written: number;
@@ -2311,7 +2367,7 @@ export type Database = {
           ran_at: string;
         };
         Insert: {
-          kind: "totals" | "queries" | "pages" | "index";
+          kind: "totals" | "queries" | "pages" | "index" | "page_query";
           date_from?: string | null;
           date_to?: string | null;
           rows_written?: number;
@@ -2570,6 +2626,16 @@ export type Database = {
       };
     };
     Views: {
+      funnel_session_progress: {
+        Row: {
+          session_id: string | null;
+          lead_id: string | null;
+          furthest_rank: number | null;
+          first_seen: string | null;
+          last_seen: string | null;
+        };
+        Relationships: [];
+      };
       /** Handover 66 — each practitioner against the version in force for their track. */
       practitioner_agreement_status: {
         Row: {
