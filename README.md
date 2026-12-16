@@ -16,7 +16,7 @@ future practitioner:**
 - "licensed", "licensed professional", "licensed practitioner"
 - "Dr.", "MD"
 - "medical professional", "clinician", "doctor"
-
+..
 **Approved vocabulary:** *certified*, *qualified*, *trained*, *credentialed*.
 
 This applies to visible copy, JSON-LD (`lib/seo/schema.ts`), and the author
