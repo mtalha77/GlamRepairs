@@ -4,6 +4,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { countryName } from "@/lib/countries/timezones";
 
 import { useSectionArrows } from "@/lib/hooks/useSectionArrows";
+import { useVelocityTilt } from "@/lib/motion/useVelocityTilt";
 import type { Review } from "@/lib/reviews";
 
 /**
@@ -40,6 +41,9 @@ export default function ReviewsDrum({ reviews, countryNames }: { reviews: Review
   const [v, setV] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const dragX = useRef<number | null>(null);
+  // Handover 86 item 7: while a finger drags, the drum leans with its
+  // speed, at most 5 degrees, and settles on release.
+  const { tilt, track, reset } = useVelocityTilt();
 
   const prev = useCallback(() => setV((x) => x - 1), []);
   const next = useCallback(() => setV((x) => x + 1), []);
@@ -88,18 +92,28 @@ export default function ReviewsDrum({ reviews, countryNames }: { reviews: Review
         style={{ ["--w" as string]: "min(78vw, 320px)" }}
         onPointerDown={(e) => {
           dragX.current = e.clientX;
+          track(e.clientX);
+        }}
+        onPointerMove={(e) => {
+          if (dragX.current !== null) track(e.clientX);
         }}
         onPointerUp={(e) => {
           if (dragX.current === null) return;
           const dx = e.clientX - dragX.current;
           dragX.current = null;
+          reset();
           if (dx <= -SWIPE_PX) next();
           else if (dx >= SWIPE_PX) prev();
         }}
         onPointerCancel={() => {
           dragX.current = null;
+          reset();
         }}
       >
+        <div
+          className="absolute inset-0 [transform-style:preserve-3d] transition-transform duration-200 ease-out"
+          style={{ transform: `rotateY(${tilt.toFixed(2)}deg)` }}
+        >
         <div
           className="absolute left-1/2 top-0 h-full [transform-style:preserve-3d] transition-transform duration-[650ms] ease-[cubic-bezier(0.22,0.75,0.28,1)] motion-reduce:transition-none"
           style={{
@@ -132,6 +146,7 @@ export default function ReviewsDrum({ reviews, countryNames }: { reviews: Review
               </figure>
             );
           })}
+        </div>
         </div>
       </div>
 

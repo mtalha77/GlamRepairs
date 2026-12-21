@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { onboardingHref } from "@/components/home/Navbar";
+import { useMagnetic } from "@/lib/motion/useMagnetic";
 
 /**
  * HANDOVER-22 §2 — the persistent way in.
@@ -131,6 +132,10 @@ export default function StickyGetStartedTab() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [suppressed, pathname]);
 
+  // Handover 86 item 8: one magnetic button per page. The homepage's is the
+  // hero's, so the tab only pulls everywhere else.
+  const tabRef = useMagnetic<HTMLAnchorElement>(!suppressed && pathname !== "/");
+
   if (suppressed) return null;
 
   const visible = scrolledPastHero && !plansVisible && !footerVisible;
@@ -148,10 +153,11 @@ export default function StickyGetStartedTab() {
         minimum tap target on both axes.
       */}
       <Link
+        ref={tabRef}
         href={onboardingHref}
         aria-hidden={!visible}
         tabIndex={visible ? undefined : -1}
-        className={`gr-sticky-tab fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center justify-center gap-2.5 rounded-l-2xl py-[22px] pl-[13px] pr-[13px] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex ${
+        className={`gr-sticky-tab gr-magnet fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center justify-center gap-2.5 rounded-l-2xl py-[22px] pl-[13px] pr-[13px] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex ${
           visible
             ? "translate-x-0 opacity-100"
             : "pointer-events-none translate-x-full opacity-0"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo, {
@@ -65,6 +65,19 @@ export default function Navbar({ className = "", theme = "dark" }: NavbarProps) 
   const isLight = theme === "light";
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const burgerRef = useRef<HTMLButtonElement>(null);
+  /**
+   * Handover 86 item 4: the menu grows out of the button that opened it.
+   * Runs before the first paint of the panel, so @starting-style animates
+   * from the right point.
+   */
+  const originFromTrigger = (panel: HTMLElement | null) => {
+    const trigger = burgerRef.current;
+    if (!panel || !trigger) return;
+    const t = trigger.getBoundingClientRect();
+    const p = panel.getBoundingClientRect();
+    panel.style.setProperty("--origin", `${Math.round(t.left + t.width / 2 - p.left)}px ${Math.round(t.top + t.height / 2 - p.top)}px`);
+  };
   const closeMenu = () => setMenuOpen(false);
 
   /*
@@ -214,6 +227,7 @@ export default function Navbar({ className = "", theme = "dark" }: NavbarProps) 
         </Link>
 
         <button
+          ref={burgerRef}
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -242,8 +256,9 @@ export default function Navbar({ className = "", theme = "dark" }: NavbarProps) 
             className="fixed inset-0 z-20 bg-black/20 lg:hidden"
           />
           <nav
+            ref={originFromTrigger}
             aria-label="Main (mobile)"
-            className={`absolute right-5 top-full z-30 mt-2 flex w-[210px] flex-col gap-2 rounded-2xl border p-4 backdrop-blur-md sm:right-8 lg:hidden ${menuPanelClass}`}
+            className={`gr-pop absolute right-5 top-full z-30 mt-2 flex w-[210px] flex-col gap-2 rounded-2xl border p-4 backdrop-blur-md sm:right-8 lg:hidden ${menuPanelClass}`}
           >
             {navLinks.map((link) => (
               <Link

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
 
+import { HoldSubmit } from "@/components/motion/HoldToConfirm";
 import { anonymiseLeadAction, archiveLeadAction } from "@/lib/studio/actions";
 
 /**
@@ -134,11 +135,12 @@ export default function LeadDangerZone({
                   onChange={(event) => setTyped(event.target.value)}
                   className="w-44 rounded-xl border border-brand-border-light/70 bg-white px-3 py-2 font-mono text-sm text-brand-ink"
                 />
-                <SubmitButton
-                  destructive
+                <HoldSubmit
                   disabled={!matches}
-                  idle="Erase personal data"
-                  busy="Erasing…"
+                  label="Erase personal data"
+                  pendingLabel="Erasing…"
+                  confirmMessage={`Erase the personal data and photographs for ${displayRef}? This cannot be undone.`}
+                  className="rounded-xl bg-brand-error px-4 py-2 text-sm text-white transition-opacity disabled:opacity-50"
                 />
                 <button
                   type="button"

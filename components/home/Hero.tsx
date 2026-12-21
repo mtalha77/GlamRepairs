@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BOOKING_START_HREF } from "@/components/booking/bookingConfig";
+import { useMagnetic } from "@/lib/motion/useMagnetic";
 
 const heroBackground = "/images,svgs/hero_skin.webp";
 
@@ -64,6 +65,8 @@ function HeroHeading({ text }: { text: string }) {
 }
 
 export default function Hero({ h1 = "A person reads your skin. Not an algorithm." }: { h1?: string }) {
+  // Handover 86 item 8: the page's one magnetic button.
+  const ctaRef = useMagnetic<HTMLAnchorElement>();
   return (
     /*
      * HOTFIX-41 §1 — no full-bleed scrim.
@@ -131,8 +134,9 @@ export default function Hero({ h1 = "A person reads your skin. Not an algorithm.
         </p>
 
         <Link
+          ref={ctaRef}
           href={BOOKING_START_HREF}
-          className="group relative mt-7 inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-[30px] bg-brand-primary px-[35px] py-[15px] font-sans text-sm font-medium uppercase leading-none tracking-[-0.54px] text-white transition-all duration-300 ease-out hover:scale-[1.04] hover:bg-brand-primary-dark active:scale-95 motion-reduce:transition-none motion-reduce:hover:scale-100 sm:mt-8 sm:bg-white/10 sm:backdrop-blur-sm sm:hover:bg-white/20 sm:hover:shadow-[0_10px_30px_rgba(255,255,255,0.22)] lg:mt-9 lg:text-[18px]"
+          className="gr-magnet group relative mt-7 inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-[30px] bg-brand-primary px-[35px] py-[15px] font-sans text-sm font-medium uppercase leading-none tracking-[-0.54px] text-white transition-all duration-300 ease-out hover:scale-[1.04] hover:bg-brand-primary-dark active:scale-95 motion-reduce:transition-none motion-reduce:hover:scale-100 sm:mt-8 sm:bg-white/10 sm:backdrop-blur-sm sm:hover:bg-white/20 sm:hover:shadow-[0_10px_30px_rgba(255,255,255,0.22)] lg:mt-9 lg:text-[18px]"
         >
           <span
             aria-hidden

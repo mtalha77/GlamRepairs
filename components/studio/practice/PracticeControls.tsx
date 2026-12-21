@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
+import HoldToConfirm from "@/components/motion/HoldToConfirm";
 import { formInputClassName } from "@/components/ui/fieldStyles";
 import {
   addOwnTimeOff,
@@ -195,17 +196,13 @@ export function LeaveButton() {
       </label>
       <Feedback result={result} />
       <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
+        <HoldToConfirm
           className={danger}
-          disabled={pending}
-          onClick={() => {
-            if (!window.confirm("Leave GlamRepairs now? This cannot be undone from here.")) return;
-            run(() => leaveGlamRepairs(reason));
-          }}
-        >
-          {pending ? "Working…" : "Leave and hand over my bookings"}
-        </button>
+          pending={pending}
+          label="Leave and hand over my bookings"
+          confirmMessage="Leave GlamRepairs now? This cannot be undone from here."
+          onConfirm={() => run(() => leaveGlamRepairs(reason))}
+        />
         <button type="button" className={ghost} onClick={() => setOpen(false)}>
           Cancel
         </button>
@@ -420,7 +417,8 @@ export function ReadinessChecklist({
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            className={ghost}
+            className={`squash ${ghost}`}
+            aria-pressed={accepting}
             disabled={pending || (!accepting && !consented)}
             title={!accepting && !consented ? "They switch their profile on first, in My practice." : undefined}
             onClick={() => run(() => setPractitionerAccepting({ id, on: !accepting }))}
@@ -461,17 +459,13 @@ export function PractitionerStatusButtons({ id, status, name }: { id: string; st
         </div>
       ) : null}
       {!gone ? (
-        <button
-          type="button"
+        <HoldToConfirm
           className={danger}
-          disabled={pending}
-          onClick={() => {
-            if (!window.confirm(`Offboard ${name}? Their hours close and their bookings move to Ayma.`)) return;
-            run(() => offboardPractitionerAsAdmin(id));
-          }}
-        >
-          Offboard
-        </button>
+          pending={pending}
+          label={`Offboard ${name}`}
+          confirmMessage={`Offboard ${name}? Their hours close and their bookings move to Ayma.`}
+          onConfirm={() => run(() => offboardPractitionerAsAdmin(id))}
+        />
       ) : null}
       <Feedback result={result} />
     </div>

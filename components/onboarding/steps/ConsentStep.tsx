@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import Link from "next/link";
+
+import ProgressFace from "@/components/motion/ProgressFace";
 import OnboardingShell from "@/components/onboarding/OnboardingShell";
 import ConsultationPicker, { type PickerState } from "@/components/consultation/ConsultationPicker";
 import { PREFERRED_PRACTITIONER_KEY } from "@/components/onboarding/ApplyPractitionerFromQuery";
@@ -52,6 +54,8 @@ type ConsentContextValue = {
   setPhotoMarketingRestriction: (value: boolean) => void;
   canSubmit: boolean;
   isSubmitting: boolean;
+  /** Handover 86: the submit finished and the page is moving on. */
+  isDone: boolean;
   onSubmit: () => void;
   /** HANDOVER-50 — null when the selected plan has no video call. */
   consultation: {
@@ -131,7 +135,7 @@ function ConsentCheckbox({
 }
 
 function ConsentFooter({ backHref }: { backHref: string }) {
-  const { canSubmit, isSubmitting, onSubmit, freePlan } = useConsent();
+  const { canSubmit, isSubmitting, isDone, onSubmit, freePlan } = useConsent();
   const requestStepValidation = useFunnelStore(
     (state) => state.requestStepValidation,
   );
@@ -139,7 +143,8 @@ function ConsentFooter({ backHref }: { backHref: string }) {
   const cta = goesToPayment
     ? "Agree & Continue to Payment"
     : "Agree & Continue";
-  const busyLabel = goesToPayment ? "Going to payment…" : "Continuing…";
+  const busyLabel = "Uploading your photos…";
+  const doneLabel = goesToPayment ? "Opening payment" : "Submitted";
 
   return (
     <div className="flex items-center justify-between gap-4">
@@ -169,10 +174,15 @@ function ConsentFooter({ backHref }: { backHref: string }) {
         <button
           type="button"
           onClick={onSubmit}
-          disabled={isSubmitting}
-          className="subscribe-fill-btn flex-1 rounded-full bg-brand-light px-6 py-3 text-center text-xs font-normal tracking-[0.08em] text-white disabled:cursor-wait disabled:opacity-70 sm:py-3.5 sm:text-sm"
+          disabled={isSubmitting || isDone}
+          className="subscribe-fill-btn flex-1 rounded-full bg-brand-light px-6 py-3 text-center text-xs font-normal tracking-[0.08em] text-white disabled:cursor-wait sm:py-3.5 sm:text-sm"
         >
-          {isSubmitting ? busyLabel : cta}
+          <ProgressFace
+            state={isDone ? "done" : isSubmitting ? "progress" : "idle"}
+            idle={cta}
+            progress={busyLabel}
+            done={doneLabel}
+          />
         </button>
       ) : (
         <button
@@ -303,6 +313,7 @@ export default function ConsentStep({
 }: ConsentStepProps) {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isDone, setIsDone] = useState(false);
   const [giftWarn, setGiftWarn] = useState<string | null>(null);
   const [privateReview, setPrivateReview] = useStepAnswer<boolean>(
     "onboarding.consentPrivateReview",
@@ -431,6 +442,7 @@ export default function ConsentStep({
           url?: string;
         };
         if (data.ok && data.url) {
+          setIsDone(true);
           window.location.assign(data.url);
           return;
         }
@@ -440,6 +452,7 @@ export default function ConsentStep({
     }
 
     setIsSubmitting(false);
+    setIsDone(true);
     const paymentHref =
       planId && planId !== "free" && !gifted
         ? "/onboarding/complete"
@@ -456,6 +469,7 @@ export default function ConsentStep({
         setPhotoMarketingRestriction,
         canSubmit,
         isSubmitting,
+        isDone,
         onSubmit,
         practitioners,
         freePlan: selectedPlan === "free",

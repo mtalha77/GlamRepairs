@@ -6,6 +6,7 @@ import {
   contactFormFields,
   contactMessageField,
 } from "@/components/contact/contactFormFields";
+import ProgressFace from "@/components/motion/ProgressFace";
 import FillButton from "@/components/ui/FillButton";
 import FormField from "@/components/ui/FormField";
 import Notification from "@/components/ui/Notification";
@@ -198,9 +199,14 @@ export default function ContactForm() {
             variant="subscribe"
             disabled={isSubmitting}
             aria-disabled={isSubmitting}
-            className={`min-h-12 w-full bg-brand-accent px-8 py-2.5 text-sm uppercase tracking-normal sm:w-auto sm:px-10 sm:py-3 sm:text-base${isFormComplete && !isSubmitting ? "" : " is-incomplete"}`}
+            className={`relative isolate min-h-12 w-full overflow-hidden bg-brand-accent px-8 py-2.5 text-sm uppercase tracking-normal sm:w-auto sm:px-10 sm:py-3 sm:text-base${isFormComplete && !isSubmitting ? "" : " is-incomplete"}`}
           >
-            {isSubmitting ? "Sending..." : "Send now"}
+            <ProgressFace
+              state={isSubmitting ? "progress" : successNotificationId !== null ? "done" : "idle"}
+              idle="Send now"
+              progress="Sending…"
+              done="Sent"
+            />
           </FillButton>
         </div>
 
