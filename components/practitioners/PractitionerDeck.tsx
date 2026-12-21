@@ -4,6 +4,7 @@ import { useCallback, useRef, useState, type PointerEvent } from "react";
 
 import PractitionerCard from "@/components/practitioners/PractitionerCard";
 import { useSectionArrows } from "@/lib/hooks/useSectionArrows";
+import { useVelocityTilt } from "@/lib/motion/useVelocityTilt";
 import type { CardPractitioner } from "@/lib/practitioners/card";
 import { BOOKING_START_HREF } from "@/components/booking/bookingConfig";
 
@@ -40,6 +41,9 @@ export default function PractitionerDeck({
   const start = useRef<number | null>(null);
   const moved = useRef(false);
   const root = useRef<HTMLDivElement>(null);
+  // Handover 86 item 7: the dragged card leans with the throw's speed, not
+  // its distance, capped at 5 degrees (0 under reduced motion).
+  const { tilt, track, reset } = useVelocityTilt();
 
   const next = useCallback(() => {
     if (busy.current || n < 2) return;
@@ -72,18 +76,21 @@ export default function PractitionerDeck({
     start.current = e.clientX;
     moved.current = false;
     e.currentTarget.setPointerCapture(e.pointerId);
+    track(e.clientX);
     setDrag({ id: order[0], dx: 0 });
   };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     if (start.current === null) return;
     const dx = e.clientX - start.current;
     if (Math.abs(dx) > 4) moved.current = true;
+    track(e.clientX);
     setDrag({ id: order[0], dx });
   };
   const onUp = (e: PointerEvent<HTMLDivElement>) => {
     if (start.current === null) return;
     const dx = e.clientX - start.current;
     start.current = null;
+    reset();
     setDrag(null);
     if (dx < -THROW_PX) next();
     else if (dx > THROW_PX) prev();
@@ -118,8 +125,9 @@ export default function PractitionerDeck({
             transform = "translate3d(-430px, -34px, 140px) rotateZ(-17deg)";
             opacity = 0;
           } else if (drag?.id === id) {
-            transform = `translate3d(${drag.dx}px, 0, 60px) rotateZ(${drag.dx * 0.045}deg)`;
-            transition = "none";
+            transform = `translate3d(${drag.dx}px, 0, 60px) rotateZ(${tilt.toFixed(2)}deg)`;
+            // Short enough to feel attached, long enough to smooth the lean.
+            transition = "transform 90ms linear";
           }
           return (
             <div

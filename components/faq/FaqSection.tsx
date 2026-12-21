@@ -12,6 +12,7 @@ import {
   type ResolvedFaq,
 } from "@/lib/faq";
 import { getWhatsAppChatLink } from "@/lib/funnel/whatsapp";
+import { useGlidePill } from "@/lib/motion/useGlidePill";
 import { SITE } from "@/lib/seo/site";
 
 /**
@@ -154,6 +155,8 @@ export default function FaqSection({
   const [filter, setFilter] = useState<FilterValue>(() => groups[0] ?? "all");
   const [term, setTerm] = useState("");
   const words = useMemo(() => termWords(term), [term]);
+  // The group unmounts while searching, so the key carries that too.
+  const { containerRef: pillGroupRef, pillRef } = useGlidePill<HTMLDivElement>(`${filter}:${words.length ? "search" : "browse"}`);
   const searchRef = useRef<HTMLInputElement>(null);
   const rows = useRef(new Map<string, HTMLDetailsElement>());
 
@@ -216,7 +219,16 @@ export default function FaqSection({
           <p className="mx-auto mt-3 max-w-[50ch] font-sans text-[0.9375rem] leading-relaxed text-brand-gray">{subheading}</p>
         </header>
 
-        <div className="relative mx-auto mb-4 max-w-[480px]">
+        {/* Handover 86 item 9: on a desktop the field rests narrow and opens
+            from the right on focus; on a phone it is simply open. */}
+        <div className="gr-search group/search relative mx-auto mb-4 max-w-[480px]" data-filled={term ? "" : undefined}>
+          <span
+            aria-hidden
+            className="gr-search__bg border border-brand-lavender/70 bg-white/80 group-focus-within/search:border-brand-accent"
+          />
+          <span aria-hidden className="gr-search__hint font-sans text-[0.875rem] text-brand-gray">
+            Search
+          </span>
           <label htmlFor="faq-search" className="sr-only">
             Search the questions
           </label>
@@ -234,7 +246,7 @@ export default function FaqSection({
             }}
             placeholder="Search, for example refund, filter, photos"
             autoComplete="off"
-            className="min-h-11 w-full rounded-full border border-brand-lavender/70 bg-white/80 px-5 pr-12 font-sans text-[0.875rem] text-brand-ink placeholder:text-brand-gray/60 focus:border-brand-accent focus:outline-none"
+            className="gr-search__input relative min-h-11 w-full rounded-full border-0 bg-transparent px-5 pr-12 font-sans text-[0.875rem] text-brand-ink placeholder:text-brand-gray/60 focus:outline-none"
           />
           <kbd
             aria-hidden
@@ -245,16 +257,22 @@ export default function FaqSection({
         </div>
 
         {groups.length > 1 && !words.length ? (
-          <div role="group" aria-label="Filter questions by topic" className="mb-7 flex flex-wrap justify-center gap-1.5">
+          <div
+            ref={pillGroupRef}
+            role="group"
+            aria-label="Filter questions by topic"
+            className="group/pill relative mb-7 flex flex-wrap justify-center gap-1.5"
+          >
+            <span ref={pillRef} aria-hidden className="gr-pill rounded-full bg-brand-primary" />
             {(["all", ...groups] as FilterValue[]).map((value) => (
               <button
                 key={value}
                 type="button"
                 onClick={() => setFilter(value)}
                 aria-pressed={filter === value}
-                className={`min-h-11 rounded-full px-4 font-sans text-[0.8125rem] transition-colors motion-reduce:transition-none ${
+                className={`squash relative z-[1] min-h-11 rounded-full px-4 font-sans text-[0.8125rem] ${
                   filter === value
-                    ? "bg-brand-primary text-white"
+                    ? "bg-brand-primary text-white group-data-[pill=ready]/pill:bg-transparent"
                     : "text-brand-gray hover:bg-brand-purple-soft hover:text-brand-primary"
                 }`}
               >

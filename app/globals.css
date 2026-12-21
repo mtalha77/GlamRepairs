@@ -1283,3 +1283,165 @@ select:autofill {
     transparent 100%
   );
 }
+
+/* ── Handover 86: micro-interactions ─────────────────────────────────────
+   Transform and opacity only, 150 to 400ms, ease-out, brand tokens only.
+   The guard below wins over every rule in this file, including the ones
+   added here, so reduced motion is honoured in one place. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 6. Full-document navigations cross-fade where the browser supports it.
+   In-app navigations are client side and unaffected. */
+@view-transition {
+  navigation: auto;
+}
+
+/* 1. Toggle squash. `scale` rather than `transform`, so it composes with
+   any translate a control already has. Colour transitions are listed so a
+   control that had transition-colors keeps it. */
+.squash {
+  transition:
+    scale 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 150ms ease-out,
+    background-color 150ms ease-out,
+    border-color 150ms ease-out;
+}
+.squash:active:not(:disabled) {
+  scale: 1.06 0.92;
+}
+
+/* 2. Tab pill glide. The pill is placed by useGlidePill; the buttons sit
+   above it. */
+.gr-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* 3. Button to progress. The fill creeps to 90% while waiting and
+   completes on done. The label stack keeps the button's width fixed. */
+.gr-progress-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: currentColor;
+  opacity: 0.18;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+.gr-progress-fill[data-state="progress"] {
+  animation: gr-progress-creep 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.gr-progress-fill[data-state="done"] {
+  transform: scaleX(1);
+  transition: transform 240ms ease-out;
+}
+@keyframes gr-progress-creep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}
+
+/* 4. Origin-aware menu. --origin is set from the trigger's position. */
+.gr-pop {
+  transform-origin: var(--origin, top right);
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out;
+}
+@starting-style {
+  .gr-pop {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* 5. Hold to confirm. --p runs 0 to 1 from the rAF loop while held. */
+.gr-hold {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.gr-hold__fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: currentColor;
+  opacity: 0.2;
+  transform: scaleX(var(--p, 0));
+  transform-origin: left center;
+  transition: transform 200ms ease-out;
+  pointer-events: none;
+}
+.gr-hold[data-holding] .gr-hold__fill {
+  transition: none;
+}
+
+/* 8. Magnetic button. useMagnetic sets --mx and --my, at most 6px. */
+.gr-magnet {
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+}
+
+/* 9. Search expand, desktop only. The field's ground scales from the right;
+   the text never scales. Below 768px it is simply open. */
+.gr-search__bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+.gr-search__hint {
+  display: none;
+}
+@media (min-width: 768px) {
+  .gr-search__bg {
+    transform-origin: right center;
+    transform: scaleX(0.42);
+    transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .gr-search__input::placeholder {
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+  }
+  .gr-search__hint {
+    display: block;
+    position: absolute;
+    right: 3rem;
+    top: 50%;
+    translate: 0 -50%;
+    pointer-events: none;
+    transition: opacity 200ms ease-out;
+  }
+  .gr-search:focus-within .gr-search__bg,
+  .gr-search[data-filled] .gr-search__bg {
+    transform: scaleX(1);
+  }
+  .gr-search:focus-within .gr-search__input::placeholder,
+  .gr-search[data-filled] .gr-search__input::placeholder {
+    opacity: 1;
+  }
+  .gr-search:focus-within .gr-search__hint,
+  .gr-search[data-filled] .gr-search__hint {
+    opacity: 0;
+  }
+}

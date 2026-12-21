@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { useFormStatus } from "react-dom";
 
+import { HoldSubmit } from "@/components/motion/HoldToConfirm";
 import { deleteLeadPhotosAction } from "@/lib/studio/actions";
 import {
   MANUAL_PHOTO_DELETION_REASONS,
@@ -30,21 +30,6 @@ type DeletePhotosButtonProps = {
   photoCount: number;
 };
 
-function SubmitButton({ disabled, count }: { disabled: boolean; count: number }) {
-  const { pending } = useFormStatus();
-  return (
-    <button
-      type="submit"
-      disabled={disabled || pending}
-      className="rounded-xl border border-brand-error/40 bg-white px-4 py-2 text-sm text-brand-error transition-opacity disabled:opacity-50"
-    >
-      {pending
-        ? "Deleting…"
-        : `Delete ${count} photograph${count === 1 ? "" : "s"}`}
-    </button>
-  );
-}
-
 export default function DeletePhotosButton({
   leadId,
   displayRef,
@@ -58,15 +43,11 @@ export default function DeletePhotosButton({
 
   const ready = reason !== "" && (reason !== "other" || note.trim() !== "");
 
-  const confirm = (event: React.FormEvent<HTMLFormElement>) => {
-    const message =
-      `Permanently delete ${photoCount} photograph${photoCount === 1 ? "" : "s"} for ${displayRef}?\n\n` +
-      `The assessment, report and client record are kept. ` +
-      `The photographs cannot be recovered.`;
-    if (!window.confirm(message)) {
-      event.preventDefault();
-    }
-  };
+  const plural = photoCount === 1 ? "" : "s";
+  const confirmMessage =
+    `Permanently delete ${photoCount} photograph${plural} for ${displayRef}?\n\n` +
+    `The assessment, report and client record are kept. ` +
+    `The photographs cannot be recovered.`;
 
   if (!open) {
     return (
@@ -83,7 +64,6 @@ export default function DeletePhotosButton({
   return (
     <form
       action={deleteLeadPhotosAction}
-      onSubmit={confirm}
       className="rounded-2xl border border-brand-error/30 bg-brand-error/5 p-4"
     >
       <input type="hidden" name="leadId" value={leadId} />
@@ -143,7 +123,13 @@ export default function DeletePhotosButton({
       ) : null}
 
       <div className="flex flex-wrap items-center gap-3">
-        <SubmitButton disabled={!ready} count={photoCount} />
+        <HoldSubmit
+          disabled={!ready}
+          label={`Delete ${photoCount} photograph${plural}`}
+          pendingLabel="Deleting…"
+          confirmMessage={confirmMessage}
+          className="rounded-xl border border-brand-error/40 bg-white px-4 py-2 text-sm text-brand-error transition-opacity disabled:opacity-50"
+        />
         <button
           type="button"
           onClick={() => setOpen(false)}

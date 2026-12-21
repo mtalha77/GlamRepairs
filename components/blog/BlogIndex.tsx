@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+
+import { useGlidePill } from "@/lib/motion/useGlidePill";
 import Link from "next/link";
 import { useAutoAnimate } from "@formkit/auto-animate/react";
 
@@ -68,6 +70,7 @@ function ClusterPill({ cluster }: { cluster: string }) {
 
 export default function BlogIndex({ posts }: { posts: BlogIndexPost[] }) {
   const [active, setActive] = useState<string>(ALL);
+  const { containerRef: pillGroupRef, pillRef } = useGlidePill<HTMLDivElement>(active);
   const [gridRef] = useAutoAnimate<HTMLUListElement>();
 
   const clusters = Array.from(
@@ -96,14 +99,15 @@ export default function BlogIndex({ posts }: { posts: BlogIndexPost[] }) {
   return (
     <>
       {clusters.length > 1 ? (
-        <div className="mt-10 flex flex-wrap gap-2">
+        <div ref={pillGroupRef} className="group/pill relative mt-10 flex flex-wrap gap-2">
+          <span ref={pillRef} aria-hidden className="gr-pill rounded-full bg-brand-primary" />
           <button
             type="button"
             onClick={() => setActive(ALL)}
             aria-pressed={active === ALL}
-            className={`min-h-11 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
+            className={`squash relative z-[1] min-h-11 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] ${
               active === ALL
-                ? "bg-[#662d91] text-white"
+                ? "bg-brand-primary text-white group-data-[pill=ready]/pill:bg-transparent"
                 : "bg-black/[0.04] text-black/60 hover:bg-black/[0.08]"
             }`}
           >
@@ -115,9 +119,9 @@ export default function BlogIndex({ posts }: { posts: BlogIndexPost[] }) {
               type="button"
               onClick={() => setActive(cluster)}
               aria-pressed={active === cluster}
-              className={`min-h-11 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
+              className={`squash relative z-[1] min-h-11 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] ${
                 active === cluster
-                  ? "bg-[#662d91] text-white"
+                  ? "bg-brand-primary text-white group-data-[pill=ready]/pill:bg-transparent"
                   : "bg-black/[0.04] text-black/60 hover:bg-black/[0.08]"
               }`}
             >
