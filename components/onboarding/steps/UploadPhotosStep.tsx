@@ -29,28 +29,28 @@ type PlanId = "free" | "clarity" | "transform";
 const PHOTO_SLOTS = [
   {
     label: "Front face",
-    illustration: "/svgs/ChatGPT Image Jun 22, 2026, 12_52_18 PM1 1.svg",
+    illustration: "/images/funnel/upload-front.webp",
   },
   {
     label: "Left/concern",
-    illustration: "/svgs/ChatGPT Image Jun 22, 2026, 12_52_18 PMed 2.svg",
+    illustration: "/images/funnel/upload-left.webp",
   },
   {
     label: "Right/concern",
-    illustration: "/svgs/ChatGPT Image Jun 22, 2026, 12_52_18 PMed 2 (1).svg",
+    illustration: "/images/funnel/upload-right.webp",
   },
   {
     label: "3/4 left",
-    illustration: "/svgs/ChatGPT Image Jun 22, 2026, 12_52_18 11 4.svg",
+    illustration: "/images/funnel/upload-three-quarter.webp",
     flip: true,
   },
   {
     label: "3/4 right",
-    illustration: "/svgs/ChatGPT Image Jun 22, 2026, 12_52_18 11 4.svg",
+    illustration: "/images/funnel/upload-three-quarter.webp",
   },
   {
     label: "from below",
-    illustration: "/svgs/ChatGPT Image Jun 22, 2026, 12_52_18 1 1.svg",
+    illustration: "/images/funnel/upload-below.webp",
   },
 ] as const;
 
@@ -427,7 +427,6 @@ export default function UploadPhotosStep() {
                       alt=""
                       width={80}
                       height={115}
-                      unoptimized
                       className={`h-auto max-h-full w-auto max-w-[72%] object-contain object-bottom ${
                         "flip" in slot && slot.flip ? "-scale-x-100" : ""
                       }`}

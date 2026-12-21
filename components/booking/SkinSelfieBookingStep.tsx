@@ -9,7 +9,7 @@ import { resolveUnlockTarget } from "@/lib/funnel/funnelProgress";
 import { fileToCompressedDataUrl } from "@/lib/funnel/image";
 import { useFunnelStore } from "@/lib/funnel/useFunnelStore";
 
-const selfieIllustration = "/svgs/girl_svg.svg";
+const selfieIllustration = "/images/funnel/selfie-illustration.webp";
 
 type SkinSelfieBookingStepProps = {
   backHref: string;

@@ -256,7 +256,7 @@ export default function ExpertInsightChart() {
         <image
           clipPath="url(#expertAvatarClip)"
           height={avatarR * 2}
-          href="/svgs/Group 2085660775.svg"
+          href="/images/funnel/expert-avatar.webp"
           preserveAspectRatio="xMidYMid slice"
           width={avatarR * 2}
           x={avatarCx - avatarR}

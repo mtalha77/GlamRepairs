@@ -119,7 +119,7 @@ export default function ImproveAreasStep() {
         <div className="relative grid grid-cols-[0.85fr_1.15fr] items-stretch gap-3 sm:gap-4">
           <div className="relative w-full overflow-hidden rounded-2xl">
             <Image
-              src="/svgs/women.svg"
+              src="/images/funnel/improve-areas-face.webp"
               alt="Face analysis preview"
               width={234}
               height={635}

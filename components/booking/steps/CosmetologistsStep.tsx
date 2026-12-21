@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { StepHeader } from "@/components/steps";
 
-const cosmetologistImage = "/svgs/women_dr.svg";
+const cosmetologistImage = "/images/funnel/cosmetologist.webp";
 
 export default function CosmetologistsStep() {
   return (
