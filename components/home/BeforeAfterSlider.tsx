@@ -39,8 +39,8 @@ const imagePositionClassName = {
 export default function BeforeAfterSlider({
   beforeLabel = "Before",
   afterLabel = "After",
-  beforeSrc = "/images/skin-comparison/after.png",
-  afterSrc = "/images/skin-comparison/before.png",
+  beforeSrc = "/images,svgs/Rectangle 3467729.webp",
+  afterSrc = "/images,svgs/Rectangle 3467730.webp",
   imageAlt = "Before and after skin comparison",
   initialPosition = 50,
   className = "",
