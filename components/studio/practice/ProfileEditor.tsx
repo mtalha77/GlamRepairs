@@ -270,8 +270,8 @@ export default function ProfileEditor({ initial, preview }: ProfileEditorProps) 
           <input type="checkbox" checked={v.consented} onChange={(e) => set("consented", e.target.checked)} className="mt-1 h-5 w-5 shrink-0" />
           <span>
             Show my profile on the GlamRepairs website: my name, photograph, title, qualification and reference, bio, story,
-            years of experience, country, focus areas, languages and when I am next available. Never my CNIC, documents,
-            city, phone number or address.
+            years of experience, country, focus areas, languages and when I am next available. Never my ID document, other
+            documents, city, phone number or address.
           </span>
         </label>
 

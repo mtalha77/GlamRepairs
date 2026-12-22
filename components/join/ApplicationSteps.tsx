@@ -65,7 +65,7 @@ const DOC_SLOTS = [
   { kind: "degree", label: "Degree or diploma certificate", required: true, many: false, help: "PDF or photograph, up to 10 MB. A clear phone photograph is fine." },
   { kind: "attestation", label: "HEC attestation", required: false, many: false, help: "If you have it. It is never required." },
   { kind: "certificate", label: "Other certificates", required: false, many: true, help: "Short courses, memberships, anything with a reference number." },
-  { kind: "id", label: "CNIC", required: true, many: false, help: "For payment records only. Never shown publicly, never shown to clients." },
+  { kind: "id", label: "Government photo ID (CNIC, national ID card or passport)", required: true, many: false, help: "For payment records only. Never shown publicly, never shown to clients." },
 ] as const;
 
 const DOC_ACCEPT = "application/pdf,image/jpeg,image/png,image/webp";
@@ -389,6 +389,7 @@ export default function ApplicationSteps({
               account. Please do not enter the account number here: we will confirm it with you directly before the first
               payment.
             </p>
+            <p className="text-sm leading-relaxed text-brand-gray">Outside Pakistan? We confirm the payment method with you in writing before your first client.</p>
             <div className="grid gap-4 sm:grid-cols-2">
               {field("payoutBank", "Bank", { placeholder: "e.g. Meezan Bank" })}
               {field("payoutAccountTitle", "Account title")}
