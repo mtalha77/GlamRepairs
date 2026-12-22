@@ -93,7 +93,9 @@ const COMPARE = [
   ["Commute", "An hour of your day, often more", "None"],
   ["If a client cancels", "You waited for nothing", "Paid in full if they no-show"],
   ["Equipment", "The clinic's", "A phone or laptop"],
-  ["Reach", "People who live nearby", "Anywhere in Pakistan"],
+  // Handover 88: true of assignment today; no country rule matches clients
+  // to practitioners (on_lead_auto_assign and the directory).
+  ["Reach", "People who live nearby", "Clients wherever they are"],
   ["Commitment", "Fixed shifts", "Change your hours any week"],
 ];
 
@@ -118,7 +120,7 @@ const NOT_NEED = [
 const STEPS = [
   { t: "Who you are", d: "Name, email, phone, city.", m: "30 seconds" },
   { t: "Your qualification", d: "What you studied and how long you have practised.", m: "1 minute" },
-  { t: "Your documents", d: "Degree certificate and CNIC. Everything else optional.", m: "2 minutes" },
+  { t: "Your documents", d: "Degree certificate and a government photo ID (CNIC, national ID card or passport). Everything else optional.", m: "2 minutes" },
   { t: "Your photograph", d: "A clear headshot. We show you an example.", m: "1 minute" },
   { t: "How you are paid", d: "Bank name and account title.", m: "30 seconds" },
 ];
@@ -152,7 +154,7 @@ const FAQ: { q: string; a: React.ReactNode; flag?: string }[] = [
         Your name, photograph, title, qualification, bio, years of experience, the city you practise in, your specialisms,
         languages and when you are next available.{" "}
         <strong className="font-semibold text-brand-ink">Nothing at all until you agree to it in your dashboard.</strong> Never
-        your CNIC, your documents, your phone number or your address.
+        your ID document, your other documents, your phone number or your address.
       </>
     ),
   },
@@ -204,7 +206,7 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
                 Now taking applications
               </span>
               <h1 className="mt-4 text-[34px] font-semibold leading-[1.08] tracking-tight sm:text-[46px]">
-                Use your beautician qualification <span className={em}>from home,</span> in the evening.
+                Use your aesthetics or beautician qualification <span className={em}>from home,</span> in the evening.
               </h1>
               <p className="mt-5 max-w-[47ch] text-base leading-relaxed text-brand-gray sm:text-[17.5px]">
                 You trained as a beautician or in cosmetology. Right now that only earns when somebody physically walks into a clinic. GlamRepairs lets
@@ -294,6 +296,9 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
               Each month runs from the 1st to its last day, and it is paid by bank transfer by the 5th of the next month, with an
               itemised statement. Your dashboard shows what you have earned each month and what has been released.
             </p>
+            {/* Handover 88: the overseas method is confirmed per practitioner
+                until Talha confirms the one in use; no method or rate here. */}
+            <p className={intro}>Outside Pakistan? We confirm the payment method with you in writing before your first client.</p>
             <p className={intro}>
               <strong className="font-semibold text-brand-ink">Nothing is deducted from your fee.</strong> No joining fee and no
               charge for equipment or training. GlamRepairs is early and booking volume is still growing, so we promise the rate and

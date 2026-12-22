@@ -212,7 +212,7 @@ export async function POST(request: Request) {
   if (action === "documents") {
     const draft = await loadDraft(applicationId);
     if (!draft?.documents.some((d) => d.kind === "degree")) return fail("Please add your degree certificate.");
-    if (!draft.documents.some((d) => d.kind === "id")) return fail("Please add your CNIC. It is for payment records only.");
+    if (!draft.documents.some((d) => d.kind === "id")) return fail("Please add a government photo ID (CNIC, national ID card or passport). It is for payment records only.");
     await advance(applicationId, 4);
     return NextResponse.json({ ok: true });
   }
@@ -231,7 +231,7 @@ export async function POST(request: Request) {
     if (!draft) return fail("Invalid request.", 400);
     if (draft.qualification.length < 3) return fail("Please finish step 2 first.");
     if (!draft.documents.some((d) => d.kind === "degree")) return fail("Please add your degree at step 3 first.");
-    if (!draft.documents.some((d) => d.kind === "id")) return fail("Please add your CNIC at step 3 first.");
+    if (!draft.documents.some((d) => d.kind === "id")) return fail("Please add your photo ID (CNIC, national ID card or passport) at step 3 first.");
     if (!draft.documents.some((d) => d.kind === "photo")) return fail("Please add your photograph at step 4 first.");
 
     const { data: app, error } = await admin
