@@ -13,6 +13,7 @@ import ConsultationAfterSubmit from "@/components/consultation/ConsultationAfter
 import { StepHeader } from "@/components/steps";
 import { ONBOARDING_COMPLETE_UNLOCK } from "@/lib/funnel/funnelProgress";
 import { useFunnelStore } from "@/lib/funnel/useFunnelStore";
+import { reportWithinPhrase } from "@/lib/leads/reportDeadline";
 import type { PricingRegion } from "@/lib/pricing/regions";
 
 /** Opens Safepay immediately — no intermediate payment card. */
@@ -299,7 +300,7 @@ export default function ThankYouStep({
 
           <p className="mx-auto mt-5 max-w-[20rem] text-sm leading-relaxed text-brand-gray sm:mt-6 sm:max-w-none sm:text-[0.9375rem]">
             Our certified practitioner will review your skin assessment and deliver your
-            personalized report within 24 hours.
+            personalized report {reportWithinPhrase(selectedPlan)}.
           </p>
 
           <ContactNotice />
