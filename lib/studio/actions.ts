@@ -43,6 +43,7 @@ import {
 } from "@/lib/leads/deleteLeadPhotos";
 import { visiblePhotoCount } from "@/lib/studio/customerTypes";
 import { issueGiftCodeForLead } from "@/lib/gifts/issueGiftCode";
+import { starterShareUrl } from "@/lib/referrals/starterShare";
 import {
   issueCode,
   setCodeActive,
@@ -889,11 +890,14 @@ export async function sendCustomerReportAction(formData: FormData) {
   }
 
   const link = reportUrl(saved.id);
+  // Handover 87 §4: a free Skin Starter to pass on. Never blocks the report.
+  const shareUrl = await starterShareUrl(leadId).catch(() => null);
   const emailResult = await sendStudioReportEmail({
     toEmail,
     customerName: customer.fullName,
     reportUrl: link,
     authorName,
+    shareUrl,
   });
 
   if (!emailResult.ok) {

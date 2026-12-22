@@ -119,8 +119,8 @@ export default async function GiftPage({ params }: GiftPageProps) {
             See the plans
           </Link>
           <p className="mt-4 text-xs text-brand-gray">
-            Think this is a mistake? Message us on WhatsApp and we&rsquo;ll sort
-            it out.
+            Think this is a mistake? Reply to the email the link came in, or
+            write to us from the contact page, and we&rsquo;ll sort it out.
           </p>
         </div>
       </main>
@@ -162,7 +162,12 @@ export default async function GiftPage({ params }: GiftPageProps) {
         </p>
 
         <ul className="mt-5 space-y-2 text-sm leading-relaxed text-brand-gray">
-          <li>A certified practitioner reads your photographs personally.</li>
+          {/* The Skin Starter takes no photographs (plan_features). */}
+          <li>
+            {result.grantsPlan === "free"
+              ? "A certified practitioner reads your answers personally."
+              : "A certified practitioner reads your photographs personally."}
+          </li>
           <li>You get a written routine, not an automated report.</li>
           <li>We name ingredient types and budgets, never brands.</li>
         </ul>

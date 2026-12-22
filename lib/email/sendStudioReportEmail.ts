@@ -14,6 +14,12 @@ export type StudioReportEmailPayload = {
   reportUrl: string;
   /** Who wrote it, so the reply has a person to go to. */
   authorName?: string | null;
+  /**
+   * Handover 87 §4: a free Skin Starter link to pass on (lib/referrals/
+   * starterShare). Absent while the free plan is closed, and the email then
+   * keeps its single action.
+   */
+  shareUrl?: string | null;
 };
 
 export async function sendStudioReportEmail(
@@ -35,6 +41,9 @@ export async function sendStudioReportEmail(
   const author = payload.authorName?.trim().split(/\s+/)[0];
   const subject = "Your skin report is ready";
   const url = payload.reportUrl;
+  const share = payload.shareUrl ?? null;
+  const shareLine =
+    "Know someone whose skin is bothering them? This link gives them a free Skin Starter, a written skin report from a certified practitioner:";
 
   const text = [
     `Hi ${first},`,
@@ -45,6 +54,7 @@ export async function sendStudioReportEmail(
     "",
     "Start with the morning and night routine exactly as written. If anything stings or irritates, stop and reply to this email.",
     "",
+    ...(share ? [shareLine, share, ""] : []),
     "The GlamRepairs Team",
   ].join("\n");
 
@@ -60,6 +70,7 @@ export async function sendStudioReportEmail(
           <a href="${escapeHtml(url)}" style="display: inline-block; background: #662d91; color: #ffffff; text-decoration: none; padding: 13px 26px; border-radius: 999px; font-weight: 600;">Read your report</a>
         </p>
         <p style="margin: 0 0 14px; color: #4a4a4a;">Start with the morning and night routine exactly as written. If anything stings or irritates, stop and reply to this email.</p>
+        ${share ? `<p style="margin: 18px 0 0; padding-top: 14px; border-top: 1px solid #e6dcef; color: #4a4a4a;">${escapeHtml(shareLine)} <a href="${escapeHtml(share)}" style="color: #662d91;">send a free Skin Starter</a>.</p>` : ""}
         <p style="margin: 20px 0 0; color: #4a4a4a;">The GlamRepairs Team</p>
       </div>
     `,
