@@ -119,7 +119,10 @@ export async function countCodesThisMonth(): Promise<number | null> {
   const { count, error } = await supabase
     .from("gift_codes")
     .select("code", { count: "exact", head: true })
-    .gte("created_at", start.toISOString());
+    .gte("created_at", start.toISOString())
+    // Referral codes from report emails sit outside the cap (migration
+    // 20261222180000), so they are not counted here either.
+    .neq("kind", "referral");
 
   if (error) {
     console.error("[countCodesThisMonth]", error.message);
