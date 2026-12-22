@@ -13,7 +13,8 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
  * Read with the signed-in member's own client, so row-level security
  * decides who sees which leads, exactly as on the customer list.
  * Submissions older than 30 days are left out: anything that old is not a
- * deadline any more, it is a conversation.
+ * deadline any more, it is a conversation. A lead marked Done is left out
+ * too, for a report delivered outside the studio.
  */
 
 export type ReportDue = {
@@ -51,6 +52,10 @@ export async function listReportsDue(): Promise<ReportDue[]> {
     .eq("funnel_complete", true)
     .eq("is_test", false)
     .is("deleted_at", null)
+    // "Done" is how staff close a lead whose report went out another way
+    // (by hand, outside the studio). Without it such a lead stays red here
+    // for 30 days and the list stops being trusted.
+    .neq("status", "done")
     .gte("created_at", since)
     .or("selected_plan.eq.free,payment_status.in.(verified,waived)");
 
