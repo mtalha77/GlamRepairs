@@ -2,6 +2,7 @@ import { logClientEmail } from "@/lib/email/logClientEmail";
 import { clientReplyTo } from "@/lib/email/replyTo";
 import { escapeHtml, getResendConfig } from "@/lib/email/resendClient";
 import { leadDisplayRef } from "@/lib/leads/displayRef";
+import { reportWithinPhrase } from "@/lib/leads/reportDeadline";
 import { SITE } from "@/lib/seo/site";
 
 /**
@@ -49,9 +50,14 @@ export async function sendPlanThankYouEmail(
   const subject = paymentDue
     ? "We have your assessment: one step left"
     : "Thank you, your assessment is submitted";
+  // The free Skin Starter has no payment and no photographs, so neither is
+  // mentioned to it (it used to be told "Your payment is confirmed").
+  const isFree = !isPaidPlan;
   const opening = paymentDue
     ? `Hi ${first}, we have your answers and photographs saved.`
-    : `Hi ${first}, thank you. Your payment is confirmed and your assessment has been submitted.`;
+    : isFree
+      ? `Hi ${first}, thank you. Your Skin Starter answers have been submitted.`
+      : `Hi ${first}, thank you. Your payment is confirmed and your assessment has been submitted.`;
   const payUrl = payload.payUrl ?? null;
   const due = payUrl
     ? amount
@@ -60,9 +66,13 @@ export async function sendPlanThankYouEmail(
     : amount
       ? `To submit, pay ${amount} by card on the page you just completed.`
       : "To submit, pay by card on the page you just completed.";
+  // Handover 87: 48 hours for the free plan, 24 for paid (lib/leads/reportDeadline).
+  const within = reportWithinPhrase(payload.selectedPlan);
   const after = paymentDue
-    ? "Your practitioner starts once payment is confirmed, and your report arrives within 24 hours of that."
-    : "Your practitioner is reading them now, and your report arrives within 24 hours.";
+    ? `Your practitioner starts once payment is confirmed, and your report arrives ${within} of that.`
+    : isFree
+      ? `Your practitioner reads them in the order they arrive, and your written report arrives ${within}.`
+      : `Your practitioner is reading them now, and your report arrives ${within}.`;
   const refLine = reference ? `Your reference is ${reference}.` : "";
   // Handover 81 Part 6. A retake is the most common delay; the guide is
   // where we would point anyone asked for one.
@@ -76,8 +86,7 @@ export async function sendPlanThankYouEmail(
     after,
     "",
     ...(refLine ? [refLine] : []),
-    photoLine,
-    photoGuideUrl,
+    ...(isFree ? [] : [photoLine, photoGuideUrl]),
     "",
     "Questions? Reply to this email and a person will answer.",
     "",
@@ -102,7 +111,7 @@ export async function sendPlanThankYouEmail(
         ${dueHtml}
         <p style="margin: 0 0 14px;">${escapeHtml(after)}</p>
         ${refLine ? `<p style="margin: 0 0 14px; color: #4a4a4a;">${escapeHtml(refLine)}</p>` : ""}
-        <p style="margin: 0 0 14px; color: #4a4a4a;">${escapeHtml(photoLine)} <a href="${escapeHtml(photoGuideUrl)}" style="color: #662d91;">how to photograph your skin</a>.</p>
+        ${isFree ? "" : `<p style="margin: 0 0 14px; color: #4a4a4a;">${escapeHtml(photoLine)} <a href="${escapeHtml(photoGuideUrl)}" style="color: #662d91;">how to photograph your skin</a>.</p>`}
         <p style="margin: 0 0 14px; color: #4a4a4a;">Questions? Reply to this email and a person will answer.</p>
         <p style="margin: 20px 0 0; color: #4a4a4a;">The GlamRepairs Team</p>
       </div>
