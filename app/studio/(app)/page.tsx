@@ -69,6 +69,11 @@ export default async function StudioOverviewPage({
           </p>
         </div>
         {reportsDue.length ? (
+          <p className="mt-1 text-xs text-brand-gray">
+            Sent a report outside the studio? Set that client to Done and it leaves this list.
+          </p>
+        ) : null}
+        {reportsDue.length ? (
           <ul className="mt-4 divide-y divide-brand-lavender/60">
             {reportsDue.map((r) => (
               <li key={r.leadId} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5">
