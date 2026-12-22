@@ -74,7 +74,7 @@ export function normaliseGiftCode(input: string): string {
 }
 
 export function giftCodeUrl(code: string, appUrl?: string) {
-  const base = (appUrl ?? process.env.NEXT_PUBLIC_APP_URL ?? "https://glamrepairs.com")
+  const base = (appUrl ?? process.env.NEXT_PUBLIC_APP_URL ?? "https://www.glamrepairs.com")
     .replace(/\/$/, "");
   return `${base}/gift/${encodeURIComponent(code)}`;
 }

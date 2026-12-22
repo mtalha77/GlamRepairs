@@ -101,7 +101,7 @@ function supportLabel(plan: PlanSettings): string {
 
 function conversationLabel(plan: PlanSettings): string {
   if (plan.includesVideoCall && plan.videoMinutes) {
-    return `WhatsApp + ${plan.videoMinutes}-minute video call`;
+    return `${plan.includesWhatsapp ? "WhatsApp + " : ""}${plan.videoMinutes}-minute video call`;
   }
   if (plan.includesWhatsapp) return "WhatsApp messaging";
   return "None";

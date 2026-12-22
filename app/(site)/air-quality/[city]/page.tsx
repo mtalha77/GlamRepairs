@@ -9,6 +9,7 @@ import {
   canShowLivePanel,
   getAreaPage,
   getDailyPm25,
+  isIndexableAreaPage,
   listPublishedAreaPages,
   type AreaPage,
   type DailyPm25,
@@ -68,6 +69,8 @@ export async function generateMetadata({
      */
     title: page.title,
     description: page.metaDescription,
+    // Handover 87 §3.3: live for readers, not indexed, outside Pakistan.
+    ...(isIndexableAreaPage(page) ? {} : { robots: { index: false, follow: true } }),
     /*
      * HOTFIX-39 §4 — through `canonicalOg`, not hand-rolled.
      *

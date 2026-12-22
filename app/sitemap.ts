@@ -3,7 +3,7 @@ import { abs } from "@/lib/seo/site";
 import { listAuthors } from "@/lib/seo/authors";
 import { CLUSTERS, isPublishableHub } from "@/lib/blog/clusters";
 import { listPublishedForSitemap } from "@/lib/studio/blog";
-import { listPublishedAreaPages } from "@/lib/airQuality/areaPages";
+import { isIndexableAreaPage, listPublishedAreaPages } from "@/lib/airQuality/areaPages";
 import { DIRECTORY_MIN_PRACTITIONERS, publicSitemapRows } from "@/lib/practitioners/directory";
 
 /**
@@ -82,14 +82,14 @@ const STATIC_ROUTES: {
  * fetch. A city is in the sitemap when it is PUBLISHED, which is the same
  * condition the route itself uses to decide whether to 404.
  *
- * `lastmod` is the row's `updated_at`, which a trigger moves only when
- * reader-facing copy changes (HOTFIX-40 §3). It used to be the reading's
- * `fetched_at`, which moved every hour whether or not anyone edited the
- * page. On the static pages it is deliberately omitted, because a lastmod
- * that just tracks the build is noise.
+ * Handover 87: only cities Google is asked to index (Pakistan, plus any slug
+ * allowlisted in areaPages.ts), and no `lastmod`. The copy's `updated_at`
+ * sat frozen for months beside an hourly changefreq, and the reading's
+ * `fetched_at` is not an edit (HOTFIX-40 §3), so neither is given.
  */
 async function airQualityEntries(): Promise<MetadataRoute.Sitemap> {
-  const cities = await listPublishedAreaPages();
+  // Handover 87 §3.3: only the cities Google is asked to index.
+  const cities = (await listPublishedAreaPages()).filter(isIndexableAreaPage);
   if (cities.length === 0) return [];
 
   return [
@@ -99,10 +99,9 @@ async function airQualityEntries(): Promise<MetadataRoute.Sitemap> {
       // hourly is honest here: the cron writes every thirty minutes.
       changeFrequency: "hourly" as const,
       priority: 0.6,
-      // HOTFIX-40 §3: the copy's own date, the same value the page's
-      // dateModified carries. The hourly reading is not an edit, and a
-      // lastmod that moves every hour is one Google learns to ignore.
-      lastModified: new Date(c.updatedAt),
+      // Handover 87 §3.4: no lastmod. The copy's date sat frozen beside an
+      // hourly changefreq, and the hourly reading is not an edit (HOTFIX-40
+      // §3), so neither date is one Google should be given here.
     })),
   ];
 }
