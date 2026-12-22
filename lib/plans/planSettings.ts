@@ -79,7 +79,7 @@ const FALLBACKS: Record<FunnelPlanId, PlanSettings> = {
     photosMax: 6,
     includesVideoCall: true,
     videoMinutes: 15,
-    includesWhatsapp: true,
+    includesWhatsapp: false,
     supportDays: 30,
     expertReview: true,
   },

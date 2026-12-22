@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import AnimatedSlideIn from "@/components/home/AnimatedSlideIn";
-import BeforeAfterSlider from "@/components/home/BeforeAfterSlider";
 import ShareSkinStepImage from "@/components/home/ShareSkinStepImage";
+import { SAMPLE_SECTIONS } from "@/lib/sample/sampleAssessment";
 
 const steps = [
   {
@@ -12,7 +13,7 @@ const steps = [
     number: "01",
     title: "Share your Skin",
     description:
-      "Fill out your skin intake form and upload clear photos of your concern areas. Takes under 5 minutes.",
+      "Fill out your skin intake form and upload clear photos of your concern areas, from your phone, in one sitting.",
   },
   {
     image: "/images,svgs/face_pimples.webp",
@@ -28,7 +29,7 @@ const steps = [
     number: "03",
     title: "Your Personalized Plan",
     description:
-      "Receive a detailed skin report, a step-by-step routine, ingredient and product-type guidance tailored to your skin, and follow-up support to track your progress.",
+      "Receive a detailed skin report, a step-by-step routine, ingredient and product-type guidance tailored to your skin, and check-ins at two and four weeks.",
   },
 ];
 
@@ -44,19 +45,23 @@ const steps = [
  * and on step 01's image, and a "Skin Analysis" card that was a tagline and
  * a fourth identical CTA.
  */
+// Handover 87 §3.5: only what the Transform plan lists (plan_features).
 const progressItems = [
-  "Customized Weekly Routine",
-  "Progress Tracking",
-  "Expert Adjustments",
-  "Goal-Oriented Care",
+  "Morning and evening routine",
+  "Week-by-week expectations",
+  "Check-ins at two and four weeks",
+  "Options across price ranges",
 ];
+
+// The sample report's own section titles, so the card can never drift from it.
+const sampleSections = SAMPLE_SECTIONS.map((section) => section.title);
 
 const weeks = [
   { label: "Week 1", className: "left-[3.7%] top-[49.3%] -rotate-[55deg]" },
   { label: "Week 2", className: "left-[21.2%] top-[12.3%] -rotate-[33deg]" },
   { label: "Week 3", className: "left-1/2 top-0" },
   { label: "Week 4", className: "left-[79.3%] top-[12.3%] rotate-[33deg]" },
-  { label: "Week 5", className: "left-[95.4%] top-[49.3%] rotate-[55deg]" },
+  { label: "Check-in", className: "left-[95.4%] top-[49.3%] rotate-[55deg]" },
 ];
 
 export default function WhatWeDoSection() {
@@ -77,14 +82,14 @@ export default function WhatWeDoSection() {
               </span>
             </h2>
             <p className="mt-3 font-sans font-normal text-brand-ink text-lg sm:mt-4 sm:text-2xl lg:text-[2rem]">
-              A real practitioner. Your real photos. Real results.
+              A real practitioner. Your real photos. A plan written for you.
             </p>
             <p className="mt-3 text-sm font-light leading-snug tracking-tighter text-brand-gray sm:mt-4 sm:text-lg lg:text-xl">
               You fill out a detailed intake form and share photos of your skin
               and concern areas. A certified aesthetics practitioner reviews
               everything manually. You receive a personalized assessment, a
-              step-by-step routine, and follow-up support to make sure
-              it&apos;s actually working.
+              step-by-step routine, and check-ins at two and four weeks to
+              see how your skin is responding.
             </p>
             <p className="mt-2 text-sm font-light leading-snug tracking-tighter text-brand-gray sm:mt-3 sm:text-lg lg:text-xl">
               This is what a clinic visit should feel like. Minus the commute,
@@ -138,12 +143,12 @@ export default function WhatWeDoSection() {
         <div className="mt-12 grid gap-5 sm:mt-16 md:grid-cols-2 lg:mt-20">
           <article className="relative overflow-hidden rounded-[10px] bg-brand-cream-card px-5 pb-7 pt-7 sm:min-h-[600px] sm:px-6 sm:pb-0 sm:pt-8 lg:h-[600px]">
             <h3 className="font-serif text-[26px] italic text-brand-primary sm:text-[28px] lg:text-[32px]">
-              Progress Tracking
+              Your first month
             </h3>
             <p className="mt-3 max-w-[369px] font-sans text-[15px] font-normal leading-[1.35] text-brand-ink sm:text-[16px] lg:text-[18px]">
-              A structured weekly skincare plan designed around your unique skin
-              concerns, helping you build healthy habits, maintain consistency,
-              and achieve visible results over time.
+              A plan for the first four weeks, built around your skin concerns,
+              with what to expect each week and a check-in at two and four
+              weeks to see how your skin is responding.
             </p>
             <ul className="mt-4 space-y-2 sm:mt-5 sm:space-y-2.5">
               {progressItems.map((item) => (
@@ -192,24 +197,37 @@ export default function WhatWeDoSection() {
             </div>
           </article>
 
-          <article className="relative aspect-[4/5] overflow-hidden rounded-[10px] bg-brand-lavender-light sm:aspect-auto sm:min-h-[600px] lg:h-[600px]">
-            <BeforeAfterSlider
-              beforeSrc="/images,svgs/Rectangle 3467729.webp"
-              afterSrc="/images,svgs/Rectangle 3467730.webp"
-              imageAlt="A freckled face, and the same face with the freckles retouched out"
-              imagePosition="center"
-              contentScale={1}
-              showLabels={false}
-              handleVariant="arrow-right"
-              roundedClassName="rounded-[10px]"
-              className="h-full"
-            />
-            <span className="pointer-events-none absolute left-5 top-5 z-20 font-serif text-[20px] italic text-brand-primary lg:text-[22px]">
-              Before
-            </span>
-            <span className="pointer-events-none absolute right-5 top-5 z-20 font-serif text-[20px] italic text-brand-primary lg:text-[22px]">
-              After
-            </span>
+          {/* Handover 87 §3.5: this was a before/after whose own alt text
+              said the freckles were retouched out, beside "Real results".
+              It is now the real thing a visitor can check: a full sample
+              assessment, published as written. */}
+          <article className="flex flex-col justify-between rounded-[10px] bg-brand-lavender-light px-5 pb-7 pt-7 sm:min-h-[600px] sm:px-8 sm:pb-9 sm:pt-8 lg:h-[600px]">
+            <div>
+              <h3 className="font-serif text-[26px] italic text-brand-primary sm:text-[28px] lg:text-[32px]">
+                Read one before you pay
+              </h3>
+              <p className="mt-3 max-w-[420px] font-sans text-[15px] font-normal leading-[1.35] text-brand-ink sm:text-[16px] lg:text-[18px]">
+                A full sample assessment, start to finish, in the same structure
+                and length as the one you would receive.
+              </p>
+              <ol className="mt-6 space-y-3 sm:mt-8">
+                {sampleSections.map((title, i) => (
+                  <li key={title} className="flex items-baseline gap-3">
+                    <span className="font-serif text-[15px] italic text-brand-accent lg:text-[16px]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="font-sans text-[15px] text-brand-ink lg:text-[17px]">{title}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <Link
+              href="/sample-assessment"
+              className="mt-8 inline-flex min-h-12 w-fit items-center gap-2 rounded-full bg-brand-primary px-7 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
+            >
+              Read the sample assessment
+              <span aria-hidden>→</span>
+            </Link>
           </article>
         </div>
       </div>

@@ -73,7 +73,7 @@ const DESCRIPTION =
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata(
     "/compare",
-    { title: "Skin Assessment vs Clinic vs Free Advice", description: DESCRIPTION },
+    { title: "Skin Assessment Pricing vs Clinic and DIY", description: DESCRIPTION },
     { type: "article" },
   );
 }
@@ -206,11 +206,18 @@ export default async function ComparePage() {
             {compareH1.lead ? <>{compareH1.lead}{" "}</> : null}
             <em className="italic text-brand-primary">{compareH1.accent}</em>
           </h1>
+          {/* Handover 87 §3.9: /pricing redirects here, so the price is
+              stated plainly, in words a search engine and a skimmer both
+              match, before the argument starts. */}
+          <p className="mt-3 font-sans text-base font-medium text-brand-ink">
+            Pricing: the Skin Transform assessment is{" "}
+            {formatRegionPrice(matrix.region, "transform")}, paid once.
+          </p>
           <p className="mx-auto mt-3.5 max-w-xl text-[0.9375rem] leading-[1.75] text-brand-gray">
             These are the three ways people deal with a skin problem in
-            Pakistan &mdash; an online skin assessment, a private clinic
-            visit, and working it out yourself &mdash; priced over the time
-            it actually takes skin to change.
+            Pakistan: an online skin assessment, a private clinic visit, and
+            working it out yourself, priced over the time it actually takes
+            skin to change.
           </p>
         </header>
 
@@ -275,7 +282,7 @@ export default async function ComparePage() {
           <p className="mb-5 text-sm leading-relaxed text-brand-gray">
             Line by line, then. Every figure below is sourced and linked. Two
             rows read &ldquo;No&rdquo; for us and &ldquo;Yes&rdquo; for a
-            doctor, and they are the two rows worth reading first &mdash; a
+            doctor, and they are the two rows worth reading first. A
             comparison that wins everywhere is a sales page, not a
             comparison.{" "}
             {pricedForPakistan ? (
@@ -537,7 +544,7 @@ export default async function ComparePage() {
             <em className="italic text-brand-primary">before you pay</em>
           </h2>
           <p className="mx-auto mt-2 max-w-[32.5rem] text-[0.9063rem] leading-relaxed text-brand-gray">
-            The whole document, start to finish &mdash; structure, length and
+            The whole document, start to finish: structure, length and
             wording. Decide whether it is worth{" "}
             {formatRegionPrice(matrix.region, "transform")} after you have
             seen one, not before.

@@ -13,7 +13,7 @@ const problemCards = [
     icon: "/svgs/Group (1).svg",
     title: "Clinic visits cost too much",
     description:
-      "Paying thousands for a consultation - just to leave with a generic prescription & zero follow-up. You deserve better than that.",
+      "Paying thousands for a consultation, just to leave with a generic routine and zero follow-up. You deserve better than that.",
     variant: "purple" as const,
     direction: "left" as const,
     className:

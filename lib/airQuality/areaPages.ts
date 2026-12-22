@@ -225,6 +225,24 @@ export async function listPublishedAreaPages(): Promise<AreaPage[]> {
 }
 
 /**
+ * Handover 87 §3.3: which city pages Google is asked to index.
+ *
+ * The international pages share one template and rank for searches that are
+ * not our customer ("air quality services london"). That is the pattern the
+ * scaled content policy describes, so they stay live for readers but carry
+ * `noindex` and leave the sitemap until each has genuinely local content.
+ *
+ * Pakistan is indexed. A city outside it comes back by adding its slug to
+ * INDEXED_EXTRA_SLUGS once there is a practitioner or real clients there.
+ */
+const INDEXED_COUNTRIES = new Set(["PK"]);
+const INDEXED_EXTRA_SLUGS = new Set<string>([]);
+
+export function isIndexableAreaPage(page: Pick<AreaPage, "slug" | "countryCode">): boolean {
+  return INDEXED_COUNTRIES.has(page.countryCode) || INDEXED_EXTRA_SLUGS.has(page.slug);
+}
+
+/**
  * How old a reading may be and still be shown as current.
  *
  * Six hours. WeatherAPI itself updates roughly hourly, so this tolerates

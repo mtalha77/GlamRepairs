@@ -113,7 +113,7 @@ const FALLBACK_PLAN: PublicPlan = {
   photosMax: 6,
   includesVideoCall: true,
   videoMinutes: 15,
-  includesWhatsapp: true,
+  includesWhatsapp: false,
   supportDays: 30,
   expertReview: true,
   availableUntil: null,
