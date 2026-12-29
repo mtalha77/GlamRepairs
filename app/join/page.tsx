@@ -296,11 +296,17 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
               Each month runs from the 1st to its last day, and it is paid by bank transfer by the 5th of the next month, with an
               itemised statement. Your dashboard shows what you have earned each month and what has been released.
             </p>
-            {/* Handover 88: the overseas method is confirmed per practitioner
-                until Talha confirms the one in use; no method or rate here. */}
-            <p className={intro}>Outside Pakistan? We confirm the payment method with you in writing before your first client.</p>
+            {/* Handover 88 item 4, confirmed by Talha 29 Dec 2026: overseas
+                practitioners are paid by international bank transfer, PKR base,
+                converted via USD at the bank's rate, practitioner pays the bank fee.
+                No rate here. */}
             <p className={intro}>
-              <strong className="font-semibold text-brand-ink">Nothing is deducted from your fee.</strong> No joining fee and no
+              Outside Pakistan? You are paid by international bank transfer. Your fee is set in Pakistani rupees, converted
+              through US dollars at the bank&apos;s exchange rate on the day of transfer, and received in your local currency. The
+              bank&apos;s transfer fee is paid by you.
+            </p>
+            <p className={intro}>
+              <strong className="font-semibold text-brand-ink">We deduct nothing from your fee.</strong> No joining fee and no
               charge for equipment or training. GlamRepairs is early and booking volume is still growing, so we promise the rate and
               the payment date, not a number of bookings.
             </p>

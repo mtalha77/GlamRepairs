@@ -389,7 +389,11 @@ export default function ApplicationSteps({
               account. Please do not enter the account number here: we will confirm it with you directly before the first
               payment.
             </p>
-            <p className="text-sm leading-relaxed text-brand-gray">Outside Pakistan? We confirm the payment method with you in writing before your first client.</p>
+            <p className="text-sm leading-relaxed text-brand-gray">
+              Outside Pakistan? You are paid by international bank transfer. Your fee is set in Pakistani rupees, converted
+              through US dollars at the bank&apos;s exchange rate on the day of transfer, and received in your local currency.
+              The bank&apos;s transfer fee is paid by you.
+            </p>
             <div className="grid gap-4 sm:grid-cols-2">
               {field("payoutBank", "Bank", { placeholder: "e.g. Meezan Bank" })}
               {field("payoutAccountTitle", "Account title")}
