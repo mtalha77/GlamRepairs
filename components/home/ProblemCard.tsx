@@ -1,35 +1,27 @@
 import Image from "next/image";
 
+import Glass from "@/components/design/Glass";
+
 export type ProblemCardProps = {
   icon: string;
   title: string;
   description: string;
-  variant: "purple" | "cream";
+  /**
+   * Kept for callers. HANDOVER-89: every card is the level 2 glass card;
+   * the old purple and cream fills are gone.
+   */
+  variant?: "purple" | "cream";
   className?: string;
 };
 
-export default function ProblemCard({
-  icon,
-  title,
-  description,
-  variant,
-  className = "",
-}: ProblemCardProps) {
+export default function ProblemCard({ icon, title, description, className = "" }: ProblemCardProps) {
   return (
-    <article
-      className={`flex flex-col items-center rounded-2xl px-5 py-4 pt-8 text-center shadow-sm sm:px-6 sm:py-5 ${
-        variant === "purple" ? "bg-brand-purple-soft" : "bg-brand-cream"
-      } ${className}`}
-    >
-      <div className="mb-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white">
-        <Image src={icon} alt="" width={32} height={32} className="h-7 w-auto max-h-8" />
+    <Glass as="article" level={2} flat className={`flex flex-col items-center p-6 text-center ${className}`}>
+      <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white">
+        <Image src={icon} alt="" width={32} height={32} className="h-8 w-auto" />
       </div>
-      <h3 className="font-serif italic leading-tight text-brand-primary text-xl sm:text-2xl">
-        {title}
-      </h3>
-      <p className="mt-2 font-sans leading-normal tracking-[-0.01em] text-brand-ink text-[0.95rem] sm:text-base">
-        {description}
-      </p>
-    </article>
+      <h3 className="type-card-title mt-4">{title}</h3>
+      <p className="type-body mt-2 text-brand-ink">{description}</p>
+    </Glass>
   );
 }

@@ -95,7 +95,7 @@ export default function OnboardingIntroNav({
       <Link
         href={resolvedBackHref}
         aria-label="Go back"
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brand-border-light bg-white text-brand-gray shadow-sm transition-opacity hover:opacity-80"
+        className="flex size-12 shrink-0 items-center justify-center rounded-full border border-brand-border-light bg-white text-brand-gray shadow-sm transition-opacity hover:opacity-80"
       >
         <svg
           aria-hidden

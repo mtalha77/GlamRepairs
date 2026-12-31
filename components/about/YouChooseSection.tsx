@@ -1,3 +1,4 @@
+import Glass from "@/components/design/Glass";
 import Link from "next/link";
 
 import AnimatedSlideIn from "@/components/home/AnimatedSlideIn";
@@ -17,24 +18,25 @@ function joinCountries(countries: string[]): string {
  */
 export default function YouChooseSection({ countries, directoryOpen }: { countries: string[]; directoryOpen: boolean }) {
   return (
-    <section className="bg-brand-purple-soft px-4 py-16 sm:px-6 sm:py-20">
-      <div className="mx-auto max-w-3xl">
+    <section className="section-y">
+      <div className="content-wrap max-w-4xl">
+        <Glass level={1} className="p-6 sm:p-12">
         <AnimatedSlideIn direction="up">
-          <h2 className="text-brand-primary">
-            <span className="font-sans text-[1.75rem] tracking-[-0.36px] sm:text-[2.25rem]">{youChoose.headingLead} </span>
-            <span className="font-serif italic text-[1.75rem] sm:text-[2.25rem]">{youChoose.headingEmphasis}</span>
+          <h2 className="type-heading text-brand-ink">
+            <span>{youChoose.headingLead} </span>
+            <span className="font-serif italic text-brand-primary">{youChoose.headingEmphasis}</span>
           </h2>
         </AnimatedSlideIn>
 
         <AnimatedSlideIn direction="up" delay={120}>
-          <div className="mt-6 space-y-5">
+          <div className="mt-6 space-y-4">
             {youChoose.paragraphs.map((p) => (
-              <p key={p} className="font-sans text-base leading-relaxed text-brand-ink sm:text-lg lg:leading-[1.7]">
+              <p key={p} className="type-body text-brand-ink">
                 {p}
               </p>
             ))}
             {countries.length ? (
-              <p className="font-sans text-base leading-relaxed text-brand-ink sm:text-lg lg:leading-[1.7]">
+              <p className="type-body text-brand-ink">
                 Our practitioners work from {joinCountries(countries)}. {youChoose.countriesNote}
               </p>
             ) : null}
@@ -42,13 +44,14 @@ export default function YouChooseSection({ countries, directoryOpen }: { countri
           {directoryOpen ? (
             <Link
               href={youChoose.cta.href}
-              className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
+              className="btn-primary mt-8"
             >
               {youChoose.cta.label}
               <span aria-hidden>→</span>
             </Link>
           ) : null}
         </AnimatedSlideIn>
+        </Glass>
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import Glass from "@/components/design/Glass";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -118,10 +119,10 @@ function Section({
 }) {
   return (
     <section id={id} className="mt-12 sm:mt-14">
-      <h2 className="font-serif text-2xl leading-snug text-brand-primary sm:text-[1.75rem]">
+      <h2 className="type-heading text-brand-ink">
         {title}
       </h2>
-      <div className="mt-4 space-y-4 text-[0.9375rem] leading-relaxed text-brand-ink">
+      <div className="type-body mt-4 space-y-4 text-brand-ink">
         {children}
       </div>
     </section>
@@ -180,10 +181,10 @@ export default async function ComparePage() {
           A comparison is the densest reading on the site, and lifting the
           page off a flat white ground is what stops the matrix looking
           like a spreadsheet. */}
-      <main className="gr-section-glow--white px-5 py-14 sm:px-6 sm:py-16">
-        <div className="mx-auto max-w-5xl">
-        <nav className="mb-8 text-sm text-brand-gray">
-          <Link href="/" className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-2">
+      <main className="section-y">
+        <div className="content-wrap max-w-5xl">
+        <nav className="type-small mb-8 text-brand-gray">
+          <Link href="/" className="inline-flex min-h-12 min-w-12 items-center underline underline-offset-2">
             Home
           </Link>
           <span aria-hidden> / </span>
@@ -191,7 +192,7 @@ export default async function ComparePage() {
         </nav>
 
         <header className="mx-auto max-w-3xl text-center">
-          <p className="gr-eyebrow gr-eyebrow--center mb-3">
+          <p className="type-eyebrow mb-2 text-brand-accent">
             Three months, three receipts
           </p>
           {/*
@@ -202,18 +203,18 @@ export default async function ComparePage() {
             know. The sentence under it carries the same words for anyone —
             or anything — reading the page rather than the head.
           */}
-          <h1 className="font-serif text-[1.85rem] leading-tight text-brand-ink sm:text-[2.3rem]">
+          <h1 className="type-display text-brand-ink">
             {compareH1.lead ? <>{compareH1.lead}{" "}</> : null}
             <em className="italic text-brand-primary">{compareH1.accent}</em>
           </h1>
           {/* Handover 87 §3.9: /pricing redirects here, so the price is
               stated plainly, in words a search engine and a skimmer both
               match, before the argument starts. */}
-          <p className="mt-3 font-sans text-base font-medium text-brand-ink">
+          <p className="type-lead mt-4 font-medium text-brand-ink">
             Pricing: the Skin Transform assessment is{" "}
             {formatRegionPrice(matrix.region, "transform")}, paid once.
           </p>
-          <p className="mx-auto mt-3.5 max-w-xl text-[0.9375rem] leading-[1.75] text-brand-gray">
+          <p className="type-body mx-auto mt-4 max-w-xl text-brand-gray">
             These are the three ways people deal with a skin problem in
             Pakistan: an online skin assessment, a private clinic visit, and
             working it out yourself, priced over the time it actually takes
@@ -221,7 +222,7 @@ export default async function ComparePage() {
           </p>
         </header>
 
-        <div className="mt-10">
+        <div className="mt-12">
           <ReceiptsComparison
             region={matrix.region}
             transform={plans.transform}
@@ -233,13 +234,13 @@ export default async function ComparePage() {
         </div>
 
         {/* ── The verdict ── */}
-        <div className="mt-14 rounded-[1.25rem] border border-brand-border-light bg-white p-8 shadow-[0_1px_2px_rgba(102,45,145,.05),0_18px_40px_-20px_rgba(102,45,145,.24)]">
-          <h2 className="font-serif text-2xl leading-snug text-brand-ink sm:text-[1.6rem]">
+        <Glass level={2} className="mt-16 p-6 sm:p-8">
+          <h2 className="type-heading text-brand-ink">
             The difference is not the price. It is{" "}
             <em className="italic text-brand-primary">what the price buys</em>
           </h2>
-          <div className="mt-3 max-w-[45rem] space-y-3.5 text-[0.9375rem] leading-[1.8] text-brand-gray">
-            <p className="text-[1.0625rem] text-brand-ink">
+          <div className="type-body mt-4 max-w-3xl space-y-4 text-brand-gray">
+            <p className="type-lead text-brand-ink">
               Two of these receipts end at the counter. One of them is still
               working in week six.
             </p>
@@ -276,10 +277,10 @@ export default async function ComparePage() {
               unexpected in week three.
             </p>
           </div>
-        </div>
+        </Glass>
 
-        <div className="mt-14">
-          <p className="mb-5 text-sm leading-relaxed text-brand-gray">
+        <div className="mt-16">
+          <p className="type-small mb-6 text-brand-gray">
             Line by line, then. Every figure below is sourced and linked. Two
             rows read &ldquo;No&rdquo; for us and &ldquo;Yes&rdquo; for a
             doctor, and they are the two rows worth reading first. A
@@ -339,7 +340,7 @@ export default async function ComparePage() {
             sold, which is a structural point about the model, not a criticism
             of any practitioner.
           </p>
-          <p className="text-sm text-brand-gray">
+          <p className="type-small text-brand-gray">
             Fee figures from <Cite id="oladocLahore" /> and{" "}
             <Cite id="oladocVideo" />; general consultation-fee context from{" "}
             <Cite id="marhamFees" />.
@@ -463,12 +464,12 @@ export default async function ComparePage() {
           makes the first one land as a boundary rather than as
           small print.
         */}
-        <section id="wrong-choice" className="mt-12 grid gap-4 sm:mt-14 md:grid-cols-2">
-          <div className="flex flex-col rounded-[1.25rem] border border-[#f0e4c8] bg-brand-cream-card px-[26px] py-6">
-            <h2 className="font-serif text-[1.1875rem] italic text-[#8a6a1f]">
+        <section id="wrong-choice" className="mt-16 grid gap-6 md:grid-cols-2">
+          <Glass level={2} className="flex flex-col p-6">
+            <h2 className="type-card-title text-brand-gold-ink">
               When you should not choose us
             </h2>
-            <ul className="mb-3.5 mt-3 list-disc space-y-1 pl-[18px] text-sm leading-[1.9] text-brand-gray marker:text-[#c9a94f]">
+            <ul className="type-body mb-4 mt-4 list-disc space-y-1 pl-4 text-brand-gray marker:text-brand-gold">
               {[
                 "Anything painful, spreading, bleeding or weeping.",
                 "A mole or mark that has changed shape, size or colour.",
@@ -482,20 +483,20 @@ export default async function ComparePage() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <p className="mt-auto border-t border-[#f0e4c8] pt-3 text-[0.8125rem] leading-relaxed text-brand-gray">
+            <p className="type-small mt-auto border-t border-brand-gold-edge pt-4 text-brand-gray">
               <strong className="font-medium text-brand-ink">
                 Tell us any of these and we say so, then refund your fee or hold it as a credit, your choice.
               </strong>{" "}
               We would rather lose the sale than write a skincare routine for
               something that needs a doctor.
             </p>
-          </div>
+          </Glass>
 
-          <div className="flex flex-col rounded-[1.25rem] border border-brand-border-light bg-white px-[26px] py-6">
-            <h2 className="font-serif text-[1.1875rem] italic text-brand-primary">
+          <Glass level={2} className="flex flex-col p-6">
+            <h2 className="type-card-title">
               This is what we are for
             </h2>
-            <ul className="mb-3.5 mt-3 list-disc space-y-1 pl-[18px] text-sm leading-[1.9] text-brand-gray marker:text-brand-accent">
+            <ul className="type-body mb-4 mt-4 list-disc space-y-1 pl-4 text-brand-gray marker:text-brand-accent">
               {[
                 "You have tried things and nothing worked.",
                 "Your skin started reacting to products it used to tolerate.",
@@ -507,11 +508,11 @@ export default async function ComparePage() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <p className="mt-auto border-t border-brand-border-light pt-3 text-[0.8125rem] leading-relaxed text-brand-gray">
+            <p className="type-small mt-auto border-t border-brand-border-light pt-4 text-brand-gray">
               If two or more of these sound like you, an assessment is the
               right next step.
             </p>
-          </div>
+          </Glass>
         </section>
 
         <Section id="questions" title="Questions people ask">
@@ -519,7 +520,7 @@ export default async function ComparePage() {
             {FAQS.map((faq) => (
               <div key={faq.question}>
                 <dt className="font-medium text-brand-ink">{faq.question}</dt>
-                <dd className="mt-1.5 leading-relaxed text-brand-gray">
+                <dd className="mt-2 leading-relaxed text-brand-gray">
                   {faq.answer}
                 </dd>
               </div>
@@ -538,12 +539,12 @@ export default async function ComparePage() {
           with it, which is where the sticky Get Started tab already points
           anyway.
         */}
-        <section className="mt-[34px] rounded-[1.25rem] border border-[#f0e4c8] bg-brand-cream-card px-7 py-[34px] text-center">
-          <h2 className="font-serif text-2xl leading-snug text-brand-ink sm:text-[1.5rem]">
+        <Glass as="section" level={2} className="mt-8 p-8 text-center">
+          <h2 className="type-heading text-brand-ink">
             Read a full assessment{" "}
             <em className="italic text-brand-primary">before you pay</em>
           </h2>
-          <p className="mx-auto mt-2 max-w-[32.5rem] text-[0.9063rem] leading-relaxed text-brand-gray">
+          <p className="type-body mx-auto mt-4 max-w-xl text-brand-gray">
             The whole document, start to finish: structure, length and
             wording. Decide whether it is worth{" "}
             {formatRegionPrice(matrix.region, "transform")} after you have
@@ -551,11 +552,11 @@ export default async function ComparePage() {
           </p>
           <Link
             href="/sample-assessment"
-            className="mt-5 inline-block rounded-full bg-brand-primary px-[34px] py-[15px] text-[0.9375rem] font-medium text-white shadow-[0_10px_24px_-10px_rgba(102,45,145,.6)] transition-transform hover:-translate-y-0.5"
+            className="btn-primary mt-6"
           >
             See a real assessment &rarr;
           </Link>
-          <span className="mt-3 block text-[0.8125rem] text-[#8a8590]">
+          <span className="type-small mt-4 block text-brand-gray">
             Then, if it looks right,{" "}
             <Link
               href={onboardingHref}
@@ -565,7 +566,7 @@ export default async function ComparePage() {
             </Link>
             .
           </span>
-        </section>
+        </Glass>
         </div>
         {/* Handover 64 Part 6.1: /pricing now redirects here, so this is the
             one pricing page. The plan card is the same component the

@@ -80,7 +80,7 @@ export default function StepChoiceCard(props: StepChoiceCardProps) {
         aria-pressed={selected}
         className={cn(
           choiceCardBaseClassName,
-          "items-center px-4 py-3.5 sm:px-5 sm:py-4",
+          "items-center px-4 py-4 sm:px-6 sm:py-4",
           choiceStateClass(selected),
           className,
         )}
@@ -98,7 +98,7 @@ export default function StepChoiceCard(props: StepChoiceCardProps) {
         aria-pressed={selected}
         className={cn(
           choiceCardBaseClassName,
-          "items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4",
+          "items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-4",
           choiceStateClass(selected),
           className,
         )}
@@ -117,13 +117,13 @@ export default function StepChoiceCard(props: StepChoiceCardProps) {
         aria-pressed={selected}
         className={cn(
           choiceCardBaseClassName,
-          "items-center gap-2.5 px-3 py-2.5 sm:gap-3 sm:px-3.5 sm:py-3",
+          "items-center gap-2 px-4 py-2 sm:gap-4 sm:px-4 sm:py-4",
           choiceStateClass(selected),
           className,
         )}
       >
         <SelectionIndicator selected={selected} />
-        <span className="flex h-5 w-5 shrink-0 items-center justify-center sm:h-[1.35rem] sm:w-[1.35rem]">
+        <span className="flex h-5 w-5 shrink-0 items-center justify-center sm:h-6 sm:w-[1.35rem]">
           <Image
             src={props.icon}
             alt=""
@@ -149,10 +149,10 @@ export default function StepChoiceCard(props: StepChoiceCardProps) {
         className={cn(
           choiceCardBaseClassName,
           iconSize === "large"
-            ? "items-center gap-3 px-3.5 py-3 sm:gap-4 sm:px-4 sm:py-3.5"
-            : "items-center gap-3.5 px-4 py-3.5 sm:gap-4 sm:px-5 sm:py-4",
+            ? "items-center gap-4 px-4 py-4 sm:gap-4 sm:px-4 sm:py-4"
+            : "items-center gap-4 px-4 py-4 sm:gap-4 sm:px-6 sm:py-4",
           choiceStateClass(selected),
-          props.icon ? null : "sm:pl-5",
+          props.icon ? null : "sm:pl-6",
           className,
         )}
       >
@@ -161,8 +161,8 @@ export default function StepChoiceCard(props: StepChoiceCardProps) {
             className={cn(
               "flex shrink-0 items-center justify-center",
               iconSize === "large"
-                ? "h-10 w-11 sm:h-11 sm:w-12"
-                : "h-10 w-10 sm:h-11 sm:w-11",
+                ? "h-10 w-11 sm:h-12 sm:w-12"
+                : "h-10 w-10 sm:h-12 sm:w-11",
             )}
           >
             <Image
@@ -172,8 +172,8 @@ export default function StepChoiceCard(props: StepChoiceCardProps) {
               height={iconSize === "large" ? 48 : 50}
               className={
                 iconSize === "large"
-                  ? "h-10 w-10 object-contain sm:h-11 sm:w-11"
-                  : "h-10 w-auto object-contain sm:h-11"
+                  ? "h-10 w-10 object-contain sm:h-12 sm:w-11"
+                  : "h-10 w-auto object-contain sm:h-12"
               }
             />
           </span>
@@ -193,9 +193,9 @@ export default function StepChoiceCard(props: StepChoiceCardProps) {
         aria-pressed={selected}
         className={cn(
           choiceCardBaseClassName,
-          "items-center gap-3 px-3.5 py-3 sm:gap-4 sm:px-4 sm:py-3.5",
+          "items-center gap-4 px-4 py-4 sm:gap-4 sm:px-4 sm:py-4",
           choiceStateClass(selected),
-          props.icon ? null : "sm:pl-5",
+          props.icon ? null : "sm:pl-6",
           className,
         )}
       >
@@ -204,8 +204,8 @@ export default function StepChoiceCard(props: StepChoiceCardProps) {
             className={cn(
               "flex shrink-0 items-center justify-center",
               iconSize === "product"
-                ? "h-9 w-9 sm:h-10 sm:w-10"
-                : "h-10 w-11 sm:h-11 sm:w-12",
+                ? "h-10 w-9 sm:h-10 sm:w-10"
+                : "h-10 w-11 sm:h-12 sm:w-12",
             )}
           >
             <Image
@@ -215,8 +215,8 @@ export default function StepChoiceCard(props: StepChoiceCardProps) {
               height={iconSize === "product" ? 54 : 48}
               className={
                 iconSize === "product"
-                  ? "h-9 w-auto max-w-[2.125rem] object-contain sm:h-10"
-                  : "h-10 w-10 object-contain sm:h-11 sm:w-11"
+                  ? "h-10 w-auto max-w-[2.125rem] object-contain sm:h-10"
+                  : "h-10 w-10 object-contain sm:h-12 sm:w-11"
               }
             />
           </span>
@@ -224,7 +224,7 @@ export default function StepChoiceCard(props: StepChoiceCardProps) {
 
         <span
           className={cn(
-            "min-w-0 flex-1 text-sm sm:text-[0.9375rem]",
+            "min-w-0 flex-1 text-sm sm:text-sm",
             selected ? "text-brand-light" : "text-brand-ink",
           )}
         >
@@ -247,26 +247,26 @@ export default function StepChoiceCard(props: StepChoiceCardProps) {
         aria-pressed={selected}
         className={cn(
           choiceCardBaseClassName,
-          "items-start gap-4 px-4 py-4 sm:gap-5 sm:px-5 sm:py-[1.125rem]",
+          "items-start gap-4 px-4 py-4 sm:gap-6 sm:px-6 sm:py-4",
           choiceStateClass(selected),
           className,
         )}
       >
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center sm:h-[3.25rem] sm:w-[3.25rem]">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center sm:h-14 sm:w-[3.25rem]">
           <Image
             src={props.icon}
             alt=""
             width={52}
             height={52}
-            className="h-11 w-auto object-contain sm:h-12"
+            className="h-12 w-auto object-contain sm:h-12"
           />
         </span>
 
-        <span className="min-w-0 flex-1 pt-0.5">
-          <span className="block text-base font-semibold text-brand-ink sm:text-[1.05rem]">
+        <span className="min-w-0 flex-1 pt-1">
+          <span className="block text-base font-semibold text-brand-ink sm:text-base">
             {label}
           </span>
-          <span className="mt-1 block text-sm leading-relaxed text-brand-gray sm:text-[0.9375rem]">
+          <span className="mt-1 block text-sm leading-relaxed text-brand-gray sm:text-sm">
             {props.description}
           </span>
         </span>
@@ -281,7 +281,7 @@ export default function StepChoiceCard(props: StepChoiceCardProps) {
       aria-pressed={selected}
       className={cn(
         choiceCardBaseClassName,
-        "items-center gap-4 px-4 py-3.5 sm:gap-5 sm:px-5 sm:py-4",
+        "items-center gap-4 px-4 py-4 sm:gap-6 sm:px-6 sm:py-4",
         choiceStateClass(selected),
         props.color ? null : "justify-center sm:justify-start",
         className,
@@ -289,7 +289,7 @@ export default function StepChoiceCard(props: StepChoiceCardProps) {
     >
       {props.color ? (
         <span
-          className="h-9 w-9 shrink-0 rounded-full border border-black/5 sm:h-10 sm:w-10"
+          className="h-10 w-9 shrink-0 rounded-full border border-black/5 sm:h-10 sm:w-10"
           style={{ backgroundColor: props.color }}
           aria-hidden
         />

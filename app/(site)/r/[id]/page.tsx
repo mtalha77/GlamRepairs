@@ -76,7 +76,7 @@ export default async function ReportPage({ params, searchParams }: Props) {
       >
         Save as PDF
       </a>
-      <article className="mt-4 rounded-2xl border border-brand-lavender/70 bg-white px-5 py-2 pb-6 sm:px-7">
+      <article className="surface-reading mt-4 rounded-3xl border border-brand-gold-edge px-6 py-2 pb-6 sm:px-8">
         <ReportSections report={report} />
       </article>
       {gift ? (

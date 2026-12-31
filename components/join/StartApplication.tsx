@@ -33,7 +33,7 @@ export default function StartApplication({ intro }: { intro?: string }) {
 
   if (sentTo) {
     return (
-      <div role="status" className="rounded-2xl bg-brand-purple-soft p-6">
+      <div role="status" className="glass-flat rounded-3xl p-6">
         <h2 className="font-serif text-2xl italic text-brand-primary">Check your inbox</h2>
         <p className="mt-2 text-sm leading-relaxed text-brand-ink">
           We have sent a link to <strong className="font-medium">{sentTo}</strong>. Open it to start. It is saved after every step,
@@ -45,7 +45,7 @@ export default function StartApplication({ intro }: { intro?: string }) {
 
   return (
     <form
-      className="space-y-4 rounded-2xl border border-brand-lavender/70 bg-white p-5 sm:p-6"
+      className="glass-flat space-y-4 rounded-3xl p-6 sm:p-6"
       onSubmit={(e) => {
         e.preventDefault();
         void send();
@@ -70,7 +70,7 @@ export default function StartApplication({ intro }: { intro?: string }) {
       <button
         type="submit"
         disabled={busy || !email.trim()}
-        className="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-primary px-6 text-sm font-semibold text-white disabled:opacity-50"
+        className="inline-flex min-h-12 items-center justify-center rounded-2xl bg-brand-primary px-6 text-sm font-semibold text-white disabled:opacity-50"
       >
         {busy ? "Sending…" : "Email me my application link"}
       </button>

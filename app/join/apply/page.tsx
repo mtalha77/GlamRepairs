@@ -26,9 +26,9 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="min-h-dvh bg-white text-brand-ink">
-      <nav className="flex items-center justify-between border-b border-brand-lavender/60 px-4 py-3 sm:px-8">
+      <nav className="flex items-center justify-between border-b border-brand-lavender/60 px-4 py-4 sm:px-8">
         <Link href="/join" aria-label="GlamRepairs, for practitioners">
-          <Logo variant="color" className="block h-9" />
+          <Logo variant="color" className="block h-10" />
         </Link>
         <span className="text-xs text-brand-gray sm:text-sm">Practitioner application</span>
       </nav>
@@ -38,7 +38,7 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
         ) : (
           <>
             <h1 className="font-serif text-3xl italic text-brand-primary">Apply to join GlamRepairs</h1>
-            <p className="mt-3 text-sm leading-relaxed text-brand-gray">
+            <p className="mt-4 text-sm leading-relaxed text-brand-gray">
               {token
                 ? "That link has expired or the application has already been sent. Ask for a new one below; anything you had saved comes with it."
                 : "Five short steps. We email you a link first, so you can stop at any point and come back to where you left off."}
@@ -49,7 +49,7 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
           </>
         )}
       </main>
-      <footer className="border-t border-brand-lavender/60 bg-brand-purple-tint px-4 py-5 text-xs text-brand-gray sm:px-8">
+      <footer className="border-t border-brand-lavender/60 bg-brand-purple-tint px-4 py-6 text-xs text-brand-gray sm:px-8">
         Your progress is saved after every step. You can close this and come back.
       </footer>
     </div>

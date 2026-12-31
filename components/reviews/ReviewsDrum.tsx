@@ -72,7 +72,7 @@ export default function ReviewsDrum({ reviews, countryNames }: { reviews: Review
                 setCountry(c);
                 setV(0);
               }}
-              className={`min-h-11 rounded-full border px-4 text-[0.8125rem] font-medium ${
+              className={`type-small min-h-12 rounded-full border px-4 font-medium ${
                 country === c
                   ? "border-brand-primary bg-brand-primary text-white"
                   : "border-brand-lavender bg-white text-brand-gray hover:text-brand-primary"
@@ -88,7 +88,7 @@ export default function ReviewsDrum({ reviews, countryNames }: { reviews: Review
         role="region"
         aria-roledescription="carousel"
         aria-label="Client reviews"
-        className="relative mx-auto h-[300px] select-none [perspective:1400px] [touch-action:pan-y] sm:h-[280px]"
+        className="relative mx-auto h-76 select-none [perspective:1400px] [touch-action:pan-y] sm:h-70"
         style={{ ["--w" as string]: "min(78vw, 320px)" }}
         onPointerDown={(e) => {
           dragX.current = e.clientX;
@@ -128,17 +128,17 @@ export default function ReviewsDrum({ reviews, countryNames }: { reviews: Review
               <figure
                 key={slot}
                 aria-hidden={!isFront}
-                className={`absolute inset-0 flex flex-col justify-center rounded-[22px] border border-brand-lavender/70 px-7 py-6 text-center shadow-[0_18px_40px_-24px_color-mix(in_srgb,var(--color-brand-primary)_45%,transparent)] [backface-visibility:hidden] transition-opacity duration-500 motion-reduce:transition-none ${
-                  slot % 2 === 0 ? "bg-brand-cream-card" : "bg-brand-purple-soft"
-                } ${isFront ? "opacity-100" : "opacity-50"}`}
+                className={`glass-flat absolute inset-0 flex flex-col justify-center rounded-3xl px-8 py-6 text-center [backface-visibility:hidden] transition-opacity duration-500 motion-reduce:transition-none ${
+                  isFront ? "opacity-100" : "opacity-50"
+                }`}
                 style={{ transform: `rotateY(${slot * STEP}deg) translateZ(calc(var(--w) * ${RADIUS_FACTOR}))` }}
               >
                 {review ? (
                   <>
-                    <blockquote className="font-serif text-[1.0625rem] italic leading-[1.55] text-brand-primary">
+                    <blockquote className="type-body font-serif italic text-brand-primary">
                       &ldquo;{review.quote}&rdquo;
                     </blockquote>
-                    <figcaption className="mt-4 text-[0.8125rem] text-brand-gray">
+                    <figcaption className="type-small mt-4 text-brand-gray">
                       <span className="font-medium text-brand-ink">{review.name}</span>, {countryName(review.country)}
                     </figcaption>
                   </>
@@ -159,13 +159,13 @@ export default function ReviewsDrum({ reviews, countryNames }: { reviews: Review
           type="button"
           onClick={prev}
           aria-label="Previous review"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-brand-lavender bg-white text-brand-primary hover:border-brand-primary"
+          className="flex size-12 items-center justify-center rounded-full border border-brand-lavender bg-white text-brand-primary hover:border-brand-primary"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden>
             <path d="M15 18l-6-6 6-6" />
           </svg>
         </button>
-        <div className="flex gap-1.5">
+        <div className="flex">
           {list.map((r, i) => (
             <button
               key={`${r.name}-${i}`}
@@ -173,7 +173,7 @@ export default function ReviewsDrum({ reviews, countryNames }: { reviews: Review
               aria-label={`Review ${i + 1}: ${r.name}`}
               aria-current={i === current}
               onClick={() => setV((x) => x + (i - mod(x, count)))}
-              className="flex h-11 w-5 items-center justify-center"
+              className="flex h-12 w-6 items-center justify-center"
             >
               <span className={`block h-2 rounded-full transition-all motion-reduce:transition-none ${i === current ? "w-5 bg-brand-primary" : "w-2 bg-brand-lavender"}`} />
             </button>
@@ -183,7 +183,7 @@ export default function ReviewsDrum({ reviews, countryNames }: { reviews: Review
           type="button"
           onClick={next}
           aria-label="Next review"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-brand-lavender bg-white text-brand-primary hover:border-brand-primary"
+          className="flex size-12 items-center justify-center rounded-full border border-brand-lavender bg-white text-brand-primary hover:border-brand-primary"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden>
             <path d="M9 18l6-6-6-6" />

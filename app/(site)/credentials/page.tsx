@@ -68,7 +68,7 @@ function SealIcon() {
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-[22px] w-[22px]"
+      className="h-6 w-[22px]"
       aria-hidden
     >
       <path d="M22 10 12 5 2 10l10 5 10-5Z" />
@@ -86,7 +86,7 @@ function ClockIcon() {
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-[22px] w-[22px]"
+      className="h-6 w-[22px]"
       aria-hidden
     >
       <circle cx="12" cy="12" r="9" />
@@ -104,7 +104,7 @@ function GlobeIcon() {
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-[22px] w-[22px]"
+      className="h-6 w-[22px]"
       aria-hidden
     >
       <circle cx="12" cy="12" r="9" />
@@ -123,7 +123,7 @@ function BookIcon() {
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-[22px] w-[22px]"
+      className="h-6 w-[22px]"
       aria-hidden
     >
       <path d="M4 19V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13" />
@@ -151,9 +151,9 @@ function subtitleFor(credential: Credential): string {
 function Seal({ warm = false, children }: { warm?: boolean; children: React.ReactNode }) {
   return (
     <span
-      className={`grid h-[46px] w-[46px] flex-none place-items-center rounded-xl border ${
+      className={`grid h-12 w-[46px] flex-none place-items-center rounded-2xl border ${
         warm
-          ? "border-[#f0e4c8] bg-brand-cream-card text-[#a3792a]"
+          ? "border-brand-gold-edge bg-brand-cream-card text-brand-gold-ink"
           : "border-brand-lavender bg-brand-purple-soft text-brand-primary"
       }`}
     >
@@ -165,10 +165,10 @@ function Seal({ warm = false, children }: { warm?: boolean; children: React.Reac
 function Chip({ warm = false, children }: { warm?: boolean; children: React.ReactNode }) {
   return (
     <span
-      className={`flex-none rounded-full border px-[11px] py-[5px] text-[0.625rem] font-semibold uppercase tracking-[0.1em] ${
+      className={`flex-none rounded-full border px-2 py-2 text-xs font-semibold uppercase tracking-[0.1em] ${
         warm
-          ? "border-[#f0e4c8] bg-brand-cream-card text-[#8a6a1f]"
-          : "border-[#bcdcc8] bg-[#eaf5ee] text-[#2f7d52]"
+          ? "border-brand-gold-edge bg-brand-cream-card text-brand-gold-ink"
+          : "border-brand-success-edge bg-brand-success-tint text-brand-success-ink"
       }`}
     >
       {children}
@@ -178,7 +178,7 @@ function Chip({ warm = false, children }: { warm?: boolean; children: React.Reac
 
 function Card({ children }: { children: React.ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-[1.25rem] border border-brand-border-light bg-white shadow-[0_1px_2px_rgba(102,45,145,.05),0_14px_32px_-20px_rgba(102,45,145,.24)]">
+    <div className="glass-flat overflow-hidden rounded-3xl">
       {children}
     </div>
   );
@@ -198,13 +198,13 @@ function CardHead({
   warm?: boolean;
 }) {
   return (
-    <div className="flex flex-wrap items-start gap-4 px-6 pb-4 pt-[22px]">
+    <div className="flex flex-wrap items-start gap-4 px-6 pb-4 pt-6">
       <Seal warm={warm}>{icon}</Seal>
       <div className="min-w-0 flex-1">
-        <h2 className="font-serif text-[1.1875rem] font-semibold leading-tight text-brand-ink">
+        <h2 className="font-serif text-xl font-semibold leading-tight text-brand-ink">
           {title}
         </h2>
-        <p className="mt-[3px] text-[0.8125rem] text-[#8a8590]">{subtitle}</p>
+        <p className="mt-0 text-xs text-brand-gray">{subtitle}</p>
       </div>
       <Chip warm={warm}>{chip}</Chip>
     </div>
@@ -230,9 +230,9 @@ function ReferenceBar({
   action?: string;
 }) {
   return (
-    <div className="mx-6 flex flex-wrap items-center justify-between gap-3.5 rounded-xl border border-[#f0e4c8] bg-brand-cream-card px-3.5 py-[11px]">
+    <div className="glass-flat mx-6 flex flex-wrap items-center justify-between gap-4 rounded-3xl px-4 py-2">
       <div className="min-w-0">
-        <p className="text-[0.6563rem] font-semibold uppercase tracking-[0.12em] text-[#8a8590]">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-gray">
           {label}
         </p>
         <p className="break-all font-mono text-sm text-brand-ink">{value}</p>
@@ -248,7 +248,7 @@ function ReferenceBar({
             not added: these are links we are happy to be seen sending.
           */
           rel="nofollow noopener"
-          className="inline-flex min-h-11 items-center whitespace-nowrap border-b border-brand-lavender text-[0.8125rem] font-medium text-brand-primary"
+          className="inline-flex min-h-12 items-center whitespace-nowrap border-b border-brand-lavender text-xs font-medium text-brand-primary"
         >
           {action}
         </a>
@@ -259,7 +259,7 @@ function ReferenceBar({
 
 function CheckText({ label, children }: { label?: string; children: React.ReactNode }) {
   return (
-    <p className="px-6 pt-3.5 text-[0.8438rem] leading-[1.75] text-brand-gray">
+    <p className="px-6 pt-4 text-sm leading-[1.75] text-brand-gray">
       <strong className="font-medium text-brand-ink">{label ?? "How to check it"}:</strong>{" "}
       {children}
     </p>
@@ -268,7 +268,7 @@ function CheckText({ label, children }: { label?: string; children: React.ReactN
 
 function Aside({ lead, body }: { lead: string; body: string }) {
   return (
-    <p className="mx-6 mb-[22px] mt-4 rounded-r-lg border-l-[3px] border-brand-lavender bg-[#fbfafc] px-4 py-[13px] text-[0.8125rem] leading-[1.7] text-brand-gray">
+    <p className="mx-6 mb-6 mt-4 rounded-r-lg border-l-[3px] border-brand-lavender bg-brand-surface-alt px-4 py-4 text-xs leading-[1.7] text-brand-gray">
       <strong className="font-medium text-brand-ink">{lead}</strong> {body}
     </p>
   );
@@ -314,16 +314,16 @@ function CredentialCard({ credential }: { credential: Credential }) {
       {credential.aside ? (
         <Aside lead={credential.aside.lead} body={credential.aside.body} />
       ) : (
-        <div className="pb-[22px]" />
+        <div className="pb-6" />
       )}
 
       {credential.documentUrl ? (
-        <p className="px-6 pb-[22px]">
+        <p className="px-6 pb-6">
           <a
             href={credential.documentUrl}
             target="_blank"
             rel="nofollow noopener"
-            className="inline-flex min-h-11 items-center text-[0.8125rem] font-medium text-brand-primary underline underline-offset-2"
+            className="inline-flex min-h-12 items-center text-xs font-medium text-brand-primary underline underline-offset-2"
           >
             View the document
           </a>
@@ -351,7 +351,7 @@ function ExperienceCard() {
         subtitle="Professional experience, before Glam Repairs"
         chip="Five years"
       />
-      <p className="px-6 pt-3.5 text-[0.8438rem] leading-[1.75] text-brand-gray">
+      <p className="px-6 pt-4 text-sm leading-[1.75] text-brand-gray">
         Before Glam Repairs, {ayma.name.split(" ")[0]} spent five years
         assessing skin face to face in aesthetic clinics in Lahore. Several
         hundred faces a year, in the same climate and the same hard water.
@@ -429,27 +429,27 @@ export default function CredentialsPage() {
           ]),
         )}
       />
-      <main className="mx-auto max-w-[55rem] px-6 pb-[90px] pt-8">
-        <nav className="text-[0.8125rem] text-[#8a8590]">
-          <Link href="/" className="inline-flex min-h-11 min-w-11 items-center text-brand-accent underline underline-offset-2">
+      <main className="mx-auto max-w-[55rem] px-6 pb-22 pt-8">
+        <nav className="text-xs text-brand-gray">
+          <Link href="/" className="inline-flex min-h-12 min-w-11 items-center text-brand-accent underline underline-offset-2">
             Home
           </Link>
           <span aria-hidden> / </span>
           <span>Credentials</span>
         </nav>
 
-        <p className="gr-eyebrow mt-[34px]">Verification</p>
-        <h1 className="mt-3 font-serif text-[1.75rem] font-semibold leading-[1.16] text-brand-ink sm:text-[2.25rem]">
+        <p className="type-eyebrow mt-8 text-brand-accent">Verification</p>
+        <h1 className="type-display mt-2 text-brand-ink">
           Every claim on this site,{" "}
           <em className="italic text-brand-primary">and how to check it</em>
         </h1>
-        <p className="mt-3.5 max-w-[40rem] text-base leading-[1.8] text-brand-gray">
+        <p className="mt-4 max-w-[40rem] text-base leading-[1.8] text-brand-gray">
           Anyone can say they are qualified. This page gives you the issuing
           body and the reference number for each credential, so you can
           confirm it without taking our word for anything.
         </p>
 
-        <div className="mt-[34px] grid gap-4">
+        <div className="mt-8 grid gap-4">
           {degrees.map((credential) => (
             <CredentialCard key={credential.id} credential={credential} />
           ))}
@@ -469,23 +469,23 @@ export default function CredentialsPage() {
           appearing in several places; and on a page arguing the credentials
           are real it reads as a concession nobody asked for.
         */}
-        <section className="mt-[34px] rounded-[1.25rem] border border-[#f0e4c8] bg-brand-cream-card px-7 py-[26px]">
-          <h2 className="font-serif text-[1.1875rem] italic text-brand-primary">
+        <section className="glass-flat mt-8 rounded-3xl px-8 py-6">
+          <h2 className="font-serif text-xl italic text-brand-primary">
             The scope of what we do
           </h2>
-          <p className="mt-3 text-[0.9063rem] leading-[1.8] text-brand-gray">
+          <p className="mt-4 text-sm leading-[1.8] text-brand-gray">
             {ayma.name} is a {ayma.title}. Glam Repairs provides cosmetic
             skincare guidance and does not diagnose or treat medical
             conditions.
           </p>
-          <p className="mt-3.5 border-t border-[#f0e4c8] pt-[13px] text-[0.8438rem] text-brand-gray">
+          <p className="mt-4 border-t border-brand-gold-edge pt-4 text-sm text-brand-gray">
             <strong className="font-medium text-brand-ink">
               If what you describe needs a doctor, we will tell you.
             </strong>
           </p>
         </section>
 
-        <p className="mt-[26px] text-center text-[0.9063rem] leading-relaxed text-brand-gray">
+        <p className="mt-6 text-center text-sm leading-relaxed text-brand-gray">
           Want to check something we have not listed, or have a question about
           any of this?
           <br />
@@ -531,18 +531,18 @@ export default function CredentialsPage() {
           deciding, and the honest next step for a reader weighing whether
           the person is any good is to read what she writes.
         */}
-        <section className="mt-10 rounded-[1.25rem] border border-brand-border-light bg-white px-7 py-8 text-center shadow-[0_1px_2px_rgba(102,45,145,.05),0_18px_40px_-20px_rgba(102,45,145,.26)]">
-          <h2 className="font-serif text-[1.4375rem] leading-snug text-brand-ink">
+        <section className="glass-flat mt-10 rounded-3xl p-8 text-center">
+          <h2 className="type-heading text-brand-ink">
             See what she actually{" "}
             <em className="italic text-brand-primary">writes</em>
           </h2>
-          <p className="mx-auto mt-2 max-w-[31rem] text-[0.9063rem] leading-relaxed text-brand-gray">
+          <p className="mx-auto mt-2 max-w-[31rem] text-sm leading-relaxed text-brand-gray">
             Credentials tell you who is reading your photographs. A sample
             assessment tells you what you get for it.
           </p>
           <Link
             href="/sample-assessment"
-            className="mt-5 inline-block rounded-full bg-brand-primary px-8 py-3.5 text-[0.9375rem] font-medium text-white shadow-[0_10px_24px_-10px_rgba(102,45,145,.6)] transition-transform hover:-translate-y-0.5"
+            className="mt-6 inline-block rounded-full bg-brand-primary px-8 py-4 text-sm font-medium text-white shadow-[0_10px_24px_-10px_rgba(102,45,145,.6)] transition-transform hover:-translate-y-0.5"
           >
             Read a full assessment &rarr;
           </Link>

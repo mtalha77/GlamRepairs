@@ -1,3 +1,4 @@
+import Glass from "@/components/design/Glass";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChatIcon } from "@/components/ui/ContactIcons";
@@ -50,12 +51,12 @@ export const metadata: Metadata = {
 const APPLY = "/join/apply";
 
 const em = "font-serif font-medium italic text-brand-primary";
-const kicker = "text-[12.5px] font-bold uppercase tracking-[0.15em] text-brand-primary";
-const lead = "mt-3 max-w-[30ch] text-[25px] font-semibold leading-tight tracking-tight sm:text-[31px]";
-const intro = "mt-4 max-w-[62ch] text-base leading-relaxed text-brand-gray sm:text-[16.5px]";
-const wrap = "mx-auto max-w-[1060px] px-4 sm:px-7";
-const section = "border-b border-brand-lavender/60 py-12 sm:py-16";
-const btnPrimary = "inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-primary px-7 text-base font-semibold text-white";
+const kicker = "type-eyebrow text-brand-accent";
+const lead = "type-heading mt-2 max-w-3xl text-brand-ink";
+const intro = "type-body mt-4 max-w-2xl text-brand-gray";
+const wrap = "content-wrap max-w-5xl";
+const section = "section-y";
+const btnPrimary = "btn-primary";
 
 const STATEMENT = [
   { k: "Consultations completed", d: "15 minutes each", v: "14" },
@@ -184,14 +185,15 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
   const whatsapp = practitionerWhatsAppLink("question");
 
   return (
-    <div className="min-h-dvh bg-white text-brand-ink">
-      <nav className="sticky top-0 z-20 flex items-center justify-between border-b border-brand-lavender/60 bg-white px-4 py-3 sm:px-7">
+    <div className="min-h-dvh text-brand-ink">
+      {/* HANDOVER-89: the floating glass bar, as on the rest of the site. */}
+      <nav className="glass-3 glass-keep-blur sticky top-2 z-20 mx-2 flex h-16 items-center justify-between rounded-3xl px-4 md:top-4 md:mx-auto md:max-w-content md:px-6">
         <Link href="/" aria-label="GlamRepairs home">
-          <Logo variant="color" className="block h-9" />
+          <Logo variant="color" className="block h-10" />
         </Link>
         <div className="flex items-center gap-4">
-          <span className="hidden text-sm text-brand-accent sm:inline">For practitioners</span>
-          <a href="#apply" className="inline-flex min-h-11 items-center rounded-xl bg-brand-primary px-4 text-sm font-semibold text-white">
+          <span className="type-small hidden text-brand-gray sm:inline">For practitioners</span>
+          <a href="#apply" className="btn-ghost">
             Apply now
           </a>
         </div>
@@ -199,53 +201,53 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
 
       <main>
         {/* Hero */}
-        <div className="border-b border-brand-lavender/60 bg-gradient-to-br from-brand-purple-tint to-brand-cream-card py-12 sm:py-14">
+        <div className="section-y">
           <div className={`${wrap} grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12`}>
             <div>
-              <span className="inline-flex rounded-full border border-brand-lavender bg-white px-3.5 py-1.5 text-[12.5px] font-semibold text-brand-primary">
+              <span className="type-eyebrow inline-flex rounded-full border border-brand-lavender bg-white px-4 py-1 text-brand-primary">
                 Now taking applications
               </span>
-              <h1 className="mt-4 text-[34px] font-semibold leading-[1.08] tracking-tight sm:text-[46px]">
+              <h1 className="type-display mt-4 text-brand-ink">
                 Use your aesthetics or beautician qualification <span className={em}>from home,</span> in the evening.
               </h1>
-              <p className="mt-5 max-w-[47ch] text-base leading-relaxed text-brand-gray sm:text-[17.5px]">
+              <p className="type-lead mt-6 max-w-xl text-brand-gray">
                 You trained as a beautician or in cosmetology. Right now that only earns when somebody physically walks into a clinic. GlamRepairs lets
                 you read skin from your own sitting room, on your own hours, and get paid for every consultation.
               </p>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a href="#apply" className={btnPrimary}>
                   Apply in 5 minutes
                 </a>
-                <span className="text-sm text-brand-accent">Reply within 3 working days</span>
+                <span className="type-small text-brand-gray">Reply within 3 working days</span>
               </div>
             </div>
 
             <div>
-              <div className="overflow-hidden rounded-2xl border border-brand-lavender/60 bg-white shadow-[0_16px_46px_rgba(70,30,110,0.16)]">
-                <div className="bg-brand-primary px-5 py-4 text-white">
+              <div className="glass-flat overflow-hidden rounded-3xl">
+                <div className="bg-brand-primary px-6 py-4 text-white">
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] opacity-75">Monthly statement</p>
                   <p className="mt-1 font-serif text-lg italic">September 2026</p>
                 </div>
-                <div className="px-5 py-4">
+                <div className="px-6 py-4">
                   {STATEMENT.map((r) => (
-                    <div key={r.k} className="flex items-center justify-between gap-3 border-b border-dashed border-brand-lavender/70 py-2.5 text-[13.5px] text-brand-gray">
+                    <div key={r.k} className="flex items-center justify-between gap-4 border-b border-dashed border-brand-lavender/70 py-2 text-sm text-brand-gray">
                       <span>
                         {r.k}
-                        {r.d ? <span className="mt-0.5 block text-[11.5px] text-brand-accent">{r.d}</span> : null}
+                        {r.d ? <span className="mt-1 block text-xs text-brand-accent">{r.d}</span> : null}
                       </span>
                       <b className="shrink-0 whitespace-nowrap font-semibold text-brand-ink tabular-nums">{r.v}</b>
                     </div>
                   ))}
                   <div className="mt-2 flex items-baseline justify-between border-t-2 border-brand-ink pb-1 pt-4">
-                    <span className="text-[13.5px] font-semibold">Transferred 5 October</span>
+                    <span className="text-sm font-semibold">Transferred 5 October</span>
                     <b className="text-2xl font-semibold tracking-tight text-brand-primary">16 paid</b>
                   </div>
                 </div>
-                <div className="bg-brand-success/15 px-5 py-3 text-[13px] font-semibold text-brand-success-strong">
+                <div className="bg-brand-success/15 px-6 py-4 text-xs font-semibold text-brand-success-ink">
                   ✓ Paid to your bank account, with a transfer reference
                 </div>
               </div>
-              <p className="mt-3 text-center text-xs text-brand-accent">
+              <p className="mt-4 text-center text-xs text-brand-accent">
                 Example statement. Every practitioner gets one, itemised, every month.
               </p>
             </div>
@@ -271,9 +273,9 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
             </p>
             <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-brand-lavender/60 bg-brand-lavender/60 lg:grid-cols-4">
               {NUMBERS.map((n) => (
-                <div key={n.b} className="bg-white p-5">
-                  <b className="block text-[29px] font-semibold tracking-tight text-brand-primary">{n.b}</b>
-                  <span className="mt-1.5 block text-[13px] leading-snug text-brand-gray">{n.s}</span>
+                <div key={n.b} className="bg-white p-6">
+                  <b className="block text-3xl font-semibold tracking-tight text-brand-primary">{n.b}</b>
+                  <span className="mt-2 block text-xs leading-snug text-brand-gray">{n.s}</span>
                 </div>
               ))}
             </div>
@@ -282,7 +284,7 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
 
         {/* How you are paid. The earnings calculator showed the rate, and
             the rate is not published (Talha, 29 October 2026). */}
-        <section className={`${section} bg-brand-purple-tint/40`}>
+        <section className={section}>
           <div className={wrap}>
             <p className={kicker}>How you are paid</p>
             <h2 className={lead}>
@@ -324,18 +326,18 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
               You set a weekly pattern in your dashboard and change it whenever you like. Clients can only book inside it, and only 24
               hours ahead, so nothing lands on you at short notice. Block a week off for a wedding and no slots appear.
             </p>
-            <div className="mt-5 grid grid-cols-4 gap-2 sm:grid-cols-7">
+            <div className="mt-6 grid grid-cols-4 gap-2 sm:grid-cols-7">
               {WEEK.map((d) => (
                 <div
                   key={d.d}
-                  className={`rounded-xl border p-3 text-center ${d.on ? "border-brand-lavender bg-brand-purple-soft" : "border-brand-lavender/60 bg-white"}`}
+                  className={`rounded-2xl border p-4 text-center ${d.on ? "border-brand-lavender bg-brand-purple-soft" : "border-brand-lavender/60 bg-white"}`}
                 >
-                  <p className="text-[11px] font-bold tracking-wider text-brand-accent">{d.d}</p>
-                  <p className={`mt-1.5 text-xs leading-snug ${d.on ? "font-semibold text-brand-primary" : "text-brand-gray"}`}>{d.s}</p>
+                  <p className="text-xs font-bold tracking-wider text-brand-accent">{d.d}</p>
+                  <p className={`mt-2 text-xs leading-snug ${d.on ? "font-semibold text-brand-primary" : "text-brand-gray"}`}>{d.s}</p>
                 </div>
               ))}
             </div>
-            <p className={`${intro} mt-5`}>
+            <p className={`${intro} mt-6`}>
               A common pattern: two weekday evenings and a Saturday morning. Nine hours open, which with a five minute gap between calls
               is up to <strong className="font-semibold text-brand-ink">27 consultations a week</strong> if every slot filled. Most do
               not, and you can set your own daily limit so a busy week never runs away from you.
@@ -344,35 +346,35 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
         </section>
 
         {/* The work */}
-        <section className={`${section} bg-brand-purple-tint/40`}>
+        <section className={section}>
           <div className={wrap}>
             <p className={kicker}>What the work looks like</p>
             <h2 className={lead}>
               Everything happens in <span className={em}>one dashboard.</span>
             </h2>
             <div className="mt-8 grid items-start gap-8 lg:grid-cols-2">
-              <div className="overflow-hidden rounded-2xl border border-brand-lavender/60 bg-white shadow-[0_10px_34px_rgba(60,30,90,0.09)]" aria-label="Example of the practitioner dashboard">
-                <div className="flex items-center gap-2 border-b border-brand-lavender/60 bg-brand-purple-tint px-4 py-2.5">
+              <div className="glass-flat overflow-hidden rounded-3xl" aria-label="Example of the practitioner dashboard">
+                <div className="flex items-center gap-2 border-b border-brand-lavender/60 bg-brand-purple-tint px-4 py-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-brand-lavender" />
                   <span className="h-2.5 w-2.5 rounded-full bg-brand-lavender" />
                   <span className="h-2.5 w-2.5 rounded-full bg-brand-lavender" />
                   <span className="ml-2 text-xs text-brand-accent">GlamRepairs, your day</span>
                 </div>
-                <div className="p-5">
+                <div className="p-6">
                   <p className="text-base font-semibold">Thursday 15 October</p>
-                  <p className="mb-4 text-[12.5px] text-brand-accent">3 consultations booked, 1 slot open</p>
+                  <p className="mb-4 text-xs text-brand-accent">3 consultations booked, 1 slot open</p>
                   {DAY.map((a) => (
-                    <div key={a.t} className="mb-2 flex items-center justify-between gap-3 rounded-xl border border-brand-lavender/60 px-3.5 py-3">
-                      <span className="w-[72px] text-[14.5px] font-semibold tabular-nums">{a.t}</span>
-                      <span className="flex-1 text-[13.5px] text-brand-gray">{a.w}</span>
-                      <span className="rounded-lg bg-brand-primary px-3 py-2 text-[13px] font-semibold text-white">Join</span>
+                    <div key={a.t} className="mb-2 flex items-center justify-between gap-4 rounded-2xl border border-brand-lavender/60 px-4 py-4">
+                      <span className="w-[72px] text-sm font-semibold tabular-nums">{a.t}</span>
+                      <span className="flex-1 text-sm text-brand-gray">{a.w}</span>
+                      <span className="rounded-lg bg-brand-primary px-4 py-2 text-xs font-semibold text-white">Join</span>
                     </div>
                   ))}
-                  <div className="mb-2 flex items-center justify-between gap-3 rounded-xl border border-brand-lavender/60 px-3.5 py-3 opacity-50">
-                    <span className="w-[72px] text-[14.5px] font-semibold tabular-nums">7:20 pm</span>
-                    <span className="flex-1 text-[13.5px] text-brand-gray">Open</span>
+                  <div className="mb-2 flex items-center justify-between gap-4 rounded-2xl border border-brand-lavender/60 px-4 py-4 opacity-50">
+                    <span className="w-[72px] text-sm font-semibold tabular-nums">7:20 pm</span>
+                    <span className="flex-1 text-sm text-brand-gray">Open</span>
                   </div>
-                  <div className="mt-3 rounded-xl border border-brand-lavender/60 bg-brand-cream-card px-4 py-3 text-[13px] leading-relaxed text-brand-ink">
+                  <div className="glass-flat mt-4 rounded-3xl px-4 py-4 text-xs leading-relaxed text-brand-ink">
                     <strong className="font-semibold">1 consultation note outstanding</strong> from Tuesday. Its fee is held until the note is
                     submitted. It takes about two minutes.
                   </div>
@@ -414,22 +416,22 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
               The skill is the same. <span className={em}>The constraints are not.</span>
             </h2>
             <div className="mt-8 overflow-x-auto">
-              <table className="w-full min-w-[520px] border-collapse text-[14.5px]">
+              <table className="w-full min-w-[520px] border-collapse text-sm">
                 <thead>
                   <tr className="text-left text-xs font-bold uppercase tracking-wider">
-                    <th className="border-b border-brand-lavender/60 px-4 py-3 text-brand-accent">
+                    <th className="border-b border-brand-lavender/60 px-4 py-4 text-brand-accent">
                       <span className="sr-only">Compared</span>
                     </th>
-                    <th className="border-b border-brand-lavender/60 px-4 py-3 text-brand-accent">Clinic work</th>
-                    <th className="border-b border-brand-lavender/60 px-4 py-3 text-brand-primary">GlamRepairs</th>
+                    <th className="border-b border-brand-lavender/60 px-4 py-4 text-brand-accent">Clinic work</th>
+                    <th className="border-b border-brand-lavender/60 px-4 py-4 text-brand-primary">GlamRepairs</th>
                   </tr>
                 </thead>
                 <tbody>
                   {COMPARE.map(([k, a, b]) => (
                     <tr key={k}>
-                      <td className="w-[30%] border-b border-brand-lavender/60 px-4 py-3.5 text-brand-gray">{k}</td>
-                      <td className="border-b border-brand-lavender/60 px-4 py-3.5">{a}</td>
-                      <td className="border-b border-brand-lavender/60 bg-brand-purple-soft px-4 py-3.5 font-semibold">{b}</td>
+                      <td className="w-[30%] border-b border-brand-lavender/60 px-4 py-4 text-brand-gray">{k}</td>
+                      <td className="border-b border-brand-lavender/60 px-4 py-4">{a}</td>
+                      <td className="border-b border-brand-lavender/60 bg-brand-purple-soft px-4 py-4 font-semibold">{b}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -444,7 +446,7 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
         </section>
 
         {/* Who we take */}
-        <section className={`${section} bg-brand-cream-card`}>
+        <section className={section}>
           <div className={wrap}>
             <p className={kicker}>Who we take</p>
             <h2 className={lead}>
@@ -456,22 +458,22 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
               If the work is good the review stops and you carry on independently. Nobody is paid less during that period.
             </p>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
-              <div className="rounded-2xl border border-brand-lavender/60 bg-white p-6">
+              <div className="glass-flat rounded-3xl p-6">
                 <h3 className="font-serif text-lg italic text-brand-primary">You will need</h3>
-                <ul className="mt-3 text-[14.5px] leading-relaxed text-brand-gray">
+                <ul className="mt-4 text-sm leading-relaxed text-brand-gray">
                   {NEED.map((x) => (
-                    <li key={x} className="flex gap-3 py-2">
-                      <span aria-hidden className="font-bold text-brand-success-strong">✓</span>
+                    <li key={x} className="flex gap-4 py-2">
+                      <span aria-hidden className="font-bold text-brand-success-ink">✓</span>
                       {x}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-2xl border border-brand-lavender/40 bg-brand-purple-tint/50 p-6">
+              <div className="glass-flat rounded-3xl p-6">
                 <h3 className="font-serif text-lg italic text-brand-gray">You will not need</h3>
-                <ul className="mt-3 text-[14.5px] leading-relaxed text-brand-gray">
+                <ul className="mt-4 text-sm leading-relaxed text-brand-gray">
                   {NOT_NEED.map((x) => (
-                    <li key={x} className="flex gap-3 py-2">
+                    <li key={x} className="flex gap-4 py-2">
                       <span aria-hidden className="font-bold text-brand-gray/60">×</span>
                       {x}
                     </li>
@@ -490,30 +492,30 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
               Two people, <span className={em}>both named.</span>
             </h2>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
-              <div className="flex gap-4 rounded-2xl border border-brand-lavender/60 bg-white p-5">
+              <div className="glass-flat flex gap-4 rounded-3xl p-6">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/ayma-480.webp" alt="Ayma Arif" width={62} height={62} className="h-[62px] w-[62px] shrink-0 rounded-xl object-cover" />
+                <img src="/images/ayma-480.webp" alt="Ayma Arif" width={62} height={62} className="h-16 w-[62px] shrink-0 rounded-2xl object-cover" />
                 <div>
                   <p className="text-base font-semibold">Ayma Arif</p>
-                  <p className="mt-0.5 text-[13px] font-semibold text-brand-primary">Certified Aesthetics Practitioner</p>
-                  <p className="mt-2 text-[13.5px] leading-relaxed text-brand-gray">
+                  <p className="mt-1 text-xs font-semibold text-brand-primary">Certified Aesthetics Practitioner</p>
+                  <p className="mt-2 text-sm leading-relaxed text-brand-gray">
                     BS Cosmetology &amp; Dermatology Science, attested by the Higher Education Commission. Member of the International
                     Dermoscopy Society. Five years of practice in aesthetic clinics in Lahore. She reads the first five assessments of
                     every new practitioner.
                   </p>
                 </div>
               </div>
-              <div className="flex gap-4 rounded-2xl border border-brand-lavender/60 bg-white p-5">
+              <div className="glass-flat flex gap-4 rounded-3xl p-6">
                 <span
                   aria-hidden
-                  className="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-xl bg-brand-primary font-serif text-xl italic text-white"
+                  className="flex h-16 w-[62px] shrink-0 items-center justify-center rounded-2xl bg-brand-primary font-serif text-xl italic text-white"
                 >
                   MT
                 </span>
                 <div>
                   <p className="text-base font-semibold">Muhammad Talha</p>
-                  <p className="mt-0.5 text-[13px] font-semibold text-brand-primary">Managing Director</p>
-                  <p className="mt-2 text-[13.5px] leading-relaxed text-brand-gray">
+                  <p className="mt-1 text-xs font-semibold text-brand-primary">Managing Director</p>
+                  <p className="mt-2 text-sm leading-relaxed text-brand-gray">
                     Runs the platform alongside Ayma. Payments are made from his account, and he is the person who answers if something
                     goes wrong with yours.
                   </p>
@@ -521,31 +523,31 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
               </div>
             </div>
             <blockquote className="mt-8 rounded-r-2xl border-l-[3px] border-brand-primary bg-white px-6 py-6 sm:px-8">
-              <p className="font-serif text-lg italic leading-relaxed sm:text-[19px]">
+              <p className="font-serif text-lg italic leading-relaxed sm:text-xl">
                 &ldquo;I spent five years telling people the same things across a clinic desk. The advice was never the problem. Reaching
                 them was. This is the same work, for people I could never have seen.&rdquo;
               </p>
-              <cite className="mt-3 block text-[13.5px] not-italic text-brand-accent">Ayma Arif, co-founder</cite>
+              <cite className="mt-4 block text-sm not-italic text-brand-accent">Ayma Arif, co-founder</cite>
             </blockquote>
           </div>
         </section>
 
         {/* Apply */}
-        <section id="apply" className={`${section} scroll-mt-16 bg-brand-purple-tint/40`}>
+        <section id="apply" className={`${section} scroll-mt-16`}>
           <div className={wrap}>
             <p className={kicker}>Applying</p>
             <h2 className={lead}>
               Five short steps. <span className={em}>You can stop and come back.</span>
             </h2>
-            <ol className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <ol className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
               {STEPS.map((s, i) => (
-                <li key={s.t} className="rounded-xl border border-brand-lavender/60 bg-white p-4">
-                  <span className="flex h-[26px] w-[26px] items-center justify-center rounded-lg bg-brand-primary text-[13px] font-bold text-white">
+                <li key={s.t} className="glass-flat rounded-3xl p-4">
+                  <span className="flex h-6 w-[26px] items-center justify-center rounded-lg bg-brand-primary text-xs font-bold text-white">
                     {i + 1}
                   </span>
-                  <h3 className="mt-3 text-[14.5px] font-semibold leading-snug">{s.t}</h3>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-brand-gray">{s.d}</p>
-                  <p className="mt-2 text-[11.5px] font-semibold text-brand-accent">{s.m}</p>
+                  <h3 className="mt-4 text-sm font-semibold leading-snug">{s.t}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-brand-gray">{s.d}</p>
+                  <p className="mt-2 text-xs font-semibold text-brand-accent">{s.m}</p>
                 </li>
               ))}
             </ol>
@@ -554,13 +556,13 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
               <strong className="font-semibold text-brand-ink">three working days</strong>, either to approve you, to ask for one or two
               things, or to say no. <strong className="font-semibold text-brand-ink">You will always get a reason.</strong>
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
               <Link href={APPLY} className={btnPrimary}>
                 Start your application
               </Link>
               <p className="text-sm leading-relaxed text-brand-gray">
                 A question first?{" "}
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-1.5 text-brand-primary underline underline-offset-2">
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 text-brand-primary underline underline-offset-2">
                   <ChatIcon />
                   WhatsApp us
                 </a>
@@ -581,12 +583,12 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
                   <h3 className="text-base font-semibold">
                     {x.q}
                     {x.flag ? (
-                      <span className="ml-2 inline-block rounded-md bg-brand-success/15 px-2 py-0.5 align-[2px] text-[11px] font-bold text-brand-success-strong">
+                      <span className="ml-2 inline-block rounded-lg bg-brand-success/15 px-2 py-1 align-[2px] text-xs font-bold text-brand-success-ink">
                         {x.flag}
                       </span>
                     ) : null}
                   </h3>
-                  <p className="mt-1.5 max-w-[74ch] text-[14.5px] leading-relaxed text-brand-gray">{x.a}</p>
+                  <p className="mt-2 max-w-[74ch] text-sm leading-relaxed text-brand-gray">{x.a}</p>
                 </div>
               ))}
             </div>
@@ -594,31 +596,33 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
         </section>
 
         {/* Final */}
-        <section className="bg-brand-primary py-14 text-center text-white sm:py-16">
+        <section className="section-y text-center">
           <div className={wrap}>
-            <h2 className="text-[27px] font-semibold tracking-tight sm:text-[33px]">
-              Your evenings currently <span className="font-serif font-medium italic text-brand-lavender">earn nothing.</span>
+            <Glass level={1} className="p-8 sm:p-12">
+            <h2 className="type-heading text-brand-ink">
+              Your evenings currently <span className={em}>earn nothing.</span>
             </h2>
-            <p className="mx-auto mb-7 mt-3 max-w-[52ch] text-base text-white/85">
+            <p className="type-lead mx-auto mb-8 mt-4 max-w-xl text-brand-gray">
               Five minutes to apply. A reply within three working days. No fee, no exclusivity, and no obligation if you change your
               mind.
             </p>
-            <Link href={APPLY} className="inline-flex min-h-12 items-center rounded-xl bg-white px-9 text-base font-semibold text-brand-primary">
+            <Link href={APPLY} className="btn-primary">
               Start your application
             </Link>
-            <p className="mt-5 text-[13px] text-white/75">
+            <p className="type-small mt-6 text-brand-gray">
               Questions first?{" "}
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-1.5 underline underline-offset-2">
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 underline underline-offset-2">
                 <ChatIcon />
                 WhatsApp us
               </a>
               , {PRACTITIONER_WHATSAPP.hours}.
             </p>
+            </Glass>
           </div>
         </section>
       </main>
 
-      <footer className="py-8 text-[12.5px] leading-relaxed text-brand-accent">
+      <footer className="type-small pb-8 text-brand-gray">
         <div className={wrap}>
           GlamRepairs provides cosmetic skincare guidance. It does not diagnose or treat medical conditions. Practitioners work
           independently and are not employees of GlamRepairs. Booking volume is not

@@ -18,14 +18,14 @@ export default function ConcernPill({
   className = "",
   widthClassName = "w-[9.5rem] sm:w-[10.75rem]",
   iconWrapClassName = "bg-white",
-  paddingClassName = "py-1.5 pl-1.5 pr-3 sm:py-2 sm:pl-2 sm:pr-4",
-  iconWrapSizeClassName = "h-9 w-9 sm:h-10 sm:w-10",
+  paddingClassName = "py-2 pl-2 pr-4 sm:py-2 sm:pl-2 sm:pr-4",
+  iconWrapSizeClassName = "h-10 w-9 sm:h-10 sm:w-10",
   iconImageClassName = "h-4.5 w-4.5 sm:h-5 sm:w-5",
-  labelClassName = "shrink-0 whitespace-nowrap pl-2.5 text-[13px] font-medium tracking-wide text-brand-primary sm:pl-3 sm:text-[15px]",
+  labelClassName = "shrink-0 whitespace-nowrap pl-2 text-xs font-medium tracking-wide text-brand-primary sm:pl-4 sm:text-sm",
 }: ConcernPillProps) {
   return (
     <div
-      className={`flex items-center rounded-full border border-white/70 bg-white/45 shadow-sm backdrop-blur-md ${paddingClassName} ${widthClassName} ${className}`}
+      className={`flex items-center rounded-full border border-white/70 bg-white/90 shadow-sm ${paddingClassName} ${widthClassName} ${className}`}
     >
       <span
         className={`flex shrink-0 items-center justify-center rounded-full ${iconWrapSizeClassName} ${iconWrapClassName}`}

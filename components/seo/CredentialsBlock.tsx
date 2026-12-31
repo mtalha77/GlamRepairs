@@ -52,7 +52,7 @@ export default function CredentialsBlock({
   const headingText = compact ? "text-sm" : "text-base";
 
   return (
-    <div className={`space-y-1.5 ${bodyText} leading-relaxed ${className}`}>
+    <div className={`space-y-2 ${bodyText} leading-relaxed ${className}`}>
       <p className={`${headingText} font-semibold text-brand-primary`}>
         {author.name}, {author.title}
       </p>

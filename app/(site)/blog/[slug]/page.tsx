@@ -1,3 +1,4 @@
+import Glass from "@/components/design/Glass";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -166,7 +167,7 @@ export default async function BlogPostPage({
   ];
 
   return (
-    <main className="mx-auto max-w-2xl px-6 py-16">
+    <main className="content-wrap section-y max-w-3xl">
       <JsonLd
         data={graph(
           medicalArticleSchema({
@@ -215,27 +216,43 @@ export default async function BlogPostPage({
           the post sat. */}
       <Breadcrumbs trail={trail} className="mb-8" />
 
+      {/* HANDOVER-89 §3: glass on the header only; the article itself sits
+          on the solid reading surface below. */}
+      <Glass as="header" level={2} className="p-6 sm:p-8">
+
       {post.cluster && isPublishableHub(postHub) ? (
         <Link
           href={`/blog/${post.cluster}`}
-          className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-primary hover:underline"
+          className="type-eyebrow text-brand-primary hover:underline"
         >
           {postHub.title}
         </Link>
       ) : post.cluster ? (
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-primary">
+        <p className="type-eyebrow text-brand-primary">
           {post.cluster}
         </p>
       ) : null}
-      <h1 className="mt-2 font-[family-name:var(--font-playfair)] text-4xl leading-tight">
+      <h1 className="type-display mt-2 text-brand-ink">
         {post.title}
       </h1>
       {post.excerpt ? (
-        <p className="mt-4 text-lg leading-relaxed text-black/65">
+        <p className="type-lead mt-4 text-brand-gray">
           {post.excerpt}
         </p>
       ) : null}
 
+      <div className="mt-6">
+        <AuthorByline
+          author={author}
+          reviewer={reviewer}
+          datePublished={post.publishedAt ?? post.createdAt}
+          reviewedAt={post.reviewedAt}
+          dateModified={post.updatedAt}
+        />
+      </div>
+      </Glass>
+
+      <div className="surface-reading mt-6 rounded-4xl p-6 sm:p-12">
       {hero ? (
         /*
          * HANDOVER-45 §4.5 — the hero is the likely Largest Contentful Paint
@@ -243,7 +260,7 @@ export default async function BlogPostPage({
          * stored width and height reserve the space before it arrives.
          * Every other image on the site stays lazy.
          */
-        <figure className="mt-8">
+        <figure>
           <Image
             src={hero.url}
             alt={hero.alt}
@@ -254,31 +271,22 @@ export default async function BlogPostPage({
             className="h-auto w-full rounded-2xl"
           />
           {hero.caption || hero.credit ? (
-            <figcaption className="mt-2 text-xs text-black/55">
+            <figcaption className="mt-2 text-xs leading-6 text-brand-gray">
               {hero.caption}
               {hero.caption && hero.credit ? " " : ""}
-              {hero.credit ? <span className="text-black/40">{hero.credit}</span> : null}
+              {hero.credit ? <span>{hero.credit}</span> : null}
             </figcaption>
           ) : null}
         </figure>
       ) : null}
 
-      <div className="mt-8">
-        <AuthorByline
-          author={author}
-          reviewer={reviewer}
-          datePublished={post.publishedAt ?? post.createdAt}
-          reviewedAt={post.reviewedAt}
-          dateModified={post.updatedAt}
-        />
-      </div>
 
       {headings.length > 2 ? (
-        <nav className="mt-10 rounded-xl bg-black/[0.035] px-5 py-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-black/45">
+        <nav className={`${hero ? "mt-10" : ""} rounded-3xl border border-brand-gold-edge px-6 py-4`}>
+          <p className="type-eyebrow text-brand-gray">
             On this page
           </p>
-          <ul className="mt-3 space-y-1.5 text-sm">
+          <ul className="type-small mt-4 space-y-2">
             {headings.map((h) => (
               <li key={h.id}>
                 <a href={`#${h.id}`} className="underline-offset-2 hover:underline">
@@ -301,14 +309,14 @@ export default async function BlogPostPage({
 
       {post.faq.length ? (
         <section className="mt-14" aria-labelledby="post-faq">
-          <h2 id="post-faq" className="font-[family-name:var(--font-playfair)] text-2xl">
+          <h2 id="post-faq" className="type-heading text-brand-ink">
             Questions people ask
           </h2>
-          <div className="mt-5 space-y-5">
+          <div className="mt-6 space-y-6">
             {post.faq.map((f) => (
               <div key={f.q}>
-                <h3 className="font-semibold">{f.q}</h3>
-                <p className="mt-1.5 leading-relaxed text-black/75">{f.a}</p>
+                <h3 className="type-body font-semibold text-brand-ink">{f.q}</h3>
+                <p className="type-body mt-2 text-brand-ink">{f.a}</p>
               </div>
             ))}
           </div>
@@ -317,6 +325,7 @@ export default async function BlogPostPage({
 
       {/* Handover 73 Part 3.1: one constant, on every article. */}
       <EditorialStandards />
+      </div>
 
       <RelatedReading
         currentSlug={post.slug}
@@ -324,20 +333,20 @@ export default async function BlogPostPage({
         relatedSlugs={post.relatedSlugs}
       />
 
-      <section className="mt-14 rounded-2xl bg-[#662d91] px-7 py-8 text-[#fff3da]">
-        <h2 className="text-2xl font-semibold">Not sure this is your pattern?</h2>
-        <p className="mt-2 text-[#d6cdea]">
+      <Glass as="section" level={2} className="mt-16 p-8">
+        <h2 className="type-heading text-brand-ink">Not sure this is your <em className="font-serif italic text-brand-primary">pattern?</em></h2>
+        <p className="type-body mt-4 text-brand-gray">
           That is exactly what an assessment is for. Answer a few questions, send
           a few photos, and get a written plan for your skin specifically.
         </p>
         {/* `/booking` redirects to the funnel — link direct, no 3XX hop. */}
         <Link
           href="/onboarding/step/1"
-          className="mt-5 inline-block rounded-full bg-[#fff3da] px-7 py-3 text-sm font-bold uppercase tracking-widest text-[#662d91]"
+          className="btn-primary mt-6"
         >
           Start your assessment
         </Link>
-      </section>
+      </Glass>
     </main>
   );
 }

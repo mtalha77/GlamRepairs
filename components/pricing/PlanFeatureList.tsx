@@ -28,17 +28,17 @@ export default function PlanFeatureList({
   const hiddenCount = Math.max(0, features.length - visibleOnPhone);
 
   return (
-    <div className="flex flex-1 flex-col px-5 py-2 sm:px-6 sm:py-3">
-      <ul id={listId} className="flex flex-col gap-3 sm:gap-3.5">
+    <div className="flex flex-1 flex-col px-6 py-2">
+      <ul id={listId} className="flex flex-col gap-2">
         {features.map((feature, i) => (
           <li
             key={feature}
-            className={`items-start gap-2.5 ${
+            className={`items-start gap-2 ${
               expanded || i < visibleOnPhone ? "flex" : "hidden sm:flex"
             }`}
           >
             {icon}
-            <span className="font-sans leading-snug text-brand-ink text-sm sm:text-[15px] lg:text-base">
+            <span className="type-body text-brand-ink">
               {feature}
             </span>
           </li>
@@ -50,7 +50,7 @@ export default function PlanFeatureList({
           aria-expanded={expanded}
           aria-controls={listId}
           onClick={() => setExpanded((v) => !v)}
-          className="mt-2 inline-flex min-h-11 items-center self-start text-sm font-medium text-brand-primary underline underline-offset-4 sm:hidden"
+          className="type-small mt-2 inline-flex min-h-12 items-center self-start font-medium text-brand-primary underline underline-offset-4 sm:hidden"
         >
           {expanded
             ? "Show fewer"

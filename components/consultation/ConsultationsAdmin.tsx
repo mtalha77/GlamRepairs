@@ -50,26 +50,26 @@ const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", 
 // Week as Pakistan works it, Monday first. Values stay Postgres dow (0 = Sunday).
 const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
 
-const card = "rounded-2xl border border-brand-lavender/70 bg-white p-5";
+const card = "rounded-2xl border border-brand-lavender/70 bg-white p-6";
 const smallInput =
-  "rounded-lg border border-brand-border-light bg-white px-2.5 py-2 text-sm text-black outline-none focus:border-brand-primary";
+  "rounded-lg border border-brand-border-light bg-white px-2 py-2 text-sm text-brand-ink outline-none focus:border-brand-primary";
 const primaryButton =
-  "min-h-11 rounded-xl bg-brand-primary px-4 py-2.5 text-sm text-white transition-opacity disabled:opacity-50";
+  "min-h-12 rounded-2xl bg-brand-primary px-4 py-2 text-sm text-white transition-opacity disabled:opacity-50";
 const ghostButton =
-  "min-h-10 rounded-lg border border-brand-border-light px-3 py-1.5 text-sm text-brand-ink hover:border-brand-primary disabled:opacity-50";
+  "min-h-10 rounded-lg border border-brand-border-light px-4 py-2 text-sm text-brand-ink hover:border-brand-primary disabled:opacity-50";
 
 function Feedback({ result }: { result: ConsultationActionResult | null }) {
   if (!result) return null;
   if (result.ok) {
     return result.message ? (
-      <p role="status" className="rounded-xl bg-brand-success/15 px-4 py-2.5 text-sm text-brand-success-strong">
+      <p role="status" className="rounded-2xl bg-brand-success/15 px-4 py-2 text-sm text-brand-success-strong">
         {result.message}
       </p>
     ) : null;
   }
   if ("error" in result) {
     return (
-      <p role="alert" className="rounded-xl bg-brand-error/10 px-4 py-2.5 text-sm text-brand-error-strong">
+      <p role="alert" className="rounded-2xl bg-brand-error/10 px-4 py-2 text-sm text-brand-error-strong">
         {result.error}
       </p>
     );
@@ -154,8 +154,8 @@ export function WeeklyHours({
         {DAY_ORDER.map((day) => {
           const forDay = rows.map((w, i) => ({ w, i })).filter(({ w }) => w.weekday === day);
           return (
-            <div key={day} className="py-3">
-              <div className="flex items-center justify-between gap-3">
+            <div key={day} className="py-4">
+              <div className="flex items-center justify-between gap-4">
                 <h3 className="text-sm font-medium text-brand-ink">{DAYS[day]}</h3>
                 {!readOnly ? (
                   <button type="button" className="text-sm text-brand-primary underline underline-offset-2" onClick={() => addFor(day)}>
@@ -166,13 +166,13 @@ export function WeeklyHours({
               {forDay.length === 0 ? (
                 <p className="mt-1 text-sm text-brand-gray">No calls.</p>
               ) : (
-                <div className="mt-2 space-y-3">
+                <div className="mt-2 space-y-4">
                   {forDay.map(({ w, i }) => {
                     const calls = callsIn(w);
                     const rest = Number(w.strideMinutes) - Number(w.slotMinutes);
                     return (
-                      <div key={i} className="rounded-xl bg-brand-cream-card/60 p-3">
-                        <div className="flex flex-wrap items-end gap-3 text-sm">
+                      <div key={i} className="rounded-2xl bg-brand-cream-card/60 p-4">
+                        <div className="flex flex-wrap items-end gap-4 text-sm">
                           <label className="flex flex-col gap-1">
                             <span className="text-xs text-brand-gray">From</span>
                             <input type="time" value={w.startsTime} disabled={readOnly} onChange={(e) => update(i, { startsTime: e.target.value })} className={smallInput} />
@@ -210,11 +210,11 @@ export function WeeklyHours({
         })}
       </div>
 
-      <p className="mt-3 text-sm text-brand-ink">
+      <p className="mt-4 text-sm text-brand-ink">
         {total} {total === 1 ? "call" : "calls"} a week at most.
       </p>
       {!readOnly ? (
-        <div className="mt-4 space-y-3">
+        <div className="mt-4 space-y-4">
           <Feedback result={result} />
           <button type="button" onClick={save} disabled={pending} className={primaryButton}>
             {pending ? "Saving…" : "Save weekly hours"}
@@ -269,7 +269,7 @@ function Blackouts({ items, readOnly }: { items: Blackout[]; readOnly: boolean }
       {items.length ? (
         <ul className="mt-4 space-y-2">
           {items.map((b) => (
-            <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-brand-cream-card/60 px-3 py-2 text-sm">
+            <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-brand-cream-card/60 px-4 py-2 text-sm">
               <span>
                 {formatSlot(b.startsAt)} to {formatDay(b.endsAt) === formatDay(b.startsAt) ? `${formatTime(b.endsAt)} ${TZ_LABEL}` : formatSlot(b.endsAt)}
                 {b.reason ? <span className="text-brand-gray"> · {b.reason}</span> : null}
@@ -287,8 +287,8 @@ function Blackouts({ items, readOnly }: { items: Blackout[]; readOnly: boolean }
       )}
 
       {!readOnly ? (
-        <div className="mt-5 space-y-3">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 space-y-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <label className="flex flex-col gap-1 text-sm">
               <span className="text-brand-gray">From ({TZ_LABEL})</span>
               <input type="datetime-local" value={startsLocal} onChange={(e) => { setStarts(e.target.value); setResult(null); }} className={formInputClassName} />
@@ -304,11 +304,11 @@ function Blackouts({ items, readOnly }: { items: Blackout[]; readOnly: boolean }
           </div>
 
           {affected ? (
-            <div role="alert" className="rounded-xl border border-brand-error/30 bg-brand-error/5 p-4 text-sm text-brand-ink">
+            <div role="alert" className="rounded-2xl border border-brand-error/30 bg-brand-error/5 p-4 text-sm text-brand-ink">
               <p className="font-medium">
                 {affected.length} {affected.length === 1 ? "client has" : "clients have"} a time in this range:
               </p>
-              <ul className="mt-2 list-disc space-y-1 pl-5">
+              <ul className="mt-2 list-disc space-y-1 pl-6">
                 {affected.map((a, i) => (
                   <li key={i}>
                     {a.clientName}, {formatSlot(a.startsAt)} ({a.status === "booked" ? "booked" : "held, not yet paid"})
@@ -316,7 +316,7 @@ function Blackouts({ items, readOnly }: { items: Blackout[]; readOnly: boolean }
                 ))}
               </ul>
               <p className="mt-2">Blocking will not cancel these. You will need to contact them to move their time.</p>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-2">
                 <button type="button" className={primaryButton} disabled={pending} onClick={() => submit(true)}>
                   Block anyway
                 </button>
@@ -387,7 +387,7 @@ function Settings({ initial, readOnly }: { initial: ConsultationAdminData["setti
         />
       </label>
       {!readOnly ? (
-        <div className="mt-4 space-y-3">
+        <div className="mt-4 space-y-4">
           <Feedback result={result} />
           <button type="button" onClick={save} disabled={pending} className={primaryButton}>
             {pending ? "Saving…" : "Save rules"}
@@ -452,7 +452,7 @@ function AppointmentRow({
   };
 
   return (
-    <li className={`rounded-xl border p-4 ${past ? "border-brand-error/30 bg-brand-error/5" : "border-brand-lavender/60"}`}>
+    <li className={`rounded-2xl border p-4 ${past ? "border-brand-error/30 bg-brand-error/5" : "border-brand-lavender/60"}`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <p className="text-sm font-medium text-brand-ink">{formatSlot(a.startsAt)}</p>
@@ -475,7 +475,7 @@ function AppointmentRow({
         ) : null}
       </div>
 
-      <div className="mt-3 text-sm">
+      <div className="mt-4 text-sm">
         {a.joinUrl ? (
           <p>
             Video link (practitioner and client, no sign-in):{" "}
@@ -511,7 +511,7 @@ function AppointmentRow({
       </div>
 
       {!readOnly ? (
-        <div className="mt-3 space-y-3">
+        <div className="mt-4 space-y-4">
           {!a.hasBridge && ringCentralReady && !past ? (
             <button type="button" className={primaryButton} disabled={pending} onClick={makeRoom}>
               {pending ? "Creating…" : "Create RingCentral room"}
@@ -527,7 +527,7 @@ function AppointmentRow({
               className={`${smallInput} w-full sm:w-auto sm:min-w-0 sm:flex-1`}
               aria-label="Client video link"
             />
-            <label className="flex items-center gap-1.5 text-xs text-brand-gray">
+            <label className="flex items-center gap-2 text-xs text-brand-gray">
               <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} />
               Email it to the client
             </label>
@@ -593,7 +593,7 @@ export default function ConsultationsAdmin({
 }) {
   return (
     <div className="space-y-6">
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-3">
         <div className={card}>
           <p className="text-xs text-brand-gray">Open times, next 7 days</p>
           <p className="mt-1 text-2xl text-brand-ink">{data.openNext7}</p>
@@ -617,7 +617,7 @@ export default function ConsultationsAdmin({
       </div>
 
       {data.notesDue.length ? (
-        <section role="alert" className="rounded-2xl border-2 border-amber-400 bg-amber-50 p-5" aria-labelledby="notes-due-heading">
+        <section role="alert" className="rounded-2xl border-2 border-amber-400 bg-amber-50 p-6" aria-labelledby="notes-due-heading">
           <h2 id="notes-due-heading" className="font-serif text-xl text-brand-ink">
             {data.notesDue.length} consultation {data.notesDue.length === 1 ? "note" : "notes"} outstanding
           </h2>
@@ -629,7 +629,7 @@ export default function ConsultationsAdmin({
               </p>
             ) : null;
           })()}
-          <ul className="mt-3 space-y-2 text-sm">
+          <ul className="mt-4 space-y-2 text-sm">
             {data.notesDue.map((d) => (
               <li key={d.appointmentId} className="flex flex-wrap items-center justify-between gap-2">
                 <span>
@@ -646,7 +646,7 @@ export default function ConsultationsAdmin({
       ) : null}
 
       {data.windows.length === 0 && !practitionerView ? (
-        <p role="alert" className="rounded-xl bg-brand-lavender/25 px-4 py-3 text-sm leading-relaxed text-brand-ink">
+        <p role="alert" className="rounded-2xl bg-brand-lavender/25 px-4 py-4 text-sm leading-relaxed text-brand-ink">
           No weekly hours are set, so clients on a plan with a video call cannot pick a time. They are told it will be
           arranged on WhatsApp once they pay.
         </p>
@@ -657,7 +657,7 @@ export default function ConsultationsAdmin({
           Upcoming consultations
         </h2>
         {data.appointments.length ? (
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-4 space-y-4">
             {data.appointments.map((a) => (
               <AppointmentRow key={a.id} a={a} readOnly={readOnly} ringCentralReady={ringCentralReady} practitioners={practitioners} />
             ))}

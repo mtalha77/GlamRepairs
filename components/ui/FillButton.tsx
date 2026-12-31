@@ -8,7 +8,7 @@ const variantStyles = {
   subscribe:
     "subscribe-fill-btn cursor-pointer rounded-full bg-brand-light font-normal text-white disabled:cursor-not-allowed",
   cta:
-    "cta-fill-btn cursor-pointer rounded-full bg-white/20 font-medium tracking-[0.15em] text-white backdrop-blur-sm disabled:cursor-not-allowed",
+    "cta-fill-btn cursor-pointer rounded-full bg-white/20 font-medium tracking-[0.15em] text-white disabled:cursor-not-allowed",
 } as const;
 
 type FillButtonVariant = keyof typeof variantStyles;

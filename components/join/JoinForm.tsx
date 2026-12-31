@@ -153,7 +153,7 @@ export default function JoinForm(props: Props) {
 
   if (done) {
     return (
-      <div role="status" className="rounded-2xl border border-brand-lavender/70 bg-white p-5">
+      <div role="status" className="glass-flat rounded-3xl p-6">
         <h2 className="font-serif text-2xl text-brand-primary">Thank you</h2>
         <p className="mt-2 text-sm leading-relaxed text-brand-ink">
           Your changes are saved. We will look at them and reply by email to {email}.
@@ -163,7 +163,7 @@ export default function JoinForm(props: Props) {
     );
   }
 
-  const flag = (k: string) => (flagged.has(k) ? " ring-2 ring-amber-400 rounded-xl" : "");
+  const flag = (k: string) => (flagged.has(k) ? " ring-2 ring-amber-400 rounded-2xl" : "");
   const field = (k: keyof Fields, label: string, attrs: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <label className={`block${flag(k)}`}>
       <span className={formLabelClassName}>
@@ -175,7 +175,7 @@ export default function JoinForm(props: Props) {
   );
 
   return (
-    <form onSubmit={submit} className="space-y-5 rounded-2xl border border-brand-lavender/70 bg-white p-5 sm:p-6" noValidate>
+    <form onSubmit={submit} className="glass-flat space-y-6 rounded-3xl p-6 sm:p-6" noValidate>
       <p className="text-sm text-brand-gray">
         Applying as <strong className="font-medium text-brand-ink">{email}</strong>
       </p>
@@ -210,14 +210,14 @@ export default function JoinForm(props: Props) {
         <p className="text-xs text-brand-gray">Your degree, its HEC attestation and any certificates. They are kept privately and only our team can open them.</p>
         <input type="file" accept={ACCEPT} multiple onChange={(e) => addFiles(e.target.files)} className="mt-2 block w-full text-sm" />
         {files.length ? (
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-4 space-y-2">
             {files.map((f, i) => (
-              <li key={i} className="flex flex-wrap items-center gap-2 rounded-xl bg-brand-cream-card/60 px-3 py-2 text-sm">
+              <li key={i} className="flex flex-wrap items-center gap-2 rounded-2xl bg-brand-cream-card/60 px-4 py-2 text-sm">
                 <span className="min-w-0 basis-full truncate sm:basis-auto sm:flex-1">{f.file.name}</span>
                 <select
                   value={f.kind}
                   onChange={(e) => setFiles((list) => list.map((x, j) => (j === i ? { ...x, kind: e.target.value } : x)))}
-                  className="rounded-lg border border-brand-border-light bg-white px-2 py-1.5 text-sm"
+                  className="rounded-lg border border-brand-border-light bg-white px-2 py-2 text-sm"
                   aria-label={`What is ${f.file.name}?`}
                 >
                   {KINDS.map((k) => (
@@ -235,7 +235,7 @@ export default function JoinForm(props: Props) {
         ) : null}
       </fieldset>
 
-      <label className="flex items-start gap-3 rounded-xl border border-brand-lavender/60 px-4 py-3 text-sm leading-relaxed">
+      <label className="flex items-start gap-4 rounded-2xl border border-brand-lavender/60 px-4 py-4 text-sm leading-relaxed">
         <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} className="mt-1 h-4 w-4 shrink-0" />
         <span>
           The information and documents I am sending are accurate and mine. I agree that GlamRepairs may keep them to

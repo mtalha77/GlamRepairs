@@ -1,3 +1,4 @@
+import SectionHeading, { Em } from "@/components/design/SectionHeading";
 import ReviewsDrum from "@/components/reviews/ReviewsDrum";
 import { REVIEWS } from "@/lib/reviews";
 
@@ -29,22 +30,21 @@ export default function TestimonialsSection() {
       /* HANDOVER-23 §1.4 — one of the three sections that get the radial.
          This is where a reader decides whether to believe the claims above
          it, so lifting it off the flat run of sections is the point. */
-      className="gr-section-glow px-6 pb-16 pt-14"
+      className="section-y"
     >
-      <div className="mx-auto max-w-5xl">
-        <header className="mb-[34px] text-center">
-          <p className="gr-eyebrow gr-eyebrow--center mb-3">In their words</p>
-          <h2
-            id="testimonials-heading"
-            className="font-serif text-[1.7rem] font-semibold leading-[1.18] tracking-[-0.015em] text-brand-ink sm:text-[2.1rem]"
-          >
-            What our clients{" "}
-            <em className="italic text-brand-primary">are saying</em>
-          </h2>
-          <p className="mt-2 font-sans text-[0.9375rem] text-brand-gray">
-            Every assessment is written by hand, for one person.
-          </p>
-        </header>
+      <div className="content-wrap">
+        <SectionHeading
+          id="testimonials-heading"
+          align="center"
+          eyebrow="In their words"
+          title={
+            <>
+              What our clients <Em>are saying</Em>
+            </>
+          }
+          lead="Every assessment is written by hand, for one person."
+          className="mb-12"
+        />
 
         <ReviewsDrum reviews={REVIEWS} countryNames={countryNames()} />
       </div>

@@ -12,34 +12,34 @@ import { PRACTITIONER } from "@/lib/seo/authors";
  */
 export default function OurStorySection({ degreeVerified = false }: { degreeVerified?: boolean }) {
   return (
-    <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-4xl text-center">
+    <section className="section-y">
+      <div className="content-wrap max-w-4xl text-center">
         <AnimatedSlideIn direction="up">
-          <h2 className="text-brand-primary">
-            <span className="font-sans text-[2rem] tracking-[-0.48px] sm:text-[2.75rem] lg:text-[3.5rem]">
+          <h2 className="type-heading text-brand-ink">
+            <span>
               {whoReviews.headingLead}
             </span>{" "}
-            <span className="font-serif italic text-[2rem] sm:text-[2.75rem] lg:text-[3.5rem]">
+            <span className="font-serif italic text-brand-primary">
               {whoReviews.headingEmphasis}
             </span>
           </h2>
         </AnimatedSlideIn>
 
         <AnimatedSlideIn direction="up" delay={120}>
-          <p className="mx-auto mt-4 max-w-2xl tracking-[-0.03em] sm:mt-6">
-            <span className="font-sans text-[1.5rem] text-brand-ink sm:text-[2rem] lg:text-[2.5rem]">
+          <p className="type-lead mx-auto mt-4 max-w-2xl">
+            <span className="text-brand-ink">
               {whoReviews.subheadingLead}{" "}
             </span>
-            <span className="font-serif italic text-[1.5rem] text-brand-primary sm:text-[2rem] lg:text-[2.5rem]">
+            <span className="font-serif italic text-brand-gray">
               {whoReviews.subheadingEmphasis}
             </span>
           </p>
         </AnimatedSlideIn>
 
         <AnimatedSlideIn direction="up" delay={240}>
-          <div className="mx-auto mt-8 max-w-3xl space-y-5 sm:mt-10">
+          <div className="mx-auto mt-8 max-w-3xl space-y-4">
             {whoReviews.paragraphs.map((p) => (
-              <p key={p} className="font-sans text-base leading-relaxed text-brand-ink sm:text-lg lg:text-xl lg:leading-[1.6]">
+              <p key={p} className="type-body text-brand-ink">
                 {p}
               </p>
             ))}
@@ -49,7 +49,7 @@ export default function OurStorySection({ degreeVerified = false }: { degreeVeri
               read at all.
             */}
             {PRACTITIONER.experienceLong ? (
-              <p className="font-sans text-base leading-relaxed text-brand-ink sm:text-lg lg:text-xl lg:leading-[1.6]">
+              <p className="type-body text-brand-ink">
                 {PRACTITIONER.experienceLong}
               </p>
             ) : null}
@@ -63,7 +63,7 @@ export default function OurStorySection({ degreeVerified = false }: { degreeVeri
               credentials of equal visual weight meant the HEC attestation
               read as quietly as the rest. Wider max-width than the old
               block: the two-column credential grid needs the room. */}
-          <div className="mx-auto mt-8 max-w-3xl sm:mt-10">
+          <div className="mx-auto mt-8 max-w-3xl">
             <CredentialsCard degreeVerified={degreeVerified} />
           </div>
         </AnimatedSlideIn>

@@ -132,12 +132,12 @@ export default function CredentialsCard({ degreeVerified = false }: { degreeVeri
   return (
     <div className="overflow-hidden rounded-3xl border border-brand-lavender/70 bg-white text-left shadow-sm">
       {/* ── Band 1: who ─────────────────────────────────────────────── */}
-      <div className="flex flex-wrap items-center gap-4 bg-gradient-to-br from-brand-purple-soft via-brand-purple-tint to-white px-6 py-5 sm:px-7">
+      <div className="flex flex-wrap items-center gap-4 bg-gradient-to-br from-brand-purple-soft via-brand-purple-tint to-white px-6 py-6 sm:px-8">
         {/* The gradient ring survives the photo swap: it is the padding on
             this wrapper, so the portrait sits inside it rather than
             replacing it. Photo in the circle only — never a large portrait
             elsewhere on the card. */}
-        <span className="shrink-0 rounded-full bg-gradient-to-br from-brand-light to-brand-primary p-[2px]">
+        <span className="shrink-0 rounded-full bg-gradient-to-br from-brand-light to-brand-primary p-0">
           <Image
             src="/images/ayma-480.webp"
             alt="Ayma Arif, Certified Aesthetics Practitioner"
@@ -157,13 +157,13 @@ export default function CredentialsCard({ degreeVerified = false }: { degreeVeri
           <p className="font-serif text-lg leading-tight text-brand-ink sm:text-xl">
             {ayma.name}
           </p>
-          <p className="mt-0.5 text-sm font-medium text-brand-primary">
+          <p className="mt-1 text-sm font-medium text-brand-primary">
             {ayma.title}
           </p>
         </div>
 
         {degreeVerified ? (
-        <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-success/12 px-3 py-1.5 text-xs font-medium text-brand-success-strong">
+        <span className="ml-auto inline-flex shrink-0 items-center gap-2 rounded-full bg-brand-success/12 px-4 py-2 text-xs font-medium text-brand-success-strong">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"
             strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden>
             <path d="m5 12.5 4.2 4.2L19 7" />
@@ -177,10 +177,10 @@ export default function CredentialsCard({ degreeVerified = false }: { degreeVeri
           Two columns on desktop rather than a stack: four credentials in a
           single column made this card twice as tall as the prose above it,
           which is what made the old block feel like fine print. */}
-      <div className="grid gap-x-6 gap-y-4 px-6 py-6 sm:grid-cols-2 sm:px-7">
+      <div className="grid gap-x-6 gap-y-4 px-6 py-6 sm:grid-cols-2 sm:px-8">
         {rows.map((row) => (
-          <div key={row.title} className="flex gap-3">
-            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-purple-soft text-brand-primary">
+          <div key={row.title} className="flex gap-4">
+            <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-2xl bg-brand-purple-soft text-brand-primary">
               {row.icon}
             </span>
             <div className="min-w-0">
@@ -206,7 +206,7 @@ export default function CredentialsCard({ degreeVerified = false }: { degreeVeri
                 </p>
               ) : null}
               {row.chip ? (
-                <p className="mt-1.5 inline-block rounded-md bg-brand-surface px-2 py-1 font-mono text-[0.68rem] leading-none text-brand-gray">
+                <p className="mt-2 inline-block rounded-lg bg-brand-surface px-2 py-1 font-mono text-xs leading-none text-brand-gray">
                   {row.chip}
                 </p>
               ) : null}
@@ -219,20 +219,20 @@ export default function CredentialsCard({ degreeVerified = false }: { degreeVeri
           Not a hedge and not small print. An AI search engine flagged this
           site for being unclear whether these are medical credentials;
           stating the scope plainly is the fix. It stays verbatim. */}
-      <div className="flex flex-col gap-4 border-t border-brand-lavender/50 bg-brand-cream-light px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+      <div className="flex flex-col gap-4 border-t border-brand-lavender/50 bg-brand-cream-light px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p className="max-w-xl text-xs leading-relaxed text-brand-gray">
           {ayma.scopeDisclaimer}
         </p>
-        <div className="flex shrink-0 flex-wrap gap-2.5">
+        <div className="flex shrink-0 flex-wrap gap-2">
           <Link
             href="/credentials"
-            className="inline-flex min-h-11 items-center rounded-full bg-brand-primary px-4 py-2 text-xs font-medium text-white transition-[background-color,transform] duration-150 hover:-translate-y-px hover:bg-brand-primary-dark"
+            className="inline-flex min-h-12 items-center rounded-full bg-brand-primary px-4 py-2 text-xs font-medium text-white transition-[background-color,transform] duration-150 hover:-translate-y-px hover:bg-brand-primary-dark"
           >
             Verify credentials
           </Link>
           <Link
             href={`/authors/${ayma.slug}`}
-            className="inline-flex min-h-11 items-center rounded-full border border-brand-primary/35 px-4 py-2 text-xs font-medium text-brand-primary transition-[background-color,border-color,transform] duration-150 hover:-translate-y-px hover:border-brand-primary hover:bg-brand-purple-soft"
+            className="inline-flex min-h-12 items-center rounded-full border border-brand-primary/35 px-4 py-2 text-xs font-medium text-brand-primary transition-[background-color,border-color,transform] duration-150 hover:-translate-y-px hover:border-brand-primary hover:bg-brand-purple-soft"
           >
             Full profile
           </Link>

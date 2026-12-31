@@ -10,7 +10,7 @@ preload(contactHeroBackground, { as: "image", fetchPriority: "high" });
 
 export default function ContactHeroSection({ h1 = contactHero.headline }: { h1?: string }) {
   return (
-    <section className="relative isolate flex min-h-[34rem] flex-col overflow-hidden sm:min-h-[42rem] md:min-h-[48rem] lg:min-h-[59.6875rem]">
+    <section className="relative isolate flex min-h-136 flex-col overflow-hidden sm:min-h-168 md:min-h-192 lg:min-h-238">
       <Image
         src={contactHeroBackground}
         alt=""
@@ -30,10 +30,10 @@ export default function ContactHeroSection({ h1 = contactHero.headline }: { h1?:
       <div className="absolute inset-0 bg-brand-ink/40" aria-hidden />
 
       <div className="relative z-[2] flex flex-1 flex-col items-center justify-center px-4 pb-16 pt-28 text-center text-white sm:px-8 sm:pb-20 sm:pt-32 lg:pt-36">
-        <h1 className="mx-auto max-w-4xl font-serif text-[2.25rem] italic leading-[1.05] tracking-[-0.02em] sm:text-[3.75rem] md:text-[4.5rem] lg:text-[4.5rem]">
+        <h1 className="type-display mx-auto max-w-4xl italic">
           {h1}
         </h1>
-        <p className="mx-auto mt-3 max-w-2xl px-1 leading-snug sm:mt-4">
+        <p className="mx-auto mt-4 max-w-2xl px-1 leading-snug sm:mt-4">
           <span className="block text-base font-medium sm:text-xl lg:text-2xl">
             {contactHero.subtitleLead}
           </span>

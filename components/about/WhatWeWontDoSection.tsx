@@ -1,3 +1,4 @@
+import Glass from "@/components/design/Glass";
 import AnimatedSlideIn from "@/components/home/AnimatedSlideIn";
 import { whatWeWontDo } from "@/components/about/aboutContent";
 
@@ -8,19 +9,20 @@ import { whatWeWontDo } from "@/components/about/aboutContent";
  */
 export default function WhatWeWontDoSection() {
   return (
-    <section className="bg-brand-surface px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-3xl">
+    <section className="section-y">
+      <div className="content-wrap max-w-4xl">
+        <Glass level={1} className="p-6 sm:p-12">
         <AnimatedSlideIn direction="up">
-          <h2 className="font-serif italic text-[2rem] text-brand-primary sm:text-[2.5rem]">
+          <h2 className="type-heading text-brand-ink">
             What we will not do
           </h2>
         </AnimatedSlideIn>
 
-        <ul className="mt-8 space-y-5">
+        <ul className="mt-8 space-y-6">
           {whatWeWontDo.map((item, i) => (
             <li key={item.lead}>
               <AnimatedSlideIn direction="up" delay={i * 70}>
-                <p className="font-sans text-base leading-relaxed text-brand-ink sm:text-lg">
+                <p className="type-body text-brand-ink">
                   <span className="font-semibold text-brand-primary">
                     {item.lead}
                   </span>{" "}
@@ -30,6 +32,7 @@ export default function WhatWeWontDoSection() {
             </li>
           ))}
         </ul>
+        </Glass>
       </div>
     </section>
   );

@@ -27,19 +27,19 @@ export default function AboutFeatureCard({
       threshold={0.2}
       className={className}
     >
-      <article className="flex items-center gap-3 rounded-2xl border border-brand-lavender bg-white px-4 py-3.5 shadow-[0_4px_20px_rgba(0,0,0,0.08)] sm:gap-3.5 sm:px-5 sm:py-4">
+      <article className="glass-flat flex items-center gap-4 rounded-3xl px-4 py-4 sm:px-6">
         <Image
           src={icon}
           alt=""
           width={32}
           height={32}
-          className="h-8 w-8 shrink-0 sm:h-9 sm:w-9"
+          className="h-8 w-8 shrink-0 sm:h-10 sm:w-9"
         />
         <div className="min-w-0">
-          <h3 className="text-sm font-bold leading-snug text-black sm:text-base">
+          <h3 className="type-body font-semibold text-brand-ink">
             {title}
           </h3>
-          <p className="mt-0.5 text-xs leading-snug text-brand-gray sm:mt-1 sm:text-sm">
+          <p className="type-small text-brand-gray">
             {description}
           </p>
         </div>

@@ -163,7 +163,7 @@ export default function ConsultationPicker(props: Props) {
   const visibleDays = allDays ? days : days.slice(0, DAYS_SHOWN);
 
   return (
-    <section aria-labelledby="consultation-heading" className="rounded-2xl border border-brand-border-light/60 bg-white p-4 sm:p-5">
+    <section aria-labelledby="consultation-heading" className="rounded-2xl border border-brand-border-light/60 bg-white p-4 sm:p-6">
       <h2 id="consultation-heading" className="font-serif text-xl text-brand-ink sm:text-2xl">
         Choose your consultation time
       </h2>
@@ -174,7 +174,7 @@ export default function ConsultationPicker(props: Props) {
 
       {guidelinesHtml ? (
         <div
-          className="prose-gr mt-4 rounded-xl bg-brand-cream-card p-4 text-sm leading-relaxed [&>*:first-child]:!mt-0 [&_h3]:!mt-0 [&_h3]:text-base [&_p]:mt-2"
+          className="prose-gr mt-4 rounded-2xl bg-brand-cream-card p-4 text-sm leading-relaxed [&>*:first-child]:!mt-0 [&_h3]:!mt-0 [&_h3]:text-base [&_p]:mt-2"
           // Rendered server-side from consultation_settings by renderMarkdown,
           // which escapes HTML first.
           dangerouslySetInnerHTML={{ __html: guidelinesHtml }}
@@ -182,7 +182,7 @@ export default function ConsultationPicker(props: Props) {
       ) : null}
 
       {activeHold ? (
-        <div className="mt-4 rounded-xl border border-brand-primary/30 bg-brand-lavender/20 p-4 text-sm text-brand-ink" role="status">
+        <div className="mt-4 rounded-2xl border border-brand-primary/30 bg-brand-lavender/20 p-4 text-sm text-brand-ink" role="status">
           {activeHold.status === "booked" ? (
             <p>
               <strong className="font-medium">Booked:</strong> {formatSlot(activeHold.startsAt)}
@@ -218,7 +218,7 @@ export default function ConsultationPicker(props: Props) {
         </p>
       ) : activeHold?.status === "booked" ? null : (
         <>
-          <div className="mt-5 space-y-5">
+          <div className="mt-6 space-y-6">
             {visibleDays.map((day) => (
               <div key={day.key}>
                 <h3 className="text-sm font-medium text-brand-ink">{day.label}</h3>
@@ -250,7 +250,7 @@ export default function ConsultationPicker(props: Props) {
             ))}
           </div>
           {days.length > DAYS_SHOWN ? (
-            <button type="button" onClick={() => setAllDays((v) => !v)} className="mt-4 min-h-11 text-sm text-brand-primary underline underline-offset-2">
+            <button type="button" onClick={() => setAllDays((v) => !v)} className="mt-4 min-h-12 text-sm text-brand-primary underline underline-offset-2">
               {allDays ? "Show fewer days" : `Show ${days.length - DAYS_SHOWN} more days`}
             </button>
           ) : null}
@@ -266,7 +266,7 @@ export default function ConsultationPicker(props: Props) {
           </p>
 
           {message ? (
-            <p className="mt-3 text-sm text-red-700" role="alert">
+            <p className="mt-4 text-sm text-red-700" role="alert">
               {message}
             </p>
           ) : null}

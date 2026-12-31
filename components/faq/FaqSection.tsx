@@ -1,5 +1,6 @@
 "use client";
 
+import Glass from "@/components/design/Glass";
 import Link from "next/link";
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
@@ -58,7 +59,7 @@ function highlight(text: string, words: string[]): ReactNode {
   const parts = text.split(new RegExp(`(${words.map(escapeRegExp).join("|")})`, "gi"));
   return parts.map((part, i) =>
     i % 2 === 1 ? (
-      <mark key={i} className="rounded-sm bg-brand-lavender/70 px-0.5 text-brand-ink">
+      <mark key={i} className="rounded-lg bg-brand-lavender/70 px-1 text-brand-ink">
         {part}
       </mark>
     ) : (
@@ -92,9 +93,9 @@ function matches(faq: ResolvedFaq, words: string[]) {
 
 function Receipt({ data }: { data: NonNullable<FaqProofData["receipt"]> }) {
   return (
-    <div className="mt-4 max-w-[26rem] rounded-xl border border-dashed border-brand-lavender bg-white px-5 py-4 text-[0.8125rem] text-brand-gray">
-      <p className="font-serif text-[0.9375rem] font-medium italic text-brand-primary">{data.planLabel}: what the fee covers</p>
-      <ul className="mt-2.5 space-y-1.5">
+    <div className="type-small mt-4 max-w-104 rounded-2xl border border-dashed border-brand-lavender bg-white px-6 py-4 text-brand-gray">
+      <p className="type-body font-serif font-medium italic text-brand-primary">{data.planLabel}: what the fee covers</p>
+      <ul className="mt-2 space-y-1">
         {data.lines.map((line) => (
           <li key={line} className="flex gap-2">
             <span aria-hidden className="text-brand-success">
@@ -104,9 +105,9 @@ function Receipt({ data }: { data: NonNullable<FaqProofData["receipt"]> }) {
           </li>
         ))}
       </ul>
-      <p className="mt-3 flex items-baseline justify-between border-t border-dashed border-brand-lavender pt-3 text-brand-ink">
+      <p className="mt-4 flex items-baseline justify-between border-t border-dashed border-brand-lavender pt-4 text-brand-ink">
         <span>Total, one payment</span>
-        <span className="font-serif text-[1.0625rem] font-semibold tabular-nums text-brand-primary">{data.price}</span>
+        <span className="type-body font-serif font-semibold tabular-nums text-brand-primary">{data.price}</span>
       </p>
     </div>
   );
@@ -125,10 +126,10 @@ function Timeline({ data }: { data: NonNullable<FaqProofData["timeline"]> }) {
     ...(data.supportDays ? [{ when: `Days 1 to ${data.supportDays}`, what: "WhatsApp your practitioner with questions" }] : []),
   ];
   return (
-    <ol className="mt-4 max-w-[30rem] border-l-2 border-brand-lavender pl-5 text-[0.8125rem]">
+    <ol className="type-small mt-4 max-w-120 border-l-2 border-brand-lavender pl-6">
       {steps.map((step) => (
-        <li key={step.when} className="relative pb-3 last:pb-0">
-          <span aria-hidden className="absolute -left-[1.6rem] top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-brand-primary" />
+        <li key={step.when} className="relative pb-2 last:pb-0">
+          <span aria-hidden className="absolute -left-8 top-2 size-2 rounded-full bg-brand-primary ring-2 ring-white" />
           <span className="font-medium text-brand-ink">{step.when}</span>
           <span className="text-brand-gray">: {step.what}</span>
         </li>
@@ -208,25 +209,25 @@ export default function FaqSection({
   const letterOf = new Map(faqs.filter((f) => visibleIds.has(f.id)).map((f, i) => [f.id, String.fromCharCode(65 + (i % 26))]));
 
   return (
-    <section className="gr-section-glow px-6 pb-[72px] pt-[60px]">
+    <section className="section-y">
       {/* HANDOVER-61 §3d: a centred, narrow column. The narrowness is most
           of the calm. */}
-      <div className="mx-auto max-w-[720px]">
-        <header className="mb-9 text-center">
-          <h2 className="font-sans text-[2.1rem] font-light leading-[1.1] tracking-[-0.03em] text-brand-ink sm:text-[2.75rem]">
+      <div className="content-wrap max-w-3xl">
+        <header className="mb-12 text-center">
+          <h2 className="type-heading text-brand-ink">
             {heading} <em className="font-serif font-normal italic text-brand-primary">{headingEmphasis}</em>
           </h2>
-          <p className="mx-auto mt-3 max-w-[50ch] font-sans text-[0.9375rem] leading-relaxed text-brand-gray">{subheading}</p>
+          <p className="type-lead mx-auto mt-4 max-w-2xl text-brand-gray">{subheading}</p>
         </header>
 
         {/* Handover 86 item 9: on a desktop the field rests narrow and opens
             from the right on focus; on a phone it is simply open. */}
-        <div className="gr-search group/search relative mx-auto mb-4 max-w-[480px]" data-filled={term ? "" : undefined}>
+        <div className="gr-search group/search relative mx-auto mb-4 max-w-120" data-filled={term ? "" : undefined}>
           <span
             aria-hidden
             className="gr-search__bg border border-brand-lavender/70 bg-white/80 group-focus-within/search:border-brand-accent"
           />
-          <span aria-hidden className="gr-search__hint font-sans text-[0.875rem] text-brand-gray">
+          <span aria-hidden className="gr-search__hint type-small text-brand-gray">
             Search
           </span>
           <label htmlFor="faq-search" className="sr-only">
@@ -246,11 +247,11 @@ export default function FaqSection({
             }}
             placeholder="Search, for example refund, filter, photos"
             autoComplete="off"
-            className="gr-search__input relative min-h-11 w-full rounded-full border-0 bg-transparent px-5 pr-12 font-sans text-[0.875rem] text-brand-ink placeholder:text-brand-gray/60 focus:outline-none"
+            className="gr-search__input type-small relative min-h-12 w-full rounded-full border-0 bg-transparent px-6 pr-12 text-brand-ink placeholder:text-brand-gray focus:outline-none"
           />
           <kbd
             aria-hidden
-            className="pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 rounded border border-brand-lavender px-1.5 font-sans text-xs text-brand-gray sm:block"
+            className="pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 rounded border border-brand-lavender px-2 font-sans text-xs text-brand-gray sm:block"
           >
             /
           </kbd>
@@ -261,7 +262,7 @@ export default function FaqSection({
             ref={pillGroupRef}
             role="group"
             aria-label="Filter questions by topic"
-            className="group/pill relative mb-7 flex flex-wrap justify-center gap-1.5"
+            className="group/pill relative mb-8 flex flex-wrap justify-center gap-2"
           >
             <span ref={pillRef} aria-hidden className="gr-pill rounded-full bg-brand-primary" />
             {(["all", ...groups] as FilterValue[]).map((value) => (
@@ -270,7 +271,7 @@ export default function FaqSection({
                 type="button"
                 onClick={() => setFilter(value)}
                 aria-pressed={filter === value}
-                className={`squash relative z-[1] min-h-11 rounded-full px-4 font-sans text-[0.8125rem] ${
+                className={`squash type-small relative z-[1] min-h-12 rounded-full px-4 ${
                   filter === value
                     ? "bg-brand-primary text-white group-data-[pill=ready]/pill:bg-transparent"
                     : "text-brand-gray hover:bg-brand-purple-soft hover:text-brand-primary"
@@ -311,10 +312,10 @@ export default function FaqSection({
                    hairline border, lifted on a soft purple shadow. The
                    contrast between one raised card and a column of flat
                    ones is the whole design (HANDOVER-61 §3d). */
-                className="group mb-[10px] rounded-2xl border border-transparent bg-brand-purple-soft/55 transition-[transform,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,0.75,0.28,1)] [transform-style:preserve-3d] open:border-brand-lavender/80 open:bg-white open:shadow-[0_24px_48px_-24px_color-mix(in_srgb,var(--color-brand-primary)_35%,transparent)] open:[transform:translateZ(34px)] motion-reduce:transition-none"
+                className="glass-flat group mb-2 rounded-3xl transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,0.75,0.28,1)] [transform-style:preserve-3d] open:border-brand-lavender open:bg-white open:[transform:translateZ(34px)] motion-reduce:transition-none"
               >
-                <summary className="flex min-h-[60px] cursor-pointer list-none items-start gap-4 px-6 py-5 font-sans text-[1rem] font-medium leading-[1.45] text-brand-ink [&::-webkit-details-marker]:hidden">
-                  <span aria-hidden className="w-5 shrink-0 text-[0.9375rem] text-brand-gray/60 transition-colors group-open:text-brand-primary motion-reduce:transition-none">
+                <summary className="type-body flex min-h-16 cursor-pointer list-none items-start gap-4 px-6 py-4 font-medium text-brand-ink [&::-webkit-details-marker]:hidden">
+                  <span aria-hidden className="w-6 shrink-0 text-brand-gray transition-colors group-open:text-brand-primary motion-reduce:transition-none">
                     {letterOf.get(faq.id)}.
                   </span>
                   <h3 className="flex-1 font-[inherit]">{highlight(faq.q, words)}</h3>
@@ -324,12 +325,12 @@ export default function FaqSection({
                     aria-hidden
                     className="relative mt-1 h-4 w-4 shrink-0 text-brand-gray transition-transform duration-300 group-open:rotate-180 group-open:text-brand-primary motion-reduce:transition-none"
                   >
-                    <span className="absolute left-0 top-1/2 h-[1.6px] w-4 -translate-y-1/2 rounded-full bg-current" />
-                    <span className="absolute left-1/2 top-0 h-4 w-[1.6px] -translate-x-1/2 rounded-full bg-current transition-opacity duration-300 group-open:opacity-0 motion-reduce:transition-none" />
+                    <span className="absolute left-0 top-1/2 h-0.5 w-4 -translate-y-1/2 rounded-full bg-current" />
+                    <span className="absolute left-1/2 top-0 h-4 w-0.5 -translate-x-1/2 rounded-full bg-current transition-opacity duration-300 group-open:opacity-0 motion-reduce:transition-none" />
                   </span>
                 </summary>
-                <div className="pb-6 pl-[3.75rem] pr-6">
-                  <p className="max-w-[60ch] font-sans text-[0.9375rem] leading-[1.72] text-brand-gray">{renderAnswer(faq, words)}</p>
+                <div className="pb-6 pl-16 pr-6">
+                  <p className="type-body max-w-2xl text-brand-gray">{renderAnswer(faq, words)}</p>
                   {proof}
                 </div>
               </details>
@@ -338,9 +339,9 @@ export default function FaqSection({
         </div>
 
         {noMatch ? (
-          <div className="rounded-2xl border border-brand-lavender bg-white px-[26px] py-[22px]">
-            <p className="font-serif text-[1.125rem] font-medium italic text-brand-primary">Ask us that directly</p>
-            <p className="mt-1 font-sans text-[0.9375rem] text-brand-ink">
+          <div className="glass-flat rounded-3xl px-6 py-6">
+            <p className="type-card-title">Ask us that directly</p>
+            <p className="type-body mt-2 text-brand-ink">
               Nothing here answers &ldquo;{term.trim()}&rdquo; yet. Send it to us on WhatsApp and a person will reply before you pay
               anything.
             </p>
@@ -348,26 +349,26 @@ export default function FaqSection({
               href={getWhatsAppChatLink(`Hi, a question before I book: ${term.trim()}`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="gr-btn mt-4 inline-flex min-h-11 items-center rounded-full bg-brand-primary px-[22px] font-sans text-[0.8438rem] font-medium text-white hover:bg-brand-primary-dark"
+              className="btn-ghost mt-4"
             >
               Send this question on WhatsApp
             </a>
           </div>
         ) : (
-          <div className="mt-[30px] flex flex-wrap items-center gap-[18px] rounded-2xl bg-brand-purple-soft px-[26px] py-[22px]">
-            <p className="min-w-[220px] flex-1 font-sans text-[0.9375rem] text-brand-ink">
-              <b className="mb-[3px] block font-serif text-[1.125rem] font-medium italic text-brand-primary">Still not sure?</b>
+          <Glass level={2} className="mt-8 flex flex-wrap items-center gap-4 px-6 py-6">
+            <p className="type-body min-w-56 flex-1 text-brand-ink">
+              <b className="type-card-title mb-1 block font-normal">Still not sure?</b>
               Message us on WhatsApp and we&apos;ll answer before you pay anything.
             </p>
             <a
               href={`https://wa.me/${SITE.phone.digits}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="gr-btn inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-brand-primary px-[22px] py-[11px] font-sans text-[0.8438rem] font-medium text-white hover:bg-brand-primary-dark"
+              className="btn-ghost"
             >
               WhatsApp us
             </a>
-          </div>
+          </Glass>
         )}
       </div>
     </section>

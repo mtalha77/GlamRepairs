@@ -25,7 +25,7 @@ export default async function ConsultationFeedbackPage({ searchParams }: { searc
         <p className="mt-4 text-sm leading-relaxed text-brand-ink">Thank you, we already have your feedback.</p>
       ) : (
         <>
-          <p className="mt-3 text-sm leading-relaxed text-brand-gray">
+          <p className="mt-4 text-sm leading-relaxed text-brand-gray">
             Your consultation with {target.practitionerName} on {formatSlot(target.startsAt)}. It takes under a minute.
           </p>
           <div className="mt-6">

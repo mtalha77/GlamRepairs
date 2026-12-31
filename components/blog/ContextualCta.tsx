@@ -64,9 +64,9 @@ export default function ContextualCta({ slug, cluster }: { slug: string; cluster
   const cta = contextualCtaFor(slug, cluster);
   if (!cta) return null;
   return (
-    <aside className="mt-10 rounded-2xl border-l-4 border-brand-primary bg-brand-purple-soft px-5 py-4" aria-label="Get this read for your skin">
-      <p className="leading-relaxed text-brand-ink">{cta.line}</p>
-      <Link href={cta.href} className="mt-2 inline-flex min-h-11 items-center font-semibold text-brand-primary underline underline-offset-2">
+    <aside className="mt-10 rounded-3xl border-l-4 border-brand-primary bg-brand-purple-soft px-6 py-4" aria-label="Get this read for your skin">
+      <p className="type-body text-brand-ink">{cta.line}</p>
+      <Link href={cta.href} className="mt-2 inline-flex min-h-12 items-center font-semibold text-brand-primary underline underline-offset-2">
         {cta.label}
       </Link>
     </aside>

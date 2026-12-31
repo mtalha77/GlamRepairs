@@ -64,13 +64,13 @@ export default async function PractitionersPage() {
           ]),
         )}
       />
-      <section className="px-4 pb-20 pt-14 sm:px-6">
-        <div className="mx-auto max-w-[1120px]">
-          <p className="gr-eyebrow mb-3">The directory</p>
-          <h1 className="font-sans text-[1.6rem] font-semibold leading-[1.18] tracking-[-0.8px] text-brand-ink sm:text-[2rem]">
+      <section className="section-y">
+        <div className="content-wrap">
+          <p className="type-eyebrow mb-2 text-brand-accent">The directory</p>
+          <h1 className="type-display text-brand-ink">
             Read them properly, <span className="font-serif italic text-brand-primary">then choose.</span>
           </h1>
-          <p className="mt-3 max-w-[58ch] text-[15.5px] leading-relaxed text-brand-gray">
+          <p className="type-lead mt-4 max-w-2xl text-brand-gray">
             Anyone here can read your photographs wherever you are. Country affects when they are awake, not whether they
             can help you.
           </p>

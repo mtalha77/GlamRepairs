@@ -18,7 +18,7 @@ export function WhatsAppHelpLine({ context = "help" }: { context?: Context }) {
     <p className="text-xs leading-relaxed text-brand-gray">
       {context === "documents" ? "Trouble with a file? " : "Stuck? "}
       <a href={practitionerWhatsAppLink(context)} target="_blank" rel="noopener noreferrer" className={link}>
-        <ChatIcon className="mr-1.5 h-3.5 w-3.5" />
+        <ChatIcon className="mr-2 h-3.5 w-3.5" />
         Message us on WhatsApp
       </a>
       , {PRACTITIONER_WHATSAPP.hours}.
@@ -29,7 +29,7 @@ export function WhatsAppHelpLine({ context = "help" }: { context?: Context }) {
 /** A heading, a line and a button-sized WhatsApp link. */
 export function WhatsAppHelpBlock({ context, heading, body }: { context: Context; heading: string; body?: string }) {
   return (
-    <div className="rounded-2xl border border-brand-lavender/60 bg-white p-4 text-sm leading-relaxed text-brand-ink">
+    <div className="glass-flat rounded-3xl p-4 text-sm leading-relaxed text-brand-ink">
       <p className="font-semibold">{heading}</p>
       <p className="mt-1 text-brand-gray">
         {body ?? "Message us on WhatsApp."} We answer {PRACTITIONER_WHATSAPP.hours}.
@@ -38,7 +38,7 @@ export function WhatsAppHelpBlock({ context, heading, body }: { context: Context
         href={practitionerWhatsAppLink(context)}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-3 inline-flex min-h-12 items-center gap-2 rounded-xl border border-brand-primary px-5 font-semibold text-brand-primary hover:bg-brand-primary hover:text-white"
+        className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-2xl border border-brand-primary px-6 font-semibold text-brand-primary hover:bg-brand-primary hover:text-white"
       >
         <ChatIcon />
         WhatsApp us

@@ -364,7 +364,7 @@ export default async function AirQualityCityPage({ params }: PageProps) {
     <>
       <JsonLd data={areaSchema(page, trail)} />
 
-      <main className="mx-auto max-w-3xl px-5 py-14 sm:px-6 sm:py-16">
+      <main className="mx-auto max-w-3xl px-6 py-14 sm:px-6 sm:py-16">
         <Breadcrumbs trail={trail} className="mb-8 text-brand-gray" />
 
         <header>
@@ -380,7 +380,7 @@ export default async function AirQualityCityPage({ params }: PageProps) {
             person checked the copy, and the live numbers below change
             hourly without anyone reviewing anything.
           */}
-          <p className="mt-3 text-sm text-brand-gray">
+          <p className="mt-4 text-sm text-brand-gray">
             Published{" "}
             <time dateTime={page.createdAt}>{formatDate(page.createdAt, page.timezone)}</time>.
             Last reviewed{" "}
@@ -410,7 +410,7 @@ export default async function AirQualityCityPage({ params }: PageProps) {
           same place either way, so a missing reading cannot shift the page.
           This is the single most likely way these pages would damage CLS.
         */}
-        <section className="mt-10 min-h-[13rem]">
+        <section className="mt-10 min-h-52">
           <h2 className="font-serif text-2xl leading-snug text-brand-primary">
             Air in {page.city} right now
           </h2>
@@ -449,7 +449,7 @@ export default async function AirQualityCityPage({ params }: PageProps) {
                     <tr
                       key={label}
                       role="row"
-                      className="flex min-w-0 flex-col bg-white px-4 py-3"
+                      className="flex min-w-0 flex-col bg-white px-4 py-4"
                     >
                       <th
                         role="rowheader"
@@ -468,7 +468,7 @@ export default async function AirQualityCityPage({ params }: PageProps) {
                   ))}
                 </tbody>
               </table>
-              <p className="mt-3 text-xs text-brand-gray">
+              <p className="mt-4 text-xs text-brand-gray">
                 {page.latest.conditionText ? `${page.latest.conditionText}. ` : ""}
                 {/* Required by the WeatherAPI free plan, and a legitimate
                     source citation rather than a link to suppress — §5.5. */}
@@ -483,7 +483,7 @@ export default async function AirQualityCityPage({ params }: PageProps) {
               </p>
             </>
           ) : (
-            <p className="mt-4 rounded-2xl border border-brand-lavender/70 bg-white px-4 py-5 text-sm leading-relaxed text-brand-gray">
+            <p className="glass-flat mt-4 rounded-3xl px-4 py-6 text-sm leading-relaxed text-brand-gray">
               Live readings for {page.city} are unavailable at the moment. The
               guidance below does not depend on today&apos;s number.
             </p>
@@ -505,7 +505,7 @@ export default async function AirQualityCityPage({ params }: PageProps) {
             <h2 className="font-serif text-2xl leading-snug text-brand-primary">
               What this means for your skin today
             </h2>
-            <p className="mt-3 font-medium text-brand-ink">
+            <p className="mt-4 font-medium text-brand-ink">
               {page.advice.headline}
             </p>
             <p className="mt-2 leading-relaxed text-brand-ink">
@@ -536,11 +536,11 @@ export default async function AirQualityCityPage({ params }: PageProps) {
                 ? "Tomorrow"
                 : `The next ${forecast.length === 2 ? "two" : "three"} days`}
             </h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
               {forecast.map((d) => (
                 <div
                   key={d.date}
-                  className="rounded-2xl border border-brand-lavender/70 bg-white p-4"
+                  className="glass-flat rounded-3xl p-4"
                 >
                   <p className="text-xs uppercase tracking-wide text-brand-gray">
                     {formatDay(d.date)}
@@ -549,7 +549,7 @@ export default async function AirQualityCityPage({ params }: PageProps) {
                     {d.maxTempC == null ? "—" : `${Math.round(d.maxTempC)}°`}
                     {d.minTempC == null ? "" : ` / ${Math.round(d.minTempC)}°`}
                   </p>
-                  <p className="mt-0.5 text-xs text-brand-gray">
+                  <p className="mt-1 text-xs text-brand-gray">
                     {d.conditionText ?? ""}
                     {d.uvIndex == null ? "" : ` · UV ${d.uvIndex}`}
                   </p>
@@ -565,7 +565,7 @@ export default async function AirQualityCityPage({ params }: PageProps) {
               Skin in {page.city} specifically
             </h2>
             <div
-              className="prose-area mt-3 text-brand-ink"
+              className="prose-area mt-4 text-brand-ink"
               dangerouslySetInnerHTML={{
                 __html: renderMarkdown(page.cityMarkdown),
               }}
@@ -581,7 +581,7 @@ export default async function AirQualityCityPage({ params }: PageProps) {
               Skin in the {page.zoneName}
             </h2>
             <div
-              className="prose-area mt-3 text-brand-ink"
+              className="prose-area mt-4 text-brand-ink"
               dangerouslySetInnerHTML={{
                 __html: renderMarkdown(page.zoneGuidance),
               }}
@@ -599,11 +599,11 @@ export default async function AirQualityCityPage({ params }: PageProps) {
             <h2 className="font-serif text-2xl leading-snug text-brand-primary">
               Questions about skin and air in {page.city}
             </h2>
-            <div className="mt-4 space-y-5">
+            <div className="mt-4 space-y-6">
               {page.faqs.map((f) => (
                 <div key={f.question}>
                   <h3 className="font-medium text-brand-ink">{f.question}</h3>
-                  <p className="mt-1.5 leading-relaxed text-brand-ink">
+                  <p className="mt-2 leading-relaxed text-brand-ink">
                     {f.answer}
                   </p>
                 </div>
@@ -617,12 +617,12 @@ export default async function AirQualityCityPage({ params }: PageProps) {
             <h2 className="font-serif text-2xl leading-snug text-brand-primary">
               Other cities in this zone
             </h2>
-            <ul className="mt-3 flex flex-wrap gap-2">
+            <ul className="mt-4 flex flex-wrap gap-2">
               {page.zoneSiblings.map((s) => (
                 <li key={s.slug}>
                   <Link
                     href={`/air-quality/${s.slug}`}
-                    className="inline-flex min-h-11 items-center rounded-full border border-brand-lavender px-4 text-sm text-brand-primary hover:bg-brand-lavender/20"
+                    className="inline-flex min-h-12 items-center rounded-full border border-brand-lavender px-4 text-sm text-brand-primary hover:bg-brand-lavender/20"
                   >
                     {s.city} air quality
                   </Link>
@@ -632,7 +632,7 @@ export default async function AirQualityCityPage({ params }: PageProps) {
           </section>
         ) : null}
 
-        <section className="mt-12 rounded-2xl border border-brand-lavender/70 bg-white p-6">
+        <section className="glass-flat mt-12 rounded-3xl p-6">
           <h2 className="font-serif text-2xl leading-snug text-brand-primary">
             Get an assessment for your skin
           </h2>
@@ -641,16 +641,16 @@ export default async function AirQualityCityPage({ params }: PageProps) {
             reading your photographs can tell you which of this actually
             applies to you.
           </p>
-          <div className="mt-4 flex flex-wrap gap-3">
+          <div className="mt-4 flex flex-wrap gap-4">
             <Link
               href={onboardingHref}
-              className="inline-flex min-h-12 items-center rounded-full bg-brand-primary px-5 text-sm text-white"
+              className="inline-flex min-h-12 items-center rounded-full bg-brand-primary px-6 text-sm text-white"
             >
               Start an assessment
             </Link>
             <Link
               href="/sample-assessment"
-              className="inline-flex min-h-12 items-center rounded-full border border-brand-lavender px-5 text-sm text-brand-primary"
+              className="inline-flex min-h-12 items-center rounded-full border border-brand-lavender px-6 text-sm text-brand-primary"
             >
               See a sample assessment first
             </Link>

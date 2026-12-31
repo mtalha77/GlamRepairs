@@ -13,7 +13,7 @@ export default function AboutHeroSection({
   const lead = words.length > 2 ? words.slice(0, -2).join(" ") : "";
   const emphasis = words.length > 2 ? words.slice(-2).join(" ") : h1;
   return (
-    <section className="relative min-h-[80svh] overflow-hidden bg-white lg:min-h-[100svh]">
+    <section className="relative min-h-[80svh] overflow-hidden lg:min-h-[100svh]">
       <Image
         src={aboutHeroBackground}
         alt=""
@@ -29,12 +29,12 @@ export default function AboutHeroSection({
 
       <div className="absolute inset-0 bg-brand-ink/40" aria-hidden />
 
-      <div className="relative z-10 flex min-h-[80svh] flex-col items-center justify-center px-5 pb-12 pt-[92px] text-center sm:px-6 lg:min-h-[100svh] lg:pb-16 lg:pt-[72px]">
-        <h1 className="mx-auto max-w-[58rem] font-sans text-[40px] leading-[1.1] tracking-[-0.72px] text-white sm:text-[56px] lg:text-[72px] lg:leading-[0.95]">
+      <div className="relative z-10 flex min-h-[80svh] flex-col items-center justify-center px-6 pb-12 pt-24 text-center sm:px-6 lg:min-h-[100svh] lg:pb-16 lg:pt-18">
+        <h1 className="type-display mx-auto max-w-4xl text-white">
           {lead ? <>{lead}{" "}</> : null}
           <span className="font-serif italic">{emphasis}</span>
         </h1>
-        <p className="mx-auto mt-6 max-w-[52rem] font-sans text-base font-normal leading-[1.4] text-white sm:text-lg lg:mt-7 lg:text-[24px]">
+        <p className="type-lead mx-auto mt-6 max-w-3xl text-white lg:mt-8">
           {aboutHero.subtitle}
         </p>
       </div>

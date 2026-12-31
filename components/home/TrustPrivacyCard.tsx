@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import Glass from "@/components/design/Glass";
 import BrandIllustration, {
   type BrandIllustrationName,
 } from "@/components/illustration/BrandIllustration";
@@ -23,11 +24,9 @@ export default function TrustPrivacyCard({
   illustration,
 }: TrustPrivacyCardProps) {
   return (
-    <article className="gr-card-lift relative flex w-full flex-col items-center overflow-visible rounded-2xl bg-brand-cream-card px-5 py-6 pb-14 text-center shadow-sm sm:min-h-[22rem] sm:w-[20rem] sm:px-6 sm:py-7 sm:pb-24 lg:min-h-[24rem] lg:w-[20.5rem]">
-      <h3 className="font-serif italic leading-tight text-brand-primary text-2xl sm:text-[1.75rem] lg:text-[2rem]">
-        {title}
-      </h3>
-      <p className="mt-3 flex-1 font-sans leading-normal text-brand-ink text-sm sm:text-base">
+    <Glass as="article" level={2} flat className="relative flex w-full flex-col items-center overflow-visible px-6 pb-16 pt-8 text-center transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none sm:min-h-88 sm:pb-24 lg:min-h-96">
+      <h3 className="type-card-title">{title}</h3>
+      <p className="type-body mt-2 flex-1 text-brand-ink">
         {description}
       </p>
       {icon || illustration ? (
@@ -38,7 +37,7 @@ export default function TrustPrivacyCard({
               alt=""
               width={396}
               height={459}
-              className="h-[6.5rem] w-auto sm:h-[12rem]"
+              className="h-24 w-auto sm:h-48"
             />
           ) : (
             <BrandIllustration name={illustration!} />
@@ -48,6 +47,6 @@ export default function TrustPrivacyCard({
           <span aria-hidden className="gr-icon-shadow" />
         </div>
       ) : null}
-    </article>
+    </Glass>
   );
 }

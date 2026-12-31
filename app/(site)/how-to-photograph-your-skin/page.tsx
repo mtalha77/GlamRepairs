@@ -33,7 +33,7 @@ export const revalidate = 3600;
 
 const P = "leading-relaxed text-brand-gray";
 const H2 = "font-[family-name:var(--font-playfair)] text-2xl text-brand-ink";
-const LIST = `mt-3 list-disc space-y-1.5 pl-5 ${P}`;
+const LIST = `mt-4 list-disc space-y-2 pl-6 ${P}`;
 
 /** The angles the upload step offers, in its order. */
 const ANGLES = [
@@ -148,7 +148,7 @@ export default async function HowToPhotographYourSkinPage() {
 
         <section>
           <h2 className={H2}>Angles</h2>
-          <p className={`mt-3 ${P}`}>The upload step asks for these, depending on your plan:</p>
+          <p className={`mt-4 ${P}`}>The upload step asks for these, depending on your plan:</p>
           <ul className={LIST}>
             {ANGLES.map(([name, how]) => (
               <li key={name}>
@@ -219,7 +219,7 @@ export default async function HowToPhotographYourSkinPage() {
 
         <section>
           <h2 className={H2}>Who sees them</h2>
-          <p className={`mt-3 ${P}`}>
+          <p className={`mt-4 ${P}`}>
             Your photographs are private. They are used for one purpose, your assessment, are reviewed only by certified
             practitioners, and are never published. Our{" "}
             <Link href="/privacy" className="underline underline-offset-2">
@@ -230,7 +230,7 @@ export default async function HowToPhotographYourSkinPage() {
         </section>
       </div>
 
-      <div className="mt-12 rounded-2xl bg-brand-cream-card px-6 py-5">
+      <div className="glass-flat mt-12 rounded-3xl p-6">
         <p className={P}>
           Ready? Photographs are taken near the end of the{" "}
           <Link href="/online-skin-consultation-pakistan" className="font-medium text-brand-primary underline underline-offset-2">

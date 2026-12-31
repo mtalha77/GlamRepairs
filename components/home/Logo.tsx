@@ -9,7 +9,7 @@ import Image from "next/image";
  * They are now raster files cropped to the artwork (under 10KB each), so one
  * class gives both variants the same visible height as before.
  */
-export const NAVBAR_LOGO_CLASS = "h-7 sm:h-8 md:h-[37px] lg:h-[42px] xl:h-[49px]";
+export const NAVBAR_LOGO_CLASS = "h-8 md:h-10";
 
 /** Kept as an alias: the two variants no longer need different boxes. */
 export const NAVBAR_LOGO_COLOR_CLASS = NAVBAR_LOGO_CLASS;

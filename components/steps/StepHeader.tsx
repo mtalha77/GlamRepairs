@@ -35,7 +35,7 @@ export default function StepHeader({
         <p
           className={cn(
             isStatement
-              ? "text-sm text-brand-gray sm:text-[0.9375rem]"
+              ? "text-sm text-brand-gray sm:text-sm"
               : stepEyebrowClassName,
             eyebrowClassName,
           )}
@@ -46,8 +46,8 @@ export default function StepHeader({
       <h1
         className={cn(
           stepTitleClassName[titleSize],
-          eyebrow && !isStatement ? "mt-3" : null,
-          isStatement ? "mt-3" : null,
+          eyebrow && !isStatement ? "mt-4" : null,
+          isStatement ? "mt-4" : null,
           titleClassName,
         )}
       >

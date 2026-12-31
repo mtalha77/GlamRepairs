@@ -99,22 +99,22 @@ export default async function GiftPage({ params }: GiftPageProps) {
         : GIFT_REJECTION_COPY[result.reason];
 
     return (
-      <main className="mx-auto flex min-h-dvh max-w-lg flex-col justify-center px-5 py-16">
-        <div className="rounded-3xl border border-brand-lavender/70 bg-white p-7 shadow-sm">
+      <main className="mx-auto flex min-h-dvh max-w-lg flex-col justify-center px-6 py-16">
+        <div className="rounded-3xl border border-brand-lavender/70 bg-white p-8 shadow-sm">
           <h1 className="font-serif text-2xl text-brand-primary">
             {copy.title}
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-brand-gray">
+          <p className="mt-4 text-sm leading-relaxed text-brand-gray">
             {copy.body}
           </p>
-          <p className="mt-5 text-sm leading-relaxed text-brand-ink">
+          <p className="mt-6 text-sm leading-relaxed text-brand-ink">
             You can still book an assessment yourself. A certified
             practitioner reads your photographs and writes your routine by
             hand.
           </p>
           <Link
             href="/compare"
-            className="mt-5 inline-flex rounded-full bg-brand-light px-6 py-3 text-xs uppercase tracking-[0.15em] text-white"
+            className="mt-6 inline-flex rounded-full bg-brand-light px-6 py-4 text-xs uppercase tracking-[0.15em] text-white"
           >
             See the plans
           </Link>
@@ -136,12 +136,12 @@ export default async function GiftPage({ params }: GiftPageProps) {
   const isFull = (result.discountPct ?? 0) >= 100;
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-lg flex-col justify-center px-5 py-16">
-      <div className="rounded-3xl border border-brand-lavender/70 bg-white p-7 shadow-sm">
+    <main className="mx-auto flex min-h-dvh max-w-lg flex-col justify-center px-6 py-16">
+      <div className="rounded-3xl border border-brand-lavender/70 bg-white p-8 shadow-sm">
         <p className="text-xs uppercase tracking-[0.16em] text-brand-accent">
           A gift for you
         </p>
-        <h1 className="mt-2 font-serif text-[1.75rem] leading-tight text-brand-primary">
+        <h1 className="type-display mt-2 text-brand-ink">
           {giver
             ? `${giver} has gifted you a skin assessment`
             : "You've been gifted a skin assessment"}
@@ -161,7 +161,7 @@ export default async function GiftPage({ params }: GiftPageProps) {
           )}
         </p>
 
-        <ul className="mt-5 space-y-2 text-sm leading-relaxed text-brand-gray">
+        <ul className="mt-6 space-y-2 text-sm leading-relaxed text-brand-gray">
           {/* The Skin Starter takes no photographs (plan_features). */}
           <li>
             {result.grantsPlan === "free"
@@ -174,7 +174,7 @@ export default async function GiftPage({ params }: GiftPageProps) {
 
         <Link
           href={`/onboarding/step/1?gift=${encodeURIComponent(code)}`}
-          className="mt-6 inline-flex rounded-full bg-brand-light px-6 py-3.5 text-xs uppercase tracking-[0.15em] text-white"
+          className="mt-6 inline-flex rounded-full bg-brand-light px-6 py-4 text-xs uppercase tracking-[0.15em] text-white"
         >
           Start my assessment
         </Link>

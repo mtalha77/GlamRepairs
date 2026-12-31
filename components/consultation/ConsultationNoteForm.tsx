@@ -58,7 +58,7 @@ export default function ConsultationNoteForm({ appointmentId }: { appointmentId:
     });
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {area("presenting", "What they came with", "What the client described, in their words.", 3, MIN.presenting)}
       {area("observed", "What you observed", "What you could see in the photographs and on the call.", 3, MIN.observed)}
       {area("guidance", "Your guidance", "What you advised them to do, and why.", 4, MIN.guidance)}
@@ -66,11 +66,11 @@ export default function ConsultationNoteForm({ appointmentId }: { appointmentId:
       {area("followUp", "Follow-up (optional)", "Anything to check at a later consultation.", 2)}
 
       <div className={`rounded-2xl border-2 p-4 ${escalated ? "border-brand-error/50 bg-brand-error/5" : "border-brand-lavender/60"}`}>
-        <label className="flex min-h-12 items-start gap-3 text-sm text-brand-ink">
+        <label className="flex min-h-12 items-start gap-4 text-sm text-brand-ink">
           <input type="checkbox" checked={escalated} onChange={(e) => setEscalated(e.target.checked)} className="mt-1 h-5 w-5 shrink-0" />
           <span>
             <span className="font-medium">I saw something that should be looked at by a doctor.</span>
-            <span className="mt-0.5 block text-brand-gray">
+            <span className="mt-1 block text-brand-gray">
               For example a changing mole, an uneven or bleeding mark, or sudden widespread change. Saying so is part of
               the job: we do not diagnose, so this is how a concern reaches someone who can.
             </span>
@@ -87,7 +87,7 @@ export default function ConsultationNoteForm({ appointmentId }: { appointmentId:
       {result ? (
         <p
           role={result.ok ? "status" : "alert"}
-          className={`rounded-xl px-4 py-2.5 text-sm ${result.ok ? "bg-brand-success/15 text-brand-success-strong" : "bg-brand-error/10 text-brand-error-strong"}`}
+          className={`rounded-2xl px-4 py-2 text-sm ${result.ok ? "bg-brand-success/15 text-brand-success-strong" : "bg-brand-error/10 text-brand-error-strong"}`}
         >
           {result.ok ? result.message : result.error}
         </p>

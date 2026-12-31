@@ -63,7 +63,7 @@ export default async function HowAssessmentsWorkPage() {
       <div className="mt-12 space-y-10">
         <section>
           <h2 className={H2}>1. The questionnaire</h2>
-          <p className={`mt-3 ${P}`}>
+          <p className={`mt-4 ${P}`}>
             You answer questions about your skin type, the concern that brought you, how long it has been going on, your
             current routine and products, and the things that affect skin day to day: sleep, water, stress and sun.
           </p>
@@ -71,7 +71,7 @@ export default async function HowAssessmentsWorkPage() {
 
         <section>
           <h2 className={H2}>2. Your photographs</h2>
-          <ul className={`mt-3 list-disc space-y-1 pl-5 ${P}`}>
+          <ul className={`mt-4 list-disc space-y-1 pl-6 ${P}`}>
             {plans.map((p) => {
               const s = settings[p.planKey as keyof typeof settings];
               return (
@@ -81,7 +81,7 @@ export default async function HowAssessmentsWorkPage() {
               );
             })}
           </ul>
-          <p className={`mt-3 ${P}`}>
+          <p className={`mt-4 ${P}`}>
             We guide you through taking usable photographs. If one is too dark, blurred or filtered, we ask you to retake
             it rather than guess.
           </p>
@@ -89,12 +89,12 @@ export default async function HowAssessmentsWorkPage() {
 
         <section>
           <h2 className={H2}>3. Who reads them</h2>
-          <p className={`mt-3 ${P}`}>
+          <p className={`mt-4 ${P}`}>
             A Certified Aesthetics Practitioner reads your answers and photographs together, by hand. No algorithm reads
             your skin or writes your routine. Each practitioner publishes their qualification, with its reference number, on
             their profile, and their name and qualification are on your report.
           </p>
-          <p className={`mt-3 ${P}`}>
+          <p className={`mt-4 ${P}`}>
             <Link href="/practitioners" className="font-medium text-brand-primary underline underline-offset-2">
               Meet the practitioners
             </Link>
@@ -103,12 +103,12 @@ export default async function HowAssessmentsWorkPage() {
 
         <section>
           <h2 className={H2}>4. What your report contains</h2>
-          <ul className={`mt-3 list-disc space-y-1 pl-5 ${P}`}>
+          <ul className={`mt-4 list-disc space-y-1 pl-6 ${P}`}>
             {REPORT_SECTIONS.map((r) => (
               <li key={r}>{r}</li>
             ))}
           </ul>
-          <p className={`mt-3 ${P}`}>
+          <p className={`mt-4 ${P}`}>
             It names ingredients and strengths rather than brands, so you can buy whatever is available and affordable near
             you.{" "}
             <Link href="/sample-assessment" className="font-medium text-brand-primary underline underline-offset-2">
@@ -119,12 +119,12 @@ export default async function HowAssessmentsWorkPage() {
 
         <section>
           <h2 className={H2}>5. When something needs a doctor</h2>
-          <p className={`mt-3 ${P}`}>
+          <p className={`mt-4 ${P}`}>
             This is cosmetic guidance, not medical care. If your answers or photographs suggest a concern that needs a
             doctor, your practitioner tells you so plainly and does not write a routine for it. You choose a full
             refund or a credit towards a future assessment.
           </p>
-          <p className={`mt-3 ${P}`}>
+          <p className={`mt-4 ${P}`}>
             If your skin is painful, spreading quickly, bleeding or blistering, or you feel unwell with it, do not wait for
             us: contact a doctor or your local emergency service.
           </p>
@@ -132,11 +132,11 @@ export default async function HowAssessmentsWorkPage() {
 
         <section>
           <h2 className={H2}>6. What each plan includes</h2>
-          <div className="mt-3 space-y-6">
+          <div className="mt-4 space-y-6">
             {plans.map((p) => (
               <div key={p.planKey}>
                 <h3 className="font-semibold text-brand-ink">{p.label}</h3>
-                <ul className={`mt-2 list-disc space-y-1 pl-5 ${P}`}>
+                <ul className={`mt-2 list-disc space-y-1 pl-6 ${P}`}>
                   {p.features.map((f) => (
                     <li key={f}>{f}</li>
                   ))}

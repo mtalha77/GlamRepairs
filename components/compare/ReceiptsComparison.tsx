@@ -51,14 +51,14 @@ function LineItems({ lines }: { lines: Line[] }) {
       {lines.map((line) => (
         <div
           key={line.name}
-          className="flex items-baseline justify-between gap-2.5"
+          className="flex items-baseline justify-between gap-2"
         >
           <dt className="flex-1">
-            <span className={line.tone === "missing" ? "text-[#a09a94]" : undefined}>
+            <span className={line.tone === "missing" ? "text-brand-gray" : undefined}>
               {line.name}
             </span>
             {line.note ? (
-              <span className="block text-[0.6563rem] tracking-[0.02em] text-[#8a8590]">
+              <span className="block text-xs tracking-[0.02em] text-brand-gray">
                 {line.note}
               </span>
             ) : null}
@@ -66,9 +66,9 @@ function LineItems({ lines }: { lines: Line[] }) {
           <dd
             className={`whitespace-nowrap tabular-nums ${
               line.tone === "missing"
-                ? "font-medium text-[#b64f4f]"
+                ? "font-medium text-brand-error-ink"
                 : line.tone === "included"
-                  ? "font-medium text-[#2f7d52]"
+                  ? "font-medium text-brand-success-ink"
                   : ""
             }`}
           >
@@ -82,12 +82,12 @@ function LineItems({ lines }: { lines: Line[] }) {
 
 function Rule({ variant = "dashed" }: { variant?: "dashed" | "solid" | "double" }) {
   if (variant === "double") {
-    return <div className="gr-slip__rule-double my-[11px]" aria-hidden />;
+    return <div className="gr-slip__rule-double my-2" aria-hidden />;
   }
   return (
     <div
       aria-hidden
-      className={`my-[11px] border-t border-[#d8d5cf] ${
+      className={`my-2 border-t border-brand-border-light ${
         variant === "solid" ? "border-solid" : "border-dashed"
       }`}
     />
@@ -96,7 +96,7 @@ function Rule({ variant = "dashed" }: { variant?: "dashed" | "solid" | "double" 
 
 function Meta({ left, right }: { left: string; right?: string }) {
   return (
-    <p className="flex justify-between text-[0.6875rem] text-[#8a8590]">
+    <p className="flex justify-between text-xs text-brand-gray">
       <span>{left}</span>
       {right ? <span>{right}</span> : null}
     </p>
@@ -105,7 +105,7 @@ function Meta({ left, right }: { left: string; right?: string }) {
 
 function Illustrative() {
   return (
-    <p className="mt-2 text-center text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-[#8a8590]">
+    <p className="mt-2 text-center text-xs font-semibold uppercase tracking-[0.16em] text-brand-gray">
       Illustrative
     </p>
   );
@@ -122,8 +122,8 @@ function Slip({
 }) {
   return (
     <div
-      className={`gr-slip ${ours ? "gr-slip--ours" : ""} ${rotate} px-[22px] pb-[30px] pt-[26px] font-mono text-xs leading-[1.85] ${
-        ours ? "text-brand-gray" : "text-[#6b6b6b]"
+      className={`gr-slip ${ours ? "gr-slip--ours" : ""} ${rotate} px-6 pb-8 pt-6 font-mono text-xs leading-[1.85] ${
+        ours ? "text-brand-gray" : "text-brand-gray"
       }`}
     >
       {children}
@@ -133,15 +133,15 @@ function Slip({
 
 function Head({ name, address, ours = false }: { name: string; address: string; ours?: boolean }) {
   return (
-    <div className="mb-3 text-center">
+    <div className="mb-4 text-center">
       <p
-        className={`text-[0.8125rem] font-semibold tracking-[0.14em] ${
+        className={`text-xs font-semibold tracking-[0.14em] ${
           ours ? "text-brand-primary" : "text-brand-ink"
         }`}
       >
         {name}
       </p>
-      <p className="mt-[3px] text-[0.6875rem] tracking-[0.04em] text-[#8a8590]">
+      <p className="mt-0 text-xs tracking-[0.04em] text-brand-gray">
         {address}
       </p>
     </div>
@@ -151,7 +151,7 @@ function Head({ name, address, ours = false }: { name: string; address: string; 
 function Total({ label, value, ours = false }: { label: string; value: string; ours?: boolean }) {
   return (
     <div
-      className={`flex items-baseline justify-between gap-2.5 pt-0.5 font-semibold ${
+      className={`flex items-baseline justify-between gap-2 pt-1 font-semibold ${
         ours ? "text-base text-brand-primary" : "text-sm text-brand-ink"
       }`}
     >
@@ -164,10 +164,10 @@ function Total({ label, value, ours = false }: { label: string; value: string; o
 function Stamp({ good = false, children }: { good?: boolean; children: React.ReactNode }) {
   return (
     <p
-      className={`mt-3.5 border-[1.5px] px-1.5 py-[7px] text-center text-[0.6875rem] font-semibold tracking-[0.14em] ${
+      className={`mt-4 border-[1.5px] px-2 py-2 text-center text-xs font-semibold tracking-[0.14em] ${
         good
-          ? "rotate-[1deg] border-[#bcdcc8] text-[#2f7d52]"
-          : "-rotate-[1.6deg] border-[#e2b9b9] text-[#b64f4f]"
+          ? "rotate-[1deg] border-brand-success-edge text-brand-success-ink"
+          : "-rotate-[1.6deg] border-brand-error-edge text-brand-error-ink"
       }`}
     >
       {children}
@@ -181,7 +181,7 @@ function Barcode({ digits, faint = false }: { digits: string; faint?: boolean })
       <div className={`gr-slip__barcode mt-4 ${faint ? "opacity-30" : ""}`} aria-hidden />
       <p
         aria-hidden
-        className="mt-[5px] text-center text-[0.625rem] tracking-[0.3em] text-[#8a8590]"
+        className="mt-2 text-center text-xs tracking-[0.3em] text-brand-gray"
       >
         {digits}
       </p>
@@ -191,7 +191,7 @@ function Barcode({ digits, faint = false }: { digits: string; faint?: boolean })
 
 function Caption({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <p className="mt-[26px] text-center text-[0.8125rem] text-brand-gray">
+    <p className="mt-6 text-center text-xs text-brand-gray">
       <strong className="font-medium text-brand-ink">{title}</strong>
       <br />
       {children}
@@ -273,7 +273,7 @@ export default function ReceiptsComparison({
         Three months of a skin problem, priced three ways
       </h2>
 
-      <div className="mx-auto grid max-w-[380px] grid-cols-1 items-start gap-[26px] md:max-w-none md:grid-cols-3">
+      <div className="mx-auto grid max-w-[380px] grid-cols-1 items-start gap-6 md:max-w-none md:grid-cols-3">
         {/* ── 1. Working it out yourself ── */}
         <div>
           <Slip rotate="md:-rotate-[1.1deg]">
@@ -386,7 +386,7 @@ export default function ReceiptsComparison({
 
             <Rule />
             <Total label="TOTAL" value={formatRegionPrice(region, "transform")} ours />
-            <p className="flex justify-end text-[0.6875rem] text-[#8a8590]">
+            <p className="flex justify-end text-xs text-brand-gray">
               <span>PAID ONCE</span>
             </p>
             <Rule variant="double" />
@@ -418,7 +418,7 @@ export default function ReceiptsComparison({
         for dermatology in Lahore
         <a
           href={`#source-${clinicFeeSourceIndex}`}
-          className="ml-0.5 align-super text-[0.65em] text-brand-primary underline"
+          className="ml-1 align-super text-[0.65em] text-brand-primary underline"
           aria-label={`Source ${clinicFeeSourceIndex}`}
         >
           {clinicFeeSourceIndex}

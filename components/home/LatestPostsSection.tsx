@@ -1,3 +1,4 @@
+import SectionHeading, { Em } from "@/components/design/SectionHeading";
 import Image from "next/image";
 import Link from "next/link";
 import { getPostHeroes } from "@/lib/blog/postHero";
@@ -34,29 +35,24 @@ export default async function LatestPostsSection() {
   if (posts.length === 0) return null;
 
   return (
-    <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-12 lg:py-24">
-      <div className="mx-auto max-w-[86rem]">
-        <header className="mx-auto max-w-2xl text-center">
-          <h2 className="text-brand-primary">
-            <span className="font-sans text-[2rem] tracking-[-0.02em] sm:text-[2.75rem] lg:text-[3.25rem]">
-              Skin,
-            </span>{" "}
-            <span className="font-serif italic text-[2rem] sm:text-[2.75rem] lg:text-[3.25rem]">
-              explained
-            </span>
-          </h2>
-          <p className="mt-4 font-sans text-base leading-snug text-brand-ink sm:text-lg">
-            Straight answers about what your skin is actually doing, written
-            and reviewed by a certified practitioner.
-          </p>
-        </header>
+    <section className="section-y">
+      <div className="content-wrap">
+        <SectionHeading
+          align="center"
+          title={
+            <>
+              Skin, <Em>explained</Em>
+            </>
+          }
+          lead="Straight answers about what your skin is actually doing, written and reviewed by a certified practitioner."
+        />
 
-        <ul className="mt-10 grid gap-6 sm:mt-12 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-6 lg:grid-cols-3">
           {posts.map((post) => (
             <li key={post.slug}>
               <Link
                 href={`/blog/${post.slug}`}
-                className="flex h-full flex-col overflow-hidden rounded-[20px] border border-brand-lavender/60 bg-white transition-colors hover:border-brand-lavender"
+                className="glass-flat flex h-full flex-col overflow-hidden rounded-3xl transition-colors hover:border-brand-lavender"
               >
                 {/* HOTFIX-47 §3.3: no hero, no image area. A text-only card
                     reads as deliberate; an empty box reads as broken. */}
@@ -72,24 +68,24 @@ export default async function LatestPostsSection() {
                     />
                   </span>
                 ) : null}
-                <span className="flex flex-1 flex-col px-5 py-5 sm:px-6 sm:py-6">
+                <span className="flex flex-1 flex-col p-6">
                   {post.publishedAt ? (
                     <time
                       dateTime={post.publishedAt}
-                      className="text-xs uppercase tracking-[0.08em] text-brand-gray"
+                      className="type-eyebrow text-brand-gray"
                     >
                       {formatDate(post.publishedAt)}
                     </time>
                   ) : null}
-                  <span className="mt-2 font-serif text-xl leading-snug text-brand-primary sm:text-[1.375rem]">
+                  <span className="type-card-title mt-2">
                     {post.title}
                   </span>
                   {post.excerpt ? (
-                    <span className="mt-3 line-clamp-2 flex-1 font-sans text-sm leading-relaxed text-brand-ink sm:line-clamp-none sm:text-[0.9375rem]">
+                    <span className="type-body mt-2 line-clamp-2 flex-1 text-brand-ink sm:line-clamp-none">
                       {post.excerpt}
                     </span>
                   ) : null}
-                  <span className="mt-4 font-sans text-sm font-medium text-brand-primary underline underline-offset-2">
+                  <span className="type-small mt-4 font-medium text-brand-primary underline underline-offset-2">
                     Read the article
                   </span>
                 </span>
@@ -98,10 +94,10 @@ export default async function LatestPostsSection() {
           ))}
         </ul>
 
-        <div className="mt-10 text-center">
+        <div className="mt-8 text-center">
           <Link
             href="/blog"
-            className="inline-block rounded-full border border-brand-primary px-7 py-3 font-sans text-sm font-medium text-brand-primary transition-colors hover:bg-brand-primary hover:text-white"
+            className="btn-ghost"
           >
             Read all articles
           </Link>

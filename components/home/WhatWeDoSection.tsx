@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import AnimatedSlideIn from "@/components/home/AnimatedSlideIn";
+import Glass from "@/components/design/Glass";
+import SectionHeading, { Em } from "@/components/design/SectionHeading";
 import ShareSkinStepImage from "@/components/home/ShareSkinStepImage";
 import { SAMPLE_SECTIONS } from "@/lib/sample/sampleAssessment";
 
@@ -66,42 +68,36 @@ const weeks = [
 
 export default function WhatWeDoSection() {
   return (
-    <section className="bg-white px-4 py-12 sm:px-6 sm:py-20 lg:px-12 lg:py-24">
-      <div className="mx-auto max-w-7xl">
-        <AnimatedSlideIn
-          direction="left"
-          className="max-w-3xl sm:-ml-3 lg:-ml-5"
-        >
-          <header>
-            <h2 className="flex flex-wrap items-baseline gap-x-2 leading-none text-brand-primary">
-              <span className="font-sans font-normal text-[2.5rem] sm:text-[3.25rem] lg:text-[3.875rem]">
-                What we
-              </span>
-              <span className="font-serif italic text-[2.25rem] sm:text-[2.75rem] lg:text-[3.375rem]">
-                do
-              </span>
-            </h2>
-            <p className="mt-3 font-sans font-normal text-brand-ink text-lg sm:mt-4 sm:text-2xl lg:text-[2rem]">
-              A real practitioner. Your real photos. A plan written for you.
-            </p>
-            <p className="mt-3 text-sm font-light leading-snug tracking-tighter text-brand-gray sm:mt-4 sm:text-lg lg:text-xl">
+    <section className="section-y">
+      <div className="content-wrap">
+        <AnimatedSlideIn direction="left">
+          <SectionHeading
+            title={
+              <>
+                What we <Em>do</Em>
+              </>
+            }
+            lead="A real practitioner. Your real photos. A plan written for you."
+          />
+          <div className="type-body mt-4 max-w-2xl space-y-2 text-brand-gray">
+            <p>
               You fill out a detailed intake form and share photos of your skin
               and concern areas. A certified aesthetics practitioner reviews
               everything manually. You receive a personalized assessment, a
               step-by-step routine, and check-ins at two and four weeks to
               see how your skin is responding.
             </p>
-            <p className="mt-2 text-sm font-light leading-snug tracking-tighter text-brand-gray sm:mt-3 sm:text-lg lg:text-xl">
+            <p>
               This is what a clinic visit should feel like. Minus the commute,
               the cost, and the wait.
             </p>
-          </header>
+          </div>
         </AnimatedSlideIn>
 
         {/* Below `sm` each step is a row, a square thumbnail beside its
             text, instead of a full-width image above it: the three images
             alone were about 1,100px of a phone screen. */}
-        <div className="mt-8 grid gap-7 sm:mt-14 sm:gap-10 lg:mt-16 lg:grid-cols-3 lg:gap-8 xl:gap-10">
+        <div className="mt-12 grid gap-8 lg:grid-cols-3">
           {steps.map((step, index) => (
             <AnimatedSlideIn
               key={step.number}
@@ -112,7 +108,7 @@ export default function WhatWeDoSection() {
                 {step.number === "01" ? (
                   <ShareSkinStepImage alt={step.alt} />
                 ) : (
-                  <div className="relative aspect-square w-full overflow-hidden rounded-2xl sm:aspect-[433/415] sm:rounded-[25px]">
+                  <div className="relative aspect-square w-full overflow-hidden rounded-2xl sm:aspect-[433/415] sm:rounded-3xl">
                     <Image
                       src={step.image}
                       alt={step.alt}
@@ -124,13 +120,13 @@ export default function WhatWeDoSection() {
                 )}
 
                 <div>
-                  <p className="font-serif italic leading-none text-brand-accent text-xl sm:mt-7 sm:text-[1.875rem] lg:text-[2rem]">
+                  <p className="type-eyebrow text-brand-accent sm:mt-6">
                     {step.number}
                   </p>
-                  <h3 className="mt-1.5 font-serif italic leading-tight text-brand-primary text-[1.5rem] sm:mt-3 sm:text-[2.25rem] lg:text-[2.625rem]">
+                  <h3 className="type-card-title mt-2">
                     {step.title}
                   </h3>
-                  <p className="mt-1.5 font-sans leading-normal text-brand-ink text-[0.9375rem] sm:mt-3 sm:text-lg lg:text-[1.25rem]">
+                  <p className="type-body mt-2 text-brand-ink">
                     {step.description}
                   </p>
                 </div>
@@ -140,21 +136,21 @@ export default function WhatWeDoSection() {
         </div>
 
         {/* What you get — moved from the retired WhatYouGetSection. */}
-        <div className="mt-12 grid gap-5 sm:mt-16 md:grid-cols-2 lg:mt-20">
-          <article className="relative overflow-hidden rounded-[10px] bg-brand-cream-card px-5 pb-7 pt-7 sm:min-h-[600px] sm:px-6 sm:pb-0 sm:pt-8 lg:h-[600px]">
-            <h3 className="font-serif text-[26px] italic text-brand-primary sm:text-[28px] lg:text-[32px]">
+        <div className="mt-16 grid gap-6 md:grid-cols-2">
+          <Glass as="article" level={2} className="relative overflow-hidden p-6 sm:min-h-150 sm:p-8 sm:pb-0">
+            <h3 className="type-card-title">
               Your first month
             </h3>
-            <p className="mt-3 max-w-[369px] font-sans text-[15px] font-normal leading-[1.35] text-brand-ink sm:text-[16px] lg:text-[18px]">
+            <p className="type-body mt-2 max-w-sm text-brand-ink">
               A plan for the first four weeks, built around your skin concerns,
               with what to expect each week and a check-in at two and four
               weeks to see how your skin is responding.
             </p>
-            <ul className="mt-4 space-y-2 sm:mt-5 sm:space-y-2.5">
+            <ul className="mt-6 space-y-2">
               {progressItems.map((item) => (
-                <li key={item} className="flex items-center gap-3">
+                <li key={item} className="flex items-center gap-4">
                   <span aria-hidden className="size-2 shrink-0 rounded-full bg-brand-accent" />
-                  <span className="font-serif text-[15px] italic text-brand-ink lg:text-[16px]">
+                  <span className="type-body text-brand-ink">
                     {item}
                   </span>
                 </li>
@@ -168,7 +164,7 @@ export default function WhatWeDoSection() {
                 the list. */}
             <div
               aria-hidden
-              className="pointer-events-none absolute bottom-0 left-1/2 hidden aspect-[1206/586] w-[109%] max-w-[29.5rem] -translate-x-1/2 sm:block"
+              className="pointer-events-none absolute bottom-0 left-1/2 hidden aspect-[1206/586] w-[109%] max-w-118 -translate-x-1/2 sm:block"
             >
               <Image
                 src="/svgs/wyg_arc2.svg"
@@ -180,12 +176,12 @@ export default function WhatWeDoSection() {
               {weeks.map((w) => (
                 <span
                   key={w.label}
-                  className={`absolute -translate-x-1/2 -translate-y-1/2 font-sans text-[7px] font-medium tracking-tight text-brand-ink/60 lg:text-[8px] ${w.className}`}
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 font-sans text-xs font-medium tracking-tight text-brand-ink/60 lg:text-xs ${w.className}`}
                 >
                   {w.label}
                 </span>
               ))}
-              <div className="absolute right-[10%] top-[-34%] h-[74px] w-[64px] rotate-[31deg] overflow-hidden rounded-[10px] border-2 border-white shadow-sm">
+              <div className="absolute right-[10%] top-[-34%] h-20 w-16 rotate-[31deg] overflow-hidden rounded-lg border-2 border-white shadow-sm">
                 <Image
                   src="/images,svgs/wyg_routine.webp"
                   alt="Woman pressing her fingertips to her forehead and nose"
@@ -195,40 +191,40 @@ export default function WhatWeDoSection() {
                 />
               </div>
             </div>
-          </article>
+          </Glass>
 
           {/* Handover 87 §3.5: this was a before/after whose own alt text
               said the freckles were retouched out, beside "Real results".
               It is now the real thing a visitor can check: a full sample
               assessment, published as written. */}
-          <article className="flex flex-col justify-between rounded-[10px] bg-brand-lavender-light px-5 pb-7 pt-7 sm:min-h-[600px] sm:px-8 sm:pb-9 sm:pt-8 lg:h-[600px]">
+          <Glass as="article" level={2} className="flex flex-col justify-between p-6 sm:min-h-150 sm:p-8">
             <div>
-              <h3 className="font-serif text-[26px] italic text-brand-primary sm:text-[28px] lg:text-[32px]">
+              <h3 className="type-card-title">
                 Read one before you pay
               </h3>
-              <p className="mt-3 max-w-[420px] font-sans text-[15px] font-normal leading-[1.35] text-brand-ink sm:text-[16px] lg:text-[18px]">
+              <p className="type-body mt-2 max-w-md text-brand-ink">
                 A full sample assessment, start to finish, in the same structure
                 and length as the one you would receive.
               </p>
-              <ol className="mt-6 space-y-3 sm:mt-8">
+              <ol className="mt-6 space-y-2">
                 {sampleSections.map((title, i) => (
-                  <li key={title} className="flex items-baseline gap-3">
-                    <span className="font-serif text-[15px] italic text-brand-accent lg:text-[16px]">
+                  <li key={title} className="flex items-baseline gap-4">
+                    <span className="type-small font-semibold tabular-nums text-brand-accent">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="font-sans text-[15px] text-brand-ink lg:text-[17px]">{title}</span>
+                    <span className="type-body text-brand-ink">{title}</span>
                   </li>
                 ))}
               </ol>
             </div>
             <Link
               href="/sample-assessment"
-              className="mt-8 inline-flex min-h-12 w-fit items-center gap-2 rounded-full bg-brand-primary px-7 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
+              className="btn-ghost mt-8 w-fit"
             >
               Read the sample assessment
               <span aria-hidden>→</span>
             </Link>
-          </article>
+          </Glass>
         </div>
       </div>
     </section>

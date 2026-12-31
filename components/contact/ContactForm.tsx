@@ -32,9 +32,9 @@ type SubmitState =
 const SUCCESS_MESSAGE =
   "Message sent. A thank-you email was sent to the address you entered.";
 const contactInputClassName =
-  "rounded-full border-[#d9d9d9] px-5 py-3.5 sm:px-6";
+  "min-h-12 rounded-full border-brand-border-light px-6 py-2";
 const contactTextAreaClassName =
-  "min-h-[9.5rem] resize-y rounded-[1.5625rem] border-[#d9d9d9] px-5 py-4 sm:px-6";
+  "min-h-40 resize-y rounded-3xl border-brand-border-light px-6 py-4";
 
 function focusField(field: ContactField) {
   document.getElementById(contactFieldIds[field])?.focus();
@@ -148,12 +148,9 @@ export default function ContactForm() {
         noValidate
         className="flex h-full flex-col"
       >
-        <h3 className="text-[1.5rem] leading-tight text-brand-primary sm:text-[2rem]">
-          <span className="font-sans font-normal">Send us a</span>{" "}
-          <span className="font-serif italic">message</span>
-        </h3>
+        <h3 className="type-card-title">Send us a message</h3>
 
-        <div className="mt-8 space-y-5 sm:mt-9">
+        <div className="mt-6 space-y-6">
           {contactFormFields.map((field) => (
             <FormField
               key={field.name}
@@ -193,13 +190,13 @@ export default function ContactForm() {
           </FormField>
         </div>
 
-        <div className="mt-7 flex w-full justify-stretch sm:mt-8 sm:justify-start">
+        <div className="mt-8 flex w-full justify-stretch sm:justify-start">
           <FillButton
             type="submit"
             variant="subscribe"
             disabled={isSubmitting}
             aria-disabled={isSubmitting}
-            className={`relative isolate min-h-12 w-full overflow-hidden bg-brand-accent px-8 py-2.5 text-sm uppercase tracking-normal sm:w-auto sm:px-10 sm:py-3 sm:text-base${isFormComplete && !isSubmitting ? "" : " is-incomplete"}`}
+            className={`relative isolate min-h-12 w-full overflow-hidden bg-brand-primary px-6 text-sm font-semibold uppercase tracking-wide sm:w-auto${isFormComplete && !isSubmitting ? "" : " is-incomplete"}`}
           >
             <ProgressFace
               state={isSubmitting ? "progress" : successNotificationId !== null ? "done" : "idle"}
@@ -210,9 +207,9 @@ export default function ContactForm() {
           </FillButton>
         </div>
 
-        <div className="mt-3 min-h-[1.25rem] text-left">
+        <div className="mt-4 min-h-6 text-left">
           {submitState.type === "error" ? (
-            <p role="alert" className="text-xs text-brand-ink sm:text-sm">
+            <p role="alert" className="type-small text-brand-error-ink">
               {submitState.message}
             </p>
           ) : null}

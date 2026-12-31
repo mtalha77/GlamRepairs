@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-const card = "rounded-2xl border border-brand-lavender/70 bg-white p-5 sm:p-6";
+const card = "rounded-2xl border border-brand-lavender/70 bg-white p-6 sm:p-6";
 
 function day(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -52,7 +52,7 @@ export default async function AccountPage() {
 
   return (
     <main className="mx-auto max-w-2xl px-6 pb-20 pt-28 sm:pt-32">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-4">
         <h1 className="font-serif text-3xl text-brand-primary">{first ? `Hello, ${first}` : "Your assessment"}</h1>
         <form action="/account/signout" method="post">
           <button type="submit" className="text-sm text-brand-gray underline underline-offset-2">
@@ -63,9 +63,9 @@ export default async function AccountPage() {
 
       <section className={`${card} mt-6`}>
         <h2 className="font-serif text-xl text-brand-primary">Where it is</h2>
-        <p className="mt-2 text-[0.9375rem] leading-relaxed text-brand-ink">{stage}</p>
+        <p className="mt-2 text-sm leading-relaxed text-brand-ink">{stage}</p>
         {portal?.next_consultation_at ? (
-          <p className="mt-2 text-[0.9375rem] text-brand-ink">
+          <p className="mt-2 text-sm text-brand-ink">
             Your video consultation: {new Date(portal.next_consultation_at).toLocaleString("en-GB", {
               dateStyle: "full",
               timeStyle: "short",
@@ -75,7 +75,7 @@ export default async function AccountPage() {
           </p>
         ) : null}
         {portal?.practitioner_name ? (
-          <div className="mt-4 flex items-center gap-3">
+          <div className="mt-4 flex items-center gap-4">
             {portal.practitioner_photo ? (
               <Image
                 src={portal.practitioner_photo}
@@ -96,12 +96,12 @@ export default async function AccountPage() {
       </section>
 
       {report ? (
-        <section className={`${card} mt-5`}>
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <section className={`${card} mt-6`}>
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <h2 className="font-serif text-xl text-brand-primary">Your report</h2>
             <a
               href="/account/report"
-              className="inline-flex min-h-11 items-center rounded-full bg-brand-primary px-5 text-sm font-medium text-white"
+              className="inline-flex min-h-12 items-center rounded-full bg-brand-primary px-6 text-sm font-medium text-white"
             >
               Download PDF
             </a>
@@ -112,20 +112,20 @@ export default async function AccountPage() {
       ) : null}
 
       {photos.length ? (
-        <section className={`${card} mt-5`}>
+        <section className={`${card} mt-6`}>
           <h2 className="font-serif text-xl text-brand-primary">Your photographs</h2>
           <p className="mt-1 text-sm text-brand-gray">
             Kept for 30 days after your assessment, then deleted
             {lead?.photos_expire_at ? ` on ${day(lead.photos_expire_at)}` : ""}.
           </p>
-          <div className="mt-4 grid grid-cols-3 gap-2.5">
+          <div className="mt-4 grid grid-cols-3 gap-2">
             {photos.map((_, i) => (
               <a key={i} href={`/account/photo/${i}`} target="_blank" rel="noopener noreferrer" className="block">
                 {/* eslint-disable-next-line @next/next/no-img-element -- a 302 to a short-lived signed URL; next/image would cache it */}
                 <img
                   src={`/account/photo/${i}`}
                   alt={`Your photograph ${i + 1}`}
-                  className="aspect-[3/4] w-full rounded-xl object-cover"
+                  className="aspect-[3/4] w-full rounded-2xl object-cover"
                 />
               </a>
             ))}
@@ -135,9 +135,9 @@ export default async function AccountPage() {
 
       {/* 13 November 2026: credit held instead of a refund, and spent from here. */}
       {credit.balances.length || credit.rows.length ? (
-        <section className={`${card} mt-5`}>
+        <section className={`${card} mt-6`}>
           <h2 className="font-serif text-xl text-brand-primary">Your credit</h2>
-          <p className="mt-2 text-[0.9375rem] leading-relaxed text-brand-ink">
+          <p className="mt-2 text-sm leading-relaxed text-brand-ink">
             {credit.balances.length
               ? `You have ${credit.balances.map((b) => formatCredit(b.balance, b.currency)).join(" and ")} in credit. It does not expire, and it pays for a future assessment.`
               : "You have no credit left."}
@@ -154,9 +154,9 @@ export default async function AccountPage() {
               To use it, start a new assessment with this email address, then come back here to pay with credit.
             </p>
           ) : null}
-          <ul className="mt-4 space-y-1.5 border-t border-brand-lavender/60 pt-3 text-sm">
+          <ul className="mt-4 space-y-2 border-t border-brand-lavender/60 pt-4 text-sm">
             {credit.rows.map((r) => (
-              <li key={r.id} className="flex justify-between gap-3">
+              <li key={r.id} className="flex justify-between gap-4">
                 <span className="text-brand-gray">
                   {day(r.createdAt)}, {r.reason === "applied" ? "used for an assessment" : "held as credit"}
                 </span>
@@ -170,9 +170,9 @@ export default async function AccountPage() {
         </section>
       ) : null}
 
-      <section className={`${card} mt-5`}>
+      <section className={`${card} mt-6`}>
         <h2 className="font-serif text-xl text-brand-primary">Next</h2>
-        <p className="mt-2 text-[0.9375rem] leading-relaxed text-brand-ink">
+        <p className="mt-2 text-sm leading-relaxed text-brand-ink">
           Most people see a change at six to eight weeks. If you want your routine adjusted, or a review with new photographs, book a
           follow-up.
         </p>
@@ -180,15 +180,15 @@ export default async function AccountPage() {
           href={followUp}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex min-h-11 items-center rounded-full border border-brand-primary px-5 text-sm font-medium text-brand-primary"
+          className="mt-4 inline-flex min-h-12 items-center rounded-full border border-brand-primary px-6 text-sm font-medium text-brand-primary"
         >
           Book a follow-up on WhatsApp
         </a>
-        <p className="mt-5 text-sm leading-relaxed text-brand-gray">
+        <p className="mt-6 text-sm leading-relaxed text-brand-gray">
           <span className="font-medium text-brand-ink">If something is urgent, do not wait for us.</span> If your skin is painful,
           rapidly spreading or blistering, or you feel unwell with it, contact a doctor or your local emergency service now.
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-brand-gray">
+        <p className="mt-4 text-sm leading-relaxed text-brand-gray">
           Want a copy of everything we hold about you, or want it deleted? Reply to any of our emails and we will do it.
         </p>
       </section>
