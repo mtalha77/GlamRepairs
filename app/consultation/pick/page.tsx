@@ -52,7 +52,7 @@ export default async function PickConsultationPage({
   return (
     <main className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
       {current?.status === "booked" ? (
-        <div className="rounded-2xl border border-brand-primary/30 bg-brand-lavender/20 p-5">
+        <div className="rounded-2xl border border-brand-primary/30 bg-brand-lavender/20 p-6">
           <h1 className="font-serif text-2xl text-brand-ink">Your consultation is booked</h1>
           <p className="mt-2 text-brand-ink">
             {formatSlot(current.startsAt)}

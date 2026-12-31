@@ -78,8 +78,8 @@ export default async function RelatedReading({
     : [];
 
   return (
-    <section className="mt-14 border-t border-black/10 pt-8">
-      <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-black/45">
+    <section className="mt-16">
+      <h2 className="type-eyebrow text-brand-gray">
         Related reading
       </h2>
       {/*
@@ -90,18 +90,18 @@ export default async function RelatedReading({
        * "…What Actually Suits Your Skin HereWhich Korean skincare…".
        * A heading plus a paragraph is separated structurally.
        */}
-      <ul className="mt-5 grid gap-4">
+      <ul className="mt-6 grid gap-4">
         {ranked.map((post) => (
           <li key={post.slug}>
             <Link
               href={`/blog/${post.slug}`}
-              className="block rounded-2xl border border-brand-lavender/60 bg-brand-cream-card p-5 shadow-sm transition hover:shadow-md"
+              className="glass-flat block rounded-3xl p-6 transition-colors hover:border-brand-lavender"
             >
-              <h3 className="font-serif text-xl italic leading-snug text-brand-primary">
+              <h3 className="type-card-title">
                 {post.title}
               </h3>
               {post.excerpt ? (
-                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-brand-gray">
+                <p className="type-small mt-2 line-clamp-2 text-brand-gray">
                   {post.excerpt}
                 </p>
               ) : null}
@@ -111,15 +111,15 @@ export default async function RelatedReading({
       </ul>
       {series.length ? (
         <nav aria-labelledby="more-on-topic" className="mt-8">
-          <h2 id="more-on-topic" className="text-sm font-semibold uppercase tracking-[0.18em] text-black/45">
+          <h2 id="more-on-topic" className="type-eyebrow text-brand-gray">
             More on this topic
           </h2>
-          <ul className="mt-3 space-y-1">
+          <ul className="mt-4">
             {series.map((post) => (
               <li key={post.slug}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="inline-flex min-h-11 items-center text-base text-brand-primary underline underline-offset-2 hover:no-underline"
+                  className="inline-flex min-h-12 items-center text-base text-brand-primary underline underline-offset-2 hover:no-underline"
                 >
                   {post.title}
                 </Link>

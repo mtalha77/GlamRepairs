@@ -24,7 +24,7 @@ export default function StepFilledChoiceCard({
       onClick={onSelect}
       aria-pressed={selected}
       className={cn(
-        "flex w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left shadow-sm transition-[color,background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.2,0.7,0.3,1)] motion-reduce:transition-none sm:gap-4 sm:px-5 sm:py-4",
+        "flex w-full items-center gap-4 rounded-2xl border px-4 py-4 text-left shadow-sm transition-[color,background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.2,0.7,0.3,1)] motion-reduce:transition-none sm:gap-4 sm:px-6 sm:py-4",
         selected
           ? "border-brand-light bg-brand-light text-white scale-[1.02] motion-reduce:scale-100"
           : "border-brand-border-light/60 bg-white text-brand-ink hover:border-brand-lavender",
@@ -45,23 +45,23 @@ export default function StepFilledChoiceCard({
       </span>
 
       {icon ? (
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10">
+        <span className="flex h-10 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10">
           <Image
             src={icon}
             alt=""
             width={36}
             height={36}
             className={cn(
-              "h-8 w-8 object-contain sm:h-9 sm:w-9",
+              "h-8 w-8 object-contain sm:h-10 sm:w-9",
               selected ? "brightness-0 invert" : "",
             )}
           />
         </span>
       ) : reserveIconSpace ? (
-        <span className="h-9 w-9 shrink-0 sm:h-10 sm:w-10" />
+        <span className="h-10 w-9 shrink-0 sm:h-10 sm:w-10" />
       ) : null}
 
-      <span className="flex-1 text-base sm:text-[1.05rem]">{label}</span>
+      <span className="flex-1 text-base sm:text-base">{label}</span>
     </button>
   );
 }
@@ -85,7 +85,7 @@ export function StepFilledCheckboxCard({
       onClick={onSelect}
       aria-pressed={selected}
       className={cn(
-        "flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left shadow-sm transition-[color,background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.2,0.7,0.3,1)] motion-reduce:transition-none sm:px-5 sm:py-3.5",
+        "flex w-full items-center gap-4 rounded-2xl border px-4 py-4 text-left shadow-sm transition-[color,background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.2,0.7,0.3,1)] motion-reduce:transition-none sm:px-6 sm:py-4",
         selected
           ? "border-brand-light bg-brand-light text-white scale-[1.02] motion-reduce:scale-100"
           : "border-brand-border-light/60 bg-white text-brand-ink hover:border-brand-lavender",
@@ -118,7 +118,7 @@ export function StepFilledCheckboxCard({
           </svg>
         ) : null}
       </span>
-      <span className="text-sm sm:text-[0.9375rem]">{label}</span>
+      <span className="text-sm sm:text-sm">{label}</span>
     </button>
   );
 }
@@ -141,7 +141,7 @@ export function StepRadioChoiceCard({
       type="button"
       onClick={onSelect}
       className={cn(
-        "flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left shadow-sm transition-[color,background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.2,0.7,0.3,1)] motion-reduce:transition-none sm:px-5 sm:py-3.5",
+        "flex w-full items-center gap-4 rounded-2xl border px-4 py-4 text-left shadow-sm transition-[color,background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.2,0.7,0.3,1)] motion-reduce:transition-none sm:px-6 sm:py-4",
         selected
           ? "border-brand-light bg-brand-light text-white scale-[1.02] motion-reduce:scale-100"
           : "border-brand-border-light/60 bg-white text-brand-ink hover:border-brand-lavender",
@@ -160,7 +160,7 @@ export function StepRadioChoiceCard({
           <span className="h-2.5 w-2.5 rounded-full bg-brand-light" />
         ) : null}
       </span>
-      <span className="text-sm sm:text-[0.9375rem]">{label}</span>
+      <span className="text-sm sm:text-sm">{label}</span>
     </button>
   );
 }

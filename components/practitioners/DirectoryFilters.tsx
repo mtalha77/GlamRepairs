@@ -61,7 +61,7 @@ function Select({
 }) {
   return (
     <div className="flex items-center gap-2">
-      <label htmlFor={id} className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-gray/80">
+      <label htmlFor={id} className="text-xs font-bold uppercase tracking-[0.1em] text-brand-gray/80">
         {label}
       </label>
       <span className="relative inline-flex">
@@ -69,7 +69,7 @@ function Select({
           id={id}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className={`min-h-10 cursor-pointer appearance-none rounded-full border bg-white py-2 pl-4 pr-9 text-[13.5px] font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-brand-accent/40 ${
+          className={`min-h-10 cursor-pointer appearance-none rounded-full border bg-white py-2 pl-4 pr-10 text-sm font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-brand-accent/40 ${
             value ? "border-brand-primary text-brand-primary" : "border-brand-lavender text-brand-ink hover:border-brand-accent"
           }`}
         >
@@ -133,7 +133,7 @@ export default function DirectoryFilters({
   const counted = (n: number) => (n === 1 ? noun.replace(/s$/, "") : noun);
   return (
     <>
-      <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[14px] border border-brand-lavender/70 bg-brand-surface-alt px-[18px] py-4">
+      <div className="glass-flat mt-8 flex flex-wrap items-center gap-x-4 gap-y-4 rounded-3xl px-4 py-4">
         <Select
           id="filter-country"
           label="Country"
@@ -162,10 +162,10 @@ export default function DirectoryFilters({
           onChange={setWithin}
           options={AVAILABILITY.map((a) => ({ value: a.value, label: a.label }))}
         />
-        <span className="ml-auto text-[13px] tabular-nums text-brand-gray/80" aria-live="polite">
+        <span className="ml-auto text-xs tabular-nums text-brand-gray/80" aria-live="polite">
           {list.length === practitioners.length ? `${practitioners.length} ${counted(practitioners.length)}` : `${list.length} of ${practitioners.length}`}
         </span>
-        <button type="button" onClick={clear} className="text-[13px] font-semibold text-brand-primary underline">
+        <button type="button" onClick={clear} className="text-xs font-semibold text-brand-primary underline">
           Clear
         </button>
       </div>
@@ -178,14 +178,14 @@ export default function DirectoryFilters({
       */}
       <div
         className={cn(
-          "mt-6 grid grid-cols-1 gap-[22px] sm:grid-cols-[repeat(auto-fit,minmax(300px,1fr))]",
+          "mt-6 grid grid-cols-1 gap-6 sm:grid-cols-[repeat(auto-fit,minmax(300px,1fr))]",
           practitioners.length === 1 ? "max-w-[380px]" : practitioners.length === 2 ? "max-w-[760px]" : null,
         )}
       >
         {list.length ? (
           list.map((p) => <div key={p.slug} className="contents">{p.card}</div>)
         ) : (
-          <div className="col-span-full rounded-[14px] border border-dashed border-brand-accent bg-brand-purple-soft p-8 text-center text-[15px] text-brand-gray">
+          <div className="col-span-full rounded-2xl border border-dashed border-brand-accent bg-brand-purple-soft p-8 text-center text-sm text-brand-gray">
             No one matches all four filters yet. Clearing <b className="text-brand-ink">{culprit}</b> usually finds someone,
             and every practitioner here can read your photographs wherever you are.
           </div>

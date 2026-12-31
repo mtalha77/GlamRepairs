@@ -48,7 +48,7 @@ export default async function AirQualityIndexPage() {
   ];
 
   return (
-    <main className="mx-auto max-w-3xl px-5 py-14 sm:px-6 sm:py-16">
+    <main className="mx-auto max-w-3xl px-6 py-14 sm:px-6 sm:py-16">
       <Breadcrumbs trail={trail} className="mb-8 text-brand-gray" />
 
       <h1 className="font-serif text-3xl leading-tight text-brand-primary sm:text-4xl">
@@ -63,7 +63,7 @@ export default async function AirQualityIndexPage() {
       {pages.length === 0 ? (
         /* Not an error state. Cities are drafts until the content is signed
            off, and an empty index is the honest rendering of that. */
-        <p className="mt-10 rounded-2xl border border-dashed border-brand-lavender bg-white px-4 py-10 text-center text-sm text-brand-gray">
+        <p className="glass-flat mt-10 rounded-3xl px-4 py-10 text-center text-sm text-brand-gray">
           City pages are being prepared and will appear here shortly.
         </p>
       ) : (
@@ -85,18 +85,18 @@ export default async function AirQualityIndexPage() {
                   {zone.summary}
                 </p>
               ) : null}
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-4 grid gap-4 sm:grid-cols-2">
                 {zone.cities.map((c) => (
                   <li key={c.slug}>
                     <Link
                       href={`/air-quality/${c.slug}`}
-                      className="block rounded-2xl border border-brand-lavender/70 bg-white p-4 transition-colors hover:border-brand-primary"
+                      className="glass-flat block rounded-3xl p-4 transition-colors hover:border-brand-primary"
                     >
                       <span className="block font-medium text-brand-ink">
                         {c.city}
                       </span>
                       {c.covers ? (
-                        <span className="mt-0.5 block text-xs text-brand-gray">
+                        <span className="mt-1 block text-xs text-brand-gray">
                           Covers {c.covers}
                         </span>
                       ) : null}

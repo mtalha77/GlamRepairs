@@ -141,14 +141,14 @@ export default async function SampleAssessmentPage() {
           rather than "this page has no site header". The real site header
           now comes from app/(site)/layout.tsx and sits above this.
         */}
-        <section className="gr-section-glow px-6 pb-[34px] pt-14 text-center">
-          <div className="mx-auto max-w-[1180px]">
-            <p className="gr-eyebrow gr-eyebrow--center">{TITLE}</p>
-            <h1 className="mx-auto mt-3.5 font-serif text-[2rem] font-semibold leading-[1.14] tracking-[-0.02em] text-brand-ink sm:text-[2.5rem]">
+        <section className="pt-16 text-center md:pt-20">
+          <div className="content-wrap">
+            <p className="type-eyebrow text-brand-accent">{TITLE}</p>
+            <h1 className="type-display mx-auto mt-2 max-w-4xl text-brand-ink">
               {sampleH1.lead ? <>{sampleH1.lead}{" "}</> : null}
               <em className="italic text-brand-primary">{sampleH1.accent}</em>
             </h1>
-            <p className="mx-auto mt-3 max-w-[560px] text-[0.9688rem] leading-[1.7] text-brand-gray">
+            <p className="type-lead mx-auto mt-4 max-w-xl text-brand-gray">
               A complete assessment, written by hand for one person. Read it in
               full before you pay anything.
             </p>
@@ -160,30 +160,30 @@ export default async function SampleAssessmentPage() {
               same argument without making a false claim about a real person's
               medical information. See lib/sample/sampleAssessment.ts.
             */}
-            <p className="mt-[18px] inline-block rounded-full border border-[#f0e2c0] bg-brand-cream px-[15px] py-[7px] text-xs font-medium text-[#7a6320]">
+            <p className="mt-4 inline-block rounded-full border border-brand-gold-edge bg-brand-cream px-4 py-2 text-xs font-medium text-brand-gold-ink">
               A demonstration. The client is a composite; no real
               client&apos;s report is published.
             </p>
           </div>
         </section>
 
-        <div className="mx-auto max-w-[1180px] px-6">
-          <div className="grid items-start gap-9 pb-[70px] pt-3.5 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="content-wrap">
+          <div className="grid items-start gap-10 pb-16 pt-12 lg:grid-cols-[1.15fr_0.85fr]">
             <SampleAssessmentDocument />
 
-            <div className="flex flex-col gap-3.5">
+            <div className="flex flex-col gap-4">
               {SAMPLE_ANNOTATIONS.map((note) => (
                 <div
                   key={note.title}
-                  className="rounded-2xl border border-brand-lavender/45 bg-white px-5 py-[19px] shadow-sm"
+                  className="glass-flat rounded-3xl p-6"
                 >
-                  <span className="mb-[9px] inline-flex items-center rounded-full bg-brand-purple-soft px-[9px] py-1 text-[0.625rem] font-semibold uppercase tracking-[0.11em] text-brand-primary">
+                  <span className="type-eyebrow mb-2 inline-flex items-center rounded-full bg-brand-purple-soft px-2 text-brand-primary">
                     {note.section}
                   </span>
-                  <h3 className="mb-1.5 font-serif text-[1.0625rem] font-semibold leading-[1.3] text-brand-ink">
+                  <h3 className="type-card-title mb-2">
                     {note.title}
                   </h3>
-                  <p className="text-[0.8125rem] leading-[1.7] text-brand-gray">
+                  <p className="type-small text-brand-gray">
                     {note.body}
                   </p>
                 </div>
@@ -192,53 +192,49 @@ export default async function SampleAssessmentPage() {
           </div>
         </div>
 
-        <section className="border-t border-brand-lavender/40 bg-white px-6 pb-[74px] pt-16">
-          <div className="mx-auto max-w-[1080px]">
-            <p className="gr-eyebrow gr-eyebrow--center">
+        <section className="section-y">
+          <div className="content-wrap max-w-5xl">
+            <p className="type-eyebrow text-center text-brand-accent">
               What you are paying for
             </p>
-            <h2 className="mt-3.5 text-center font-serif text-[1.85rem] font-semibold leading-[1.18] tracking-[-0.018em] text-brand-ink sm:text-[2.15rem]">
+            <h2 className="type-heading mt-2 text-center text-brand-ink">
               Six things a free quiz{" "}
               <em className="italic text-brand-primary">cannot give you</em>
             </h2>
-            <p className="mx-auto mb-10 mt-2.5 max-w-[520px] text-center text-[0.9375rem] leading-[1.7] text-brand-gray">
+            <p className="type-lead mx-auto mb-12 mt-4 max-w-xl text-center text-brand-gray">
               The report above is the deliverable. These are the reasons it is
               worth more than the page it sits on.
             </p>
 
-            <ul className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
-              {cards.map((card, index) => (
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {cards.map((card) => (
                 <li
                   key={card.title}
                   /* Alternating grounds rather than one flat fill, so a
                      three-column grid reads as a set instead of a table. */
-                  className={`gr-card-lift rounded-[1.25rem] border border-transparent px-[22px] py-[26px] ${
-                    index % 2 === 1
-                      ? "bg-brand-purple-soft"
-                      : "bg-brand-cream-card"
-                  }`}
+                  className="glass-flat rounded-3xl p-6 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none"
                 >
-                  <span className="mb-[15px] grid h-12 w-12 place-items-center rounded-[14px] bg-white text-brand-primary shadow-sm">
+                  <span className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-white text-brand-primary shadow-sm">
                     <SampleIcon name={card.icon} />
                   </span>
-                  <h3 className="mb-[7px] font-serif text-[1.1875rem] font-medium italic leading-[1.3] text-brand-primary">
+                  <h3 className="type-card-title mb-2">
                     {card.title}
                   </h3>
-                  <p className="text-[0.8438rem] leading-[1.7] text-brand-gray">
+                  <p className="type-body text-brand-gray">
                     {card.body}
                   </p>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-[42px] text-center">
+            <div className="mt-12 text-center">
               <Link
                 href={onboardingHref}
-                className="gr-btn inline-block rounded-full bg-brand-primary px-[34px] py-[15px] text-[0.9375rem] font-medium text-white shadow-[0_10px_24px_-10px_rgba(102,45,145,0.55)] hover:bg-brand-primary-dark"
+                className="btn-primary"
               >
                 Get my assessment &rarr;
               </Link>
-              <span className="mt-3.5 block text-[0.8125rem] text-brand-gray">
+              <span className="type-small mt-4 block text-brand-gray">
                 {paidPrice}. One payment, including a {videoMinutes} minute
                 video consultation. Delivered within 24 hours.
               </span>

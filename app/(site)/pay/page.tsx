@@ -81,14 +81,14 @@ export default async function PayPage({ searchParams }: Props) {
     <PaymentShell title="Pay for your assessment">
       {/* Handover 81 Part 7: checkout_start, in the browser only. */}
       <TrackFunnelEvent event="checkout_start" leadId={l} s={s} />
-      <div className="rounded-2xl border border-brand-lavender/70 bg-white p-5">
+      <div className="glass-flat rounded-3xl p-6">
         <p className="text-sm text-brand-gray">Amount</p>
         <p className="mt-1 font-serif text-3xl text-brand-ink">
           {amount ?? "See your confirmation email"}
         </p>
         <p className="mt-1 text-sm text-brand-gray">One payment, not a subscription.</p>
         {card.ok ? (
-          <div className="mt-5">
+          <div className="mt-6">
             <PayByCardButton
               leadId={l}
               s={s}

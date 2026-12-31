@@ -42,13 +42,13 @@ export default async function JoinEditPage({ searchParams }: { searchParams: Pro
       <h1 className="mt-2 font-serif text-3xl text-brand-primary sm:text-4xl">Update your application</h1>
 
       {!app || !open ? (
-        <p className="mt-8 rounded-2xl border border-brand-lavender/70 bg-white p-5 text-sm text-brand-ink">
+        <p className="mt-8 rounded-2xl border border-brand-lavender/70 bg-white p-6 text-sm text-brand-ink">
           {app ? "This application has already been decided, so it can no longer be changed." : "This link is not valid."}
         </p>
       ) : (
         <>
           {request ? (
-            <div className="mt-6 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5 text-sm leading-relaxed text-brand-ink">
+            <div className="mt-6 rounded-2xl border-2 border-amber-400 bg-amber-50 p-6 text-sm leading-relaxed text-brand-ink">
               <p className="font-medium">What we asked for</p>
               <p className="mt-1 whitespace-pre-line">{request.message}</p>
               {request.fields.length ? (

@@ -149,7 +149,7 @@ export default function StickyGetStartedTab() {
         action rather than a label — without it, a vertical word on the edge
         of the screen looks like a section marker.
 
-        py-[22px] px-[13px] on a 12px cap-height label clears the 44px
+        py-6 px-4 on a 12px cap-height label clears the 44px
         minimum tap target on both axes.
       */}
       <Link
@@ -157,13 +157,13 @@ export default function StickyGetStartedTab() {
         href={onboardingHref}
         aria-hidden={!visible}
         tabIndex={visible ? undefined : -1}
-        className={`gr-sticky-tab gr-magnet fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center justify-center gap-2.5 rounded-l-2xl py-[22px] pl-[13px] pr-[13px] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex ${
+        className={`glass-flat-3 gr-magnet group fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center justify-center gap-2 rounded-l-3xl px-4 py-6 text-brand-primary transition-[opacity,translate] duration-300 sm:flex ${
           visible
             ? "translate-x-0 opacity-100"
             : "pointer-events-none translate-x-full opacity-0"
         }`}
       >
-        <Arrow className="gr-sticky-tab__arrow h-[13px] w-[13px] flex-none" />
+        <Arrow className="size-4 flex-none transition-transform duration-300 group-hover:-translate-y-1" />
         <span className="gr-sticky-tab__label whitespace-nowrap text-xs font-semibold uppercase">
           Get Started
         </span>
@@ -182,16 +182,16 @@ export default function StickyGetStartedTab() {
             ? "translate-y-0 opacity-100"
             : "pointer-events-none translate-y-4 opacity-0"
         }`}
-        style={{ paddingBottom: "calc(1.125rem + env(safe-area-inset-bottom))" }}
+        style={{ paddingBottom: "calc(var(--space-2) + env(safe-area-inset-bottom))" }}
       >
         <Link
           href={onboardingHref}
           aria-hidden={!visible}
           tabIndex={visible ? undefined : -1}
-          className="inline-flex items-center gap-[9px] rounded-full bg-gradient-to-br from-[#7a3aa8] to-brand-primary px-[22px] py-3.5 text-sm font-medium text-white shadow-[0_10px_26px_-8px_rgba(102,45,145,0.6)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+          className="glass-flat-3 inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold uppercase tracking-wide text-brand-primary"
         >
           Get Started
-          <Arrow className="h-[15px] w-[15px] flex-none" />
+          <Arrow className="size-4 flex-none" />
         </Link>
       </div>
     </>

@@ -1,0 +1,242 @@
+{
+  "app/(site)/r/[id]/page.tsx": {
+    "grid": 5,
+    "hex": 0
+  },
+  "app/layout.tsx": {
+    "grid": 0,
+    "hex": 1
+  },
+  "app/onboarding/complete/loading.tsx": {
+    "grid": 10,
+    "hex": 0
+  },
+  "components/booking/GoalProgressChart.tsx": {
+    "grid": 0,
+    "hex": 10
+  },
+  "components/booking/IngredientsFitChart.tsx": {
+    "grid": 0,
+    "hex": 3
+  },
+  "components/booking/MapWithAnimatedDots.tsx": {
+    "grid": 0,
+    "hex": 1
+  },
+  "components/booking/ProfileGlowMeter.tsx": {
+    "grid": 3,
+    "hex": 6
+  },
+  "components/booking/ScratchCard.tsx": {
+    "grid": 0,
+    "hex": 3
+  },
+  "components/booking/SkinConditionTrendChart.tsx": {
+    "grid": 0,
+    "hex": 5
+  },
+  "components/booking/SkinElevatedMetricsGrid.tsx": {
+    "grid": 12,
+    "hex": 2
+  },
+  "components/booking/SkinGuidanceReport.tsx": {
+    "grid": 60,
+    "hex": 0
+  },
+  "components/booking/SkinImprovementChart.tsx": {
+    "grid": 0,
+    "hex": 6
+  },
+  "components/booking/SkinMetricsPanel.tsx": {
+    "grid": 6,
+    "hex": 5
+  },
+  "components/booking/SkinResultsTimeline.tsx": {
+    "grid": 6,
+    "hex": 0
+  },
+  "components/booking/SkinSelfieBookingStep.tsx": {
+    "grid": 6,
+    "hex": 0
+  },
+  "components/booking/SkinWellnessChart.tsx": {
+    "grid": 0,
+    "hex": 7
+  },
+  "components/booking/TreatmentProgramFitChart.tsx": {
+    "grid": 0,
+    "hex": 5
+  },
+  "components/booking/steps/CosmetologistsStep.tsx": {
+    "grid": 2,
+    "hex": 0
+  },
+  "components/booking/steps/EventDateStep.tsx": {
+    "grid": 2,
+    "hex": 0
+  },
+  "components/booking/steps/ExosomesInfoStep.tsx": {
+    "grid": 1,
+    "hex": 0
+  },
+  "components/booking/steps/ExosomesStep.tsx": {
+    "grid": 6,
+    "hex": 0
+  },
+  "components/booking/steps/ImproveAreasStep.tsx": {
+    "grid": 2,
+    "hex": 0
+  },
+  "components/booking/steps/KBeautyRoutineStep.tsx": {
+    "grid": 6,
+    "hex": 0
+  },
+  "components/booking/steps/KeepResultsStep.tsx": {
+    "grid": 6,
+    "hex": 0
+  },
+  "components/booking/steps/LocationStep.tsx": {
+    "grid": 13,
+    "hex": 0
+  },
+  "components/booking/steps/NameStep.tsx": {
+    "grid": 2,
+    "hex": 0
+  },
+  "components/booking/steps/ProfileReadyStep.tsx": {
+    "grid": 10,
+    "hex": 3
+  },
+  "components/booking/steps/ProgramJourneyStep.tsx": {
+    "grid": 16,
+    "hex": 0
+  },
+  "components/booking/steps/SkinElevatedStep.tsx": {
+    "grid": 1,
+    "hex": 0
+  },
+  "components/booking/steps/SkinImprovementStep.tsx": {
+    "grid": 1,
+    "hex": 0
+  },
+  "components/booking/steps/SkinProfileStep.tsx": {
+    "grid": 16,
+    "hex": 2
+  },
+  "components/booking/steps/SkinToneStep.tsx": {
+    "grid": 0,
+    "hex": 9
+  },
+  "components/booking/steps/StatementAgreementStep.tsx": {
+    "grid": 1,
+    "hex": 0
+  },
+  "components/booking/steps/TreatmentFitStep.tsx": {
+    "grid": 3,
+    "hex": 0
+  },
+  "components/onboarding/AppliedGiftSummary.tsx": {
+    "grid": 8,
+    "hex": 0
+  },
+  "components/onboarding/CameraUploadIcon.tsx": {
+    "grid": 1,
+    "hex": 0
+  },
+  "components/onboarding/ClientNotesField.tsx": {
+    "grid": 6,
+    "hex": 0
+  },
+  "components/onboarding/GiftCodeField.tsx": {
+    "grid": 3,
+    "hex": 0
+  },
+  "components/onboarding/OnboardingIntroNav.tsx": {
+    "grid": 4,
+    "hex": 0
+  },
+  "components/onboarding/PaymentDetails.tsx": {
+    "grid": 11,
+    "hex": 0
+  },
+  "components/onboarding/PractitionerChoice.tsx": {
+    "grid": 6,
+    "hex": 0
+  },
+  "components/onboarding/ProgramIntroContent.tsx": {
+    "grid": 6,
+    "hex": 0
+  },
+  "components/onboarding/ProgramIntroHero.tsx": {
+    "grid": 4,
+    "hex": 0
+  },
+  "components/onboarding/UploadSupportNote.tsx": {
+    "grid": 11,
+    "hex": 0
+  },
+  "components/onboarding/WelcomeHeroImage.tsx": {
+    "grid": 5,
+    "hex": 0
+  },
+  "components/onboarding/WelcomeScreen.tsx": {
+    "grid": 5,
+    "hex": 0
+  },
+  "components/onboarding/steps/AboutYouStep.tsx": {
+    "grid": 23,
+    "hex": 0
+  },
+  "components/onboarding/steps/ConcernDurationStep.tsx": {
+    "grid": 2,
+    "hex": 0
+  },
+  "components/onboarding/steps/ConsentStep.tsx": {
+    "grid": 19,
+    "hex": 0
+  },
+  "components/onboarding/steps/ContactStep.tsx": {
+    "grid": 6,
+    "hex": 0
+  },
+  "components/onboarding/steps/CurrentRoutineStep.tsx": {
+    "grid": 2,
+    "hex": 0
+  },
+  "components/onboarding/steps/LifestyleStep.tsx": {
+    "grid": 2,
+    "hex": 0
+  },
+  "components/onboarding/steps/PlanSelectionStep.tsx": {
+    "grid": 16,
+    "hex": 1
+  },
+  "components/onboarding/steps/PrimaryConcernStep.tsx": {
+    "grid": 3,
+    "hex": 0
+  },
+  "components/onboarding/steps/SkinZoneSelectionStep.tsx": {
+    "grid": 1,
+    "hex": 0
+  },
+  "components/onboarding/steps/ThankYouStep.tsx": {
+    "grid": 21,
+    "hex": 0
+  },
+  "components/onboarding/steps/UploadInstructionStep.tsx": {
+    "grid": 12,
+    "hex": 0
+  },
+  "components/onboarding/steps/UploadPhotosStep.tsx": {
+    "grid": 28,
+    "hex": 0
+  },
+  "components/payments/PaymentShell.tsx": {
+    "grid": 2,
+    "hex": 0
+  },
+  "components/report/ReportSections.tsx": {
+    "grid": 2,
+    "hex": 0
+  }
+}

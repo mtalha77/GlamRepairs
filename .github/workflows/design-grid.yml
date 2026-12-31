@@ -1,0 +1,28 @@
+name: Design grid
+
+# HANDOVER-89: no public page may gain spacing off the 8 point grid or a
+# hex colour. scripts/grid-baseline.json holds today's counts per file and
+# only goes down (run `node scripts/check-grid.mjs --update` after fixing a
+# file). Studio is out of scope.
+
+on:
+  pull_request:
+    paths:
+      - "app/**"
+      - "components/**"
+      - "scripts/check-grid.mjs"
+      - "scripts/grid-rules.mjs"
+      - "scripts/grid-baseline.json"
+  workflow_dispatch:
+
+jobs:
+  grid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check the 8 point grid and brand tokens
+        run: node scripts/check-grid.mjs

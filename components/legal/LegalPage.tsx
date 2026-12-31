@@ -75,16 +75,16 @@ export default function LegalPage({
       <h1 className="font-[family-name:var(--font-playfair)] text-4xl leading-tight">
         {title}
       </h1>
-      <p className="mt-3 text-sm text-black/50">
+      <p className="mt-4 text-sm text-brand-gray">
         Last updated <time dateTime={lastUpdated}>{formatted}</time>
       </p>
       {ownership ? <OwnershipBlock className="mt-6 bg-brand-cream-light" /> : null}
-      <p className="mt-6 text-lg leading-relaxed text-black/70">{intro}</p>
+      <p className="mt-6 text-lg leading-relaxed text-brand-gray">{intro}</p>
       <article
         className="prose-gr mt-10"
         dangerouslySetInnerHTML={{ __html: html }}
       />
-      <nav className="mt-14 border-t border-black/10 pt-6 text-sm text-black/55">
+      <nav className="mt-14 border-t border-black/10 pt-6 text-sm text-brand-gray">
         <Link href="/terms" className="underline underline-offset-2">
           Terms &amp; Conditions
         </Link>

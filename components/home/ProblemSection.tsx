@@ -17,7 +17,7 @@ const problemCards = [
     variant: "purple" as const,
     direction: "left" as const,
     className:
-      "lg:absolute lg:top-[6%] lg:left-[2%] lg:max-w-[14rem] lg:translate-x-[80px] xl:max-w-[15rem] xl:left-[6%]",
+      "lg:absolute lg:z-10 lg:left-[2%] lg:top-[6%] lg:w-56 lg:translate-x-20 xl:left-[6%] xl:w-60",
   },
   {
     icon: "/svgs/Vector (4).svg",
@@ -27,7 +27,7 @@ const problemCards = [
     variant: "cream" as const,
     direction: "left" as const,
     className:
-      "lg:absolute lg:top-[78%] lg:left-[2%] lg:z-20 lg:max-w-[14rem] lg:translate-x-[20px] xl:max-w-[15rem] xl:left-[5%]",
+      "lg:absolute lg:left-[2%] lg:top-[78%] lg:z-20 lg:w-56 lg:translate-x-6 xl:left-[5%] xl:w-60",
   },
   {
     icon: "/svgs/Vector (4).svg",
@@ -37,29 +37,22 @@ const problemCards = [
     variant: "purple" as const,
     direction: "right" as const,
     className:
-      "lg:absolute lg:top-[30%] lg:right-[6%] lg:max-w-[14rem] xl:max-w-[15rem] xl:right-[5%]",
+      "lg:absolute lg:z-10 lg:right-[6%] lg:top-[30%] lg:w-56 xl:right-[5%] xl:w-60",
   },
 ];
 
 export default function ProblemSection() {
   return (
-    <section className="relative overflow-hidden bg-brand-surface-alt px-4 pt-12 pb-16 sm:px-6 sm:pt-20 sm:pb-24 lg:px-12 lg:pt-24 lg:pb-32">
-      <div
-        aria-hidden
-        // HOTFIX-41 §5 — below `sm` this 320px blob sat mostly past the
-        // right edge, laid out and painted off-screen for nothing.
-        className="pointer-events-none absolute -right-16 bottom-0 hidden h-80 w-80 rounded-full bg-brand-light/35 blur-3xl sm:block"
-      />
-
-      <div className="relative mx-auto max-w-7xl">
+    <section className="section-y relative overflow-hidden">
+      <div className="content-wrap relative">
         <ProblemSectionHeader />
 
-        <div className="relative mt-8 sm:mt-12 lg:mt-10 lg:min-h-[880px]">
+        <div className="relative mt-12 lg:min-h-220">
           {/* HOTFIX-41 §2 — the illustration is decoration around the
               three cards, and on a phone it stacked above them as its own
               300px block. It returns from `sm`, where it sits among them. */}
-          <div className="relative z-[1] hidden justify-center sm:-mt-6 sm:flex lg:absolute lg:inset-x-0 lg:top-[44%] lg:-translate-y-1/2 lg:-mt-0">
-            <div className="relative aspect-[840/749] w-full max-w-[20rem] sm:max-w-[38rem] lg:max-w-[46rem] xl:max-w-[52rem] 2xl:max-w-[58rem]">
+          <div className="relative z-[1] hidden justify-center sm:flex lg:absolute lg:inset-x-0 lg:top-[44%] lg:-translate-y-1/2">
+            <div className="relative aspect-[840/749] w-full max-w-80 sm:max-w-152 lg:max-w-184 xl:max-w-208">
               <Image
                 src={WOMAN_IMAGE}
                 alt="Woman touching her shoulder during skincare self-care"

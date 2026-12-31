@@ -112,10 +112,10 @@ export default function Notification({
       role="status"
       aria-live="polite"
       aria-atomic="true"
-      className={`notification-toast fixed top-4 right-4 z-[100] flex max-w-[min(calc(100vw-2rem),22rem)] items-center gap-3 rounded-xl border px-4 py-3.5 shadow-lg sm:top-6 sm:right-6 sm:px-5 sm:py-4 ${variantStyles[variant]} notification-toast--${animationState}`}
+      className={`notification-toast fixed top-4 right-4 z-[100] flex max-w-[min(calc(100vw-2rem),22rem)] items-center gap-4 rounded-2xl border px-4 py-4 shadow-lg sm:top-6 sm:right-6 sm:px-6 sm:py-4 ${variantStyles[variant]} notification-toast--${animationState}`}
     >
       {variant === "success" ? <SuccessIcon /> : null}
-      <p className="text-sm font-medium leading-snug sm:text-[15px]">{message}</p>
+      <p className="text-sm font-medium leading-snug sm:text-sm">{message}</p>
     </div>,
     document.body,
   );

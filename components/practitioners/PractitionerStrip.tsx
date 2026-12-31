@@ -33,14 +33,14 @@ export default async function PractitionerStrip() {
   return (
     <section
       aria-labelledby="practitioners-heading"
-      className="px-6 pb-6 pt-16"
+      className="section-y"
     >
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-12">
-        <div className="max-w-[360px]">
-          <p className="gr-eyebrow mb-3">Your practitioner</p>
+      <div className="content-wrap flex flex-wrap items-center justify-center gap-12">
+        <div className="max-w-sm">
+          <p className="type-eyebrow text-brand-accent">Your practitioner</p>
           <h2
             id="practitioners-heading"
-            className="font-serif text-[1.7rem] font-semibold leading-[1.18] tracking-[-0.015em] text-brand-ink sm:text-[2rem]"
+            className="type-heading mt-2 text-brand-ink"
           >
             {open ? (
               <>
@@ -54,26 +54,26 @@ export default async function PractitionerStrip() {
               </>
             )}
           </h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-brand-gray">
+          <p className="type-body mt-4 text-brand-gray">
             {open
               ? "Every practitioner publishes their qualification with its reference number, the languages they work in, and how soon they can take you. Read them, then choose."
               : `${solo.name}'s qualification is published with its reference number, alongside the languages spoken and the next open time.`}
           </p>
           {open ? (
-            <p className="mt-5 hidden items-center gap-2 text-[13px] text-brand-gray/80 sm:flex">
-              <kbd className="rounded border border-brand-lavender px-2 py-0.5 font-sans text-[11.5px] font-semibold">
+            <p className="type-small mt-4 hidden items-center gap-2 text-brand-gray sm:flex">
+              <kbd className="rounded border border-brand-lavender px-2 font-sans text-xs font-semibold">
                 ←
               </kbd>
-              <kbd className="rounded border border-brand-lavender px-2 py-0.5 font-sans text-[11.5px] font-semibold">
+              <kbd className="rounded border border-brand-lavender px-2 font-sans text-xs font-semibold">
                 →
               </kbd>
               or drag the card
             </p>
           ) : null}
-          <p className="mt-5">
+          <p className="mt-6">
             <Link
               href={open ? "/practitioners" : `/practitioners/${solo.slug}`}
-              className="text-[14.5px] font-semibold text-brand-primary hover:underline"
+              className="btn-ghost"
             >
               {open
                 ? "See all practitioners →"

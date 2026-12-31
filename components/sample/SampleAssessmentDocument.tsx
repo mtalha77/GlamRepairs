@@ -24,7 +24,7 @@ function Prose({ paragraphs }: { paragraphs: string[] }) {
       {paragraphs.map((p, i) => (
         <p
           key={i}
-          className="mt-[11px] text-sm leading-[1.75] text-brand-ink/90 first:mt-0"
+          className="mt-2 text-sm leading-[1.75] text-brand-ink/90 first:mt-0"
         >
           {p}
         </p>
@@ -38,12 +38,12 @@ function Block({ block }: { block: SampleBlock }) {
 
   if (block.kind === "steps") {
     return (
-      <ol className="mt-1 flex flex-col gap-[9px]">
+      <ol className="mt-1 flex flex-col gap-2">
         {block.steps.map((step, i) => (
-          <li key={i} className="flex gap-[11px] text-sm leading-[1.6]">
+          <li key={i} className="flex gap-2 text-sm leading-[1.6]">
             <span
               aria-hidden
-              className="mt-px grid h-[21px] w-[21px] flex-none place-items-center rounded-[7px] bg-brand-cream text-[0.6875rem] font-semibold text-[#7a6320]"
+              className="mt-px grid h-6 w-[21px] flex-none place-items-center rounded-lg bg-brand-cream text-xs font-semibold text-brand-gold-ink"
             >
               {i + 1}
             </span>
@@ -59,11 +59,11 @@ function Block({ block }: { block: SampleBlock }) {
 
   if (block.kind === "chips") {
     return (
-      <ul className="mt-1 flex flex-wrap gap-[7px]">
+      <ul className="mt-1 flex flex-wrap gap-2">
         {block.chips.map((chip) => (
           <li
             key={chip}
-            className="rounded-full bg-[#fbeceb] px-[11px] py-[5px] text-xs font-medium text-[#a33c2e]"
+            className="rounded-full bg-brand-error-tint px-2 py-2 text-xs font-medium text-brand-error-ink"
           >
             {chip}
           </li>
@@ -76,7 +76,7 @@ function Block({ block }: { block: SampleBlock }) {
     return (
       /* The rail is a pseudo-less absolute bar rather than a border, so the
          dots can sit on top of it without a background patch. */
-      <ol className="relative mt-1 flex flex-col gap-3 pl-5">
+      <ol className="relative mt-1 flex flex-col gap-4 pl-6">
         <span
           aria-hidden
           className="absolute bottom-1.5 left-[5px] top-1.5 w-[1.5px] bg-brand-lavender"
@@ -84,7 +84,7 @@ function Block({ block }: { block: SampleBlock }) {
         {block.entries.map((entry) => (
           <li
             key={entry.when}
-            className="relative text-[0.8438rem] leading-[1.6] text-brand-ink/90"
+            className="relative text-sm leading-[1.6] text-brand-ink/90"
           >
             <span
               aria-hidden
@@ -101,8 +101,8 @@ function Block({ block }: { block: SampleBlock }) {
   }
 
   return (
-    <div className="mt-1 rounded-xl border border-brand-cream bg-brand-cream-light px-[17px] py-[15px]">
-      <p className="text-[0.8125rem] leading-[1.65] text-brand-ink/90">
+    <div className="glass-flat mt-1 rounded-3xl px-4 py-4">
+      <p className="text-xs leading-[1.65] text-brand-ink/90">
         {block.body}
       </p>
     </div>
@@ -112,10 +112,10 @@ function Block({ block }: { block: SampleBlock }) {
 function MetaField({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-brand-accent">
+      <dt className="text-xs font-medium uppercase tracking-[0.12em] text-brand-accent">
         {label}
       </dt>
-      <dd className="mt-[3px] text-[0.8125rem] font-medium text-brand-ink">
+      <dd className="mt-0 text-xs font-medium text-brand-ink">
         {value}
       </dd>
     </div>
@@ -132,17 +132,17 @@ export default function SampleAssessmentDocument() {
   const membership = CREDENTIALS.find((c) => c.kind === "membership");
 
   return (
-    <article className="overflow-hidden rounded-[1.25rem] border border-brand-lavender/45 bg-white shadow-brand lg:sticky lg:top-6">
-      <header className="border-b border-brand-lavender bg-gradient-to-br from-brand-purple-soft via-white to-white px-[30px] pb-[22px] pt-[26px]">
-        <div className="mb-[18px] flex items-center justify-between gap-4">
-          <span className="font-serif text-[1.0625rem] font-semibold tracking-[0.02em] text-brand-primary">
+    <article className="surface-reading overflow-hidden rounded-3xl border border-brand-gold-edge shadow-brand lg:sticky lg:top-6">
+      <header className="border-b border-brand-lavender bg-gradient-to-br from-brand-purple-soft via-white to-white px-8 pb-6 pt-6">
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <span className="font-serif text-base font-semibold tracking-[0.02em] text-brand-primary">
             GLAM REPAIRS
           </span>
           {/*
             Deliberately not a realistic-looking reference. A plausible one
             implies a record someone could ask us to produce.
           */}
-          <span className="rounded-md border border-brand-lavender bg-white px-[9px] py-1 font-mono text-[0.6875rem] text-brand-gray">
+          <span className="rounded-lg border border-brand-lavender bg-white px-2 py-1 font-mono text-xs text-brand-gray">
             {SAMPLE_PATIENT.reference}
           </span>
         </div>
@@ -151,7 +151,7 @@ export default function SampleAssessmentDocument() {
           Skin Guidance Report
         </h2>
 
-        <dl className="mt-[18px] grid grid-cols-2 gap-[14px] sm:grid-cols-4">
+        <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
           <MetaField label="Client" value={SAMPLE_PATIENT.clientName} />
           <MetaField label="Age" value={SAMPLE_PATIENT.age} />
           <MetaField label="Concern" value={SAMPLE_PATIENT.concern} />
@@ -159,16 +159,16 @@ export default function SampleAssessmentDocument() {
         </dl>
       </header>
 
-      <div className="px-[30px] pb-[26px] pt-1.5">
+      <div className="px-8 pb-6 pt-2">
         {SAMPLE_SECTIONS.map((section, index) => (
           <section
             key={section.title}
-            className="border-b border-[#f4f1f7] py-[22px] last:border-b-0"
+            className="border-b border-brand-border-light py-6 last:border-b-0"
           >
-            <h3 className="mb-[11px] flex items-center gap-[9px] font-serif text-lg font-medium italic text-brand-primary">
+            <h3 className="mb-2 flex items-center gap-2 font-serif text-lg font-medium italic text-brand-primary">
               <span
                 aria-hidden
-                className="grid h-[22px] w-[22px] flex-none place-items-center rounded-full bg-brand-purple-soft font-sans text-[0.6875rem] font-semibold not-italic text-brand-primary"
+                className="grid h-6 w-[22px] flex-none place-items-center rounded-full bg-brand-purple-soft font-sans text-xs font-semibold not-italic text-brand-primary"
               >
                 {index + 1}
               </span>
@@ -181,11 +181,11 @@ export default function SampleAssessmentDocument() {
 
       {/* The signature block. Credentials come from lib/seo/site.ts, so this
           cannot claim a qualification the /credentials page does not list. */}
-      <footer className="border-t border-brand-cream bg-brand-cream-light px-[30px] pb-[26px] pt-[22px]">
-        <div className="flex items-center gap-[14px]">
+      <footer className="border-t border-brand-cream bg-brand-cream-light px-8 pb-6 pt-6">
+        <div className="flex items-center gap-4">
           <span
             aria-hidden
-            className="grid h-[46px] w-[46px] flex-none place-items-center rounded-full bg-gradient-to-br from-brand-primary to-brand-accent font-serif text-base text-white"
+            className="grid h-12 w-[46px] flex-none place-items-center rounded-full bg-gradient-to-br from-brand-primary to-brand-accent font-serif text-base text-white"
           >
             {initials}
           </span>
@@ -199,7 +199,7 @@ export default function SampleAssessmentDocument() {
           </div>
         </div>
 
-        <p className="mt-3 text-[0.6875rem] leading-[1.75] text-brand-gray">
+        <p className="mt-4 text-xs leading-[1.75] text-brand-gray">
           {author.credentials}
           {degree?.reference ? (
             <>
@@ -215,7 +215,7 @@ export default function SampleAssessmentDocument() {
           ) : null}
         </p>
 
-        <p className="mt-3 border-t border-brand-cream pt-3 text-[0.6875rem] italic leading-[1.7] text-[#8a8590]">
+        <p className="mt-4 border-t border-brand-cream pt-4 text-xs italic leading-[1.7] text-brand-gray">
           {author.name.split(" ")[0]} is not a physician or dermatologist. Glam
           Repairs provides cosmetic skincare guidance and does not diagnose,
           prescribe for, or treat medical conditions.

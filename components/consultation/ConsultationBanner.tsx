@@ -25,7 +25,7 @@ function When({ startsAt }: { startsAt: string }) {
 export default function ConsultationBanner({ consultation }: { consultation: LeadConsultation }) {
   if (consultation.kind === "none") {
     return (
-      <section className="rounded-2xl border-2 border-dashed border-brand-lavender bg-white px-5 py-4" aria-label="Video consultation">
+      <section className="rounded-2xl border-2 border-dashed border-brand-lavender bg-white px-6 py-4" aria-label="Video consultation">
         <p className="text-xs font-medium uppercase tracking-[0.12em] text-brand-accent">Video consultation</p>
         <p className="mt-1 text-base text-brand-ink">No time chosen yet.</p>
         <p className="mt-1 text-sm text-brand-gray">
@@ -37,7 +37,7 @@ export default function ConsultationBanner({ consultation }: { consultation: Lea
 
   if (consultation.kind === "appointment" && consultation.status !== "scheduled") {
     return (
-      <section className="rounded-2xl border border-brand-lavender/70 bg-white px-5 py-4" aria-label="Video consultation">
+      <section className="rounded-2xl border border-brand-lavender/70 bg-white px-6 py-4" aria-label="Video consultation">
         <p className="text-xs font-medium uppercase tracking-[0.12em] text-brand-gray">
           Video consultation · {CLOSED_LABEL[consultation.status]}
         </p>
@@ -53,13 +53,13 @@ export default function ConsultationBanner({ consultation }: { consultation: Lea
   return (
     <section
       aria-label="Video consultation"
-      className={`rounded-2xl border-2 px-5 py-4 ${
+      className={`rounded-2xl border-2 px-6 py-4 ${
         booked ? "border-brand-primary bg-brand-purple-soft" : "border-amber-400 bg-amber-50"
       }`}
     >
       <div className="flex flex-wrap items-center gap-2">
         <span
-          className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-[0.1em] ${
+          className={`rounded-full px-2 py-1 text-xs font-semibold uppercase tracking-[0.1em] ${
             booked ? "bg-brand-primary text-white" : "bg-amber-400 text-amber-950"
           }`}
         >

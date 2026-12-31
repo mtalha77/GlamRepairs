@@ -16,10 +16,10 @@ export default function ClusterHub({ slug, cluster, posts }: { slug: string; clu
   return (
     <main className="mx-auto max-w-3xl px-6 py-16">
       <JsonLd data={graph(breadcrumbSchema(trail))} />
-      <Breadcrumbs trail={trail} className="mb-7" />
+      <Breadcrumbs trail={trail} className="mb-8" />
       <header>
         <h1 className="font-[family-name:var(--font-playfair)] text-4xl leading-tight text-brand-ink sm:text-5xl">{cluster.title}</h1>
-        <div className="mt-5 max-w-2xl space-y-4 text-lg leading-relaxed text-brand-gray">
+        <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-brand-gray">
           {cluster.intro.map((p) => (
             <p key={p}>{p}</p>
           ))}

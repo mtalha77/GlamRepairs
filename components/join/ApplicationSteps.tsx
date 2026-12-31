@@ -75,7 +75,7 @@ const MAX_BYTES = 10 * 1024 * 1024;
 const primary =
   "inline-flex min-h-12 items-center justify-center rounded-full bg-brand-primary px-6 text-sm font-medium text-white disabled:opacity-50";
 const secondary =
-  "inline-flex min-h-12 items-center justify-center rounded-full border border-brand-border-light px-5 text-sm text-brand-ink hover:border-brand-primary disabled:opacity-50";
+  "inline-flex min-h-12 items-center justify-center rounded-full border border-brand-border-light px-6 text-sm text-brand-ink hover:border-brand-primary disabled:opacity-50";
 
 type Reply = { ok?: boolean; error?: string; documents?: Doc[]; path?: string; uploadToken?: string; kind?: string; name?: string };
 
@@ -170,7 +170,7 @@ export default function ApplicationSteps({
   if (done) {
     return (
       <div className="space-y-4">
-        <div role="status" className="rounded-2xl bg-brand-purple-soft p-6">
+        <div role="status" className="glass-flat rounded-3xl p-6">
           <h2 className="font-serif text-2xl italic text-brand-primary">Your application is in</h2>
           <p className="mt-2 text-sm leading-relaxed text-brand-ink">
             Thank you. We read every application ourselves and reply within three working days, by email to {email}.
@@ -192,8 +192,8 @@ export default function ApplicationSteps({
   const photo = docs.find((d) => d.kind === "photo");
 
   return (
-    <div className="space-y-5">
-      <ol className="grid grid-cols-5 gap-1.5" aria-label="Application steps">
+    <div className="space-y-6">
+      <ol className="grid grid-cols-5 gap-2" aria-label="Application steps">
         {STEPS.map((label, i) => {
           const n = i + 1;
           const reachable = n <= saved;
@@ -207,7 +207,7 @@ export default function ApplicationSteps({
                 className="flex min-h-12 w-full flex-col items-start gap-1 text-left disabled:cursor-default"
               >
                 <span className={`h-1 w-full rounded-full ${n === step ? "bg-brand-primary" : n <= saved ? "bg-brand-accent" : "bg-brand-lavender/70"}`} />
-                <span className={`text-[11px] leading-tight sm:text-xs ${n === step ? "font-medium text-brand-primary" : "text-brand-gray"}`}>
+                <span className={`text-xs leading-tight sm:text-xs ${n === step ? "font-medium text-brand-primary" : "text-brand-gray"}`}>
                   <span className="sm:hidden">{n}</span>
                   <span className="hidden sm:inline">{label}</span>
                 </span>
@@ -217,7 +217,7 @@ export default function ApplicationSteps({
         })}
       </ol>
 
-      <div className="space-y-5 rounded-2xl bg-brand-cream-card p-5 sm:p-6">
+      <div className="glass-flat space-y-6 rounded-3xl p-6">
         <div>
           <p className="text-xs font-medium uppercase tracking-[0.12em] text-brand-accent">Step {step} of 5</p>
           <h2 className="mt-1 font-serif text-2xl italic text-brand-primary">{STEPS[step - 1]}</h2>
@@ -234,7 +234,7 @@ export default function ApplicationSteps({
               {field("city", "City", { autoComplete: "address-level2" })}
             </div>
             {!initial ? (
-              <label className="flex min-h-12 items-start gap-3 rounded-xl border border-brand-lavender/60 bg-white px-4 py-3 text-sm leading-relaxed">
+              <label className="glass-flat flex min-h-12 items-start gap-4 rounded-3xl px-4 py-4 text-sm leading-relaxed">
                 <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} className="mt-1 h-5 w-5 shrink-0" />
                 <span>
                   The information and documents I send are accurate and mine. GlamRepairs may keep them to review my
@@ -278,7 +278,7 @@ export default function ApplicationSteps({
               We check every degree before a practitioner takes a single client. That is the reason clients trust the
               credentials on our site, so this step matters more than it looks.
             </p>
-            <label className="flex min-h-12 items-start gap-3 rounded-xl border border-brand-lavender/60 bg-white px-4 py-3 text-sm leading-relaxed text-brand-gray">
+            <label className="glass-flat flex min-h-12 items-start gap-4 rounded-3xl px-4 py-4 text-sm leading-relaxed text-brand-gray">
               <input type="checkbox" checked={docsConsent} onChange={(e) => setDocsConsent(e.target.checked)} className="mt-1 h-5 w-5 shrink-0" />
               <span>
                 <strong className="font-semibold text-brand-ink">I agree to GlamRepairs storing these documents to verify my credentials.</strong>{" "}
@@ -286,23 +286,23 @@ export default function ApplicationSteps({
                 unsuccessful they are deleted within 30 days.
               </span>
             </label>
-            <div className="space-y-3">
+            <div className="space-y-4">
               {DOC_SLOTS.map((slot) => {
                 const files = documents.filter((d) => d.kind === slot.kind);
                 const canAdd = slot.many || files.length === 0;
                 return (
-                  <div key={slot.kind} className="rounded-xl border-[1.5px] border-dashed border-brand-lavender bg-white p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div key={slot.kind} className="glass-flat rounded-3xl p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-4">
                       <div className="min-w-0">
                         <p className="text-sm font-semibold text-brand-ink">
                           {slot.label}{" "}
                           {slot.required ? (
                             <span className="text-brand-primary" aria-label="required">*</span>
                           ) : (
-                            <span className="text-[11px] font-semibold uppercase tracking-wide text-brand-accent">Optional</span>
+                            <span className="text-xs font-semibold uppercase tracking-wide text-brand-accent">Optional</span>
                           )}
                         </p>
-                        <p className="mt-0.5 text-xs leading-relaxed text-brand-gray">{slot.help}</p>
+                        <p className="mt-1 text-xs leading-relaxed text-brand-gray">{slot.help}</p>
                       </div>
                       {canAdd ? (
                         <label
@@ -326,7 +326,7 @@ export default function ApplicationSteps({
                     {files.length ? (
                       <ul className="mt-2 divide-y divide-brand-lavender/60 border-t border-brand-lavender/60">
                         {files.map((d) => (
-                          <li key={d.id} className="flex items-center justify-between gap-3 text-sm">
+                          <li key={d.id} className="flex items-center justify-between gap-4 text-sm">
                             <span className="min-w-0 truncate text-brand-success-strong">✓ {d.name}</span>
                             <button type="button" className="min-h-12 shrink-0 px-2 text-brand-error-strong underline" disabled={busy} onClick={() => remove(d.id)}>
                               Remove
@@ -343,21 +343,21 @@ export default function ApplicationSteps({
         ) : null}
 
         {step === 4 ? (
-          <div className="grid gap-5 sm:grid-cols-[auto_1fr]">
+          <div className="grid gap-6 sm:grid-cols-[auto_1fr]">
             <figure className="w-32">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/ayma-480.webp" alt="Example: Ayma Arif's profile photograph" className="h-40 w-32 rounded-xl object-cover" />
+              <img src="/images/ayma-480.webp" alt="Example: Ayma Arif's profile photograph" className="h-40 w-32 rounded-2xl object-cover" />
               <figcaption className="mt-1 text-xs text-brand-gray">A photograph like Ayma&apos;s</figcaption>
             </figure>
-            <div className="space-y-3 text-sm leading-relaxed text-brand-ink">
+            <div className="space-y-4 text-sm leading-relaxed text-brand-ink">
               <p>Clients see it beside your name. What works:</p>
-              <ul className="list-disc space-y-1 pl-5">
+              <ul className="list-disc space-y-1 pl-6">
                 <li>Your face clearly visible, looking at the camera</li>
                 <li>A plain background and daylight</li>
                 <li>No filters, no sunglasses, nobody else in the picture</li>
               </ul>
               {photo ? (
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-4">
                   {photoPreview ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={photoPreview} alt="Your photograph" className="h-20 w-16 rounded-lg object-cover" />
@@ -408,7 +408,7 @@ export default function ApplicationSteps({
           </p>
         ) : null}
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-4">
           {step > 1 ? (
             <button type="button" className={secondary} disabled={busy} onClick={() => setStep(step - 1)}>
               Back

@@ -88,7 +88,7 @@ export default function Hero({ h1 = "A person reads your skin. Not an algorithm.
      * 2.1:1 behind the headline at 1280px, because the headline sits in the
      * upper-middle of the image where the skin is brightest.
      */
-    <section className="relative flex flex-col overflow-hidden bg-brand-cream sm:block sm:min-h-[60svh] sm:bg-white lg:min-h-[100svh]">
+    <section className="relative flex flex-col overflow-hidden sm:block sm:min-h-[60svh] lg:min-h-[100svh]">
       <div className="relative aspect-[3/2] w-full sm:absolute sm:inset-0 sm:aspect-auto">
         <Image
           src={heroBackground}
@@ -108,23 +108,21 @@ export default function Hero({ h1 = "A person reads your skin. Not an algorithm.
         />
       </div>
 
-      <div className="relative z-10 flex flex-col items-center px-6 pb-10 pt-8 text-center sm:min-h-[60svh] sm:justify-center sm:pb-12 sm:pt-[92px] lg:min-h-[100svh] lg:pb-16 lg:pt-[72px]">
+      <div className="relative z-10 flex flex-col items-center px-6 pb-12 pt-8 text-center sm:min-h-[60svh] sm:justify-center sm:pt-24 lg:min-h-[100svh] lg:pb-16 lg:pt-20">
         {/* Handover 64 Part 1: the eyebrow carries the credential, so the
             headline can carry the claim. Both statements are true today:
             the qualification and its reference are on /credentials. */}
-        <p className="mb-4 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-primary sm:mb-5 sm:text-xs sm:text-white/90">
+        <p className="type-eyebrow mb-4 text-brand-primary sm:text-white/90">
           Certified Aesthetics Practitioner · Qualification published with its reference number
         </p>
         <h1
-          className={`font-serif italic leading-[1.05] tracking-[-0.32px] text-brand-primary sm:text-white ${
-            // A descriptive H1 (Handover 81) is about twice the slogan's length.
-            h1.length > 32 ? "text-[32px] sm:text-[46px] lg:text-[60px]" : "text-[40px] sm:text-[56px] lg:text-[72px]"
-          }`}
+          // HANDOVER-89: the one display line on the page.
+          className="type-display max-w-4xl italic text-brand-primary sm:text-white"
         >
           <HeroHeading text={h1} />
         </h1>
 
-        <p className="mt-5 max-w-[659px] font-sans text-base font-normal leading-[1.35] text-brand-ink sm:mt-6 sm:text-lg sm:text-white lg:mt-[54px] lg:text-[24px]">
+        <p className="type-lead mt-6 max-w-2xl text-brand-ink sm:text-white lg:mt-12">
           {/* Handover 81 Part 3: what the service is, how it works, and who it
               is for, in one sentence each. */}
           Answer a detailed questionnaire, send your photographs, and a certified{" "}
@@ -136,7 +134,9 @@ export default function Hero({ h1 = "A person reads your skin. Not an algorithm.
         <Link
           ref={ctaRef}
           href={BOOKING_START_HREF}
-          className="gr-magnet group relative mt-7 inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-[30px] bg-brand-primary px-[35px] py-[15px] font-sans text-sm font-medium uppercase leading-none tracking-[-0.54px] text-white transition-all duration-300 ease-out hover:scale-[1.04] hover:bg-brand-primary-dark active:scale-95 motion-reduce:transition-none motion-reduce:hover:scale-100 sm:mt-8 sm:bg-white/10 sm:backdrop-blur-sm sm:hover:bg-white/20 sm:hover:shadow-[0_10px_30px_rgba(255,255,255,0.22)] lg:mt-9 lg:text-[18px]"
+          // HANDOVER-89: the page's one primary button. Solid, not frosted: no
+          // second blurred element over the photograph.
+          className="btn-primary gr-magnet group relative mt-8 overflow-hidden"
         >
           <span
             aria-hidden

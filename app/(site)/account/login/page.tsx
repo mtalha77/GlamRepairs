@@ -31,24 +31,24 @@ export default async function ClientLoginPage({
   return (
     <main className="mx-auto max-w-md px-6 pb-20 pt-28 sm:pt-32">
       <h1 className="font-serif text-3xl text-brand-primary">Your assessment</h1>
-      <p className="mt-3 text-sm leading-relaxed text-brand-gray">
+      <p className="mt-4 text-sm leading-relaxed text-brand-gray">
         Your account is created when your payment is confirmed. Enter the email you used for your assessment and we will send you a
         link to sign in. No password needed.
       </p>
 
       {e && NOTICE[e] ? (
-        <p role="status" className="mt-5 rounded-2xl bg-brand-cream-card px-4 py-3 text-sm text-brand-ink">
+        <p role="status" className="mt-6 rounded-2xl bg-brand-cream-card px-4 py-4 text-sm text-brand-ink">
           {NOTICE[e]}
         </p>
       ) : null}
 
       {sent ? (
-        <p role="status" className="mt-5 rounded-2xl bg-brand-success/10 px-4 py-3 text-sm text-brand-success-strong">
+        <p role="status" className="mt-6 rounded-2xl bg-brand-success/10 px-4 py-4 text-sm text-brand-success-strong">
           If that email has an account with us, a sign-in link is on its way. It works once, for 30 minutes. Check your spam folder if
           it has not arrived in a few minutes.
         </p>
       ) : (
-        <form action={requestClientLinkAction} className="mt-6 space-y-3">
+        <form action={requestClientLinkAction} className="mt-6 space-y-4">
           <label className="block text-sm text-brand-ink">
             Email
             <input
@@ -56,7 +56,7 @@ export default async function ClientLoginPage({
               name="email"
               required
               autoComplete="email"
-              className="mt-1 block min-h-12 w-full rounded-xl border border-brand-border-light px-4 text-base"
+              className="mt-1 block min-h-12 w-full rounded-2xl border border-brand-border-light px-4 text-base"
             />
           </label>
           <button type="submit" className="min-h-12 w-full rounded-full bg-brand-primary px-6 text-sm font-medium text-white">

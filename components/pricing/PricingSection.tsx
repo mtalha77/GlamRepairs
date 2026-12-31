@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import SectionHeading from "@/components/design/SectionHeading";
 import CurrencySwitcher from "@/components/pricing/CurrencySwitcher";
 import { cardPaymentsAvailable } from "@/lib/payments/safepay";
 import PricingCard from "@/components/pricing/PricingCard";
@@ -67,23 +68,13 @@ export default async function PricingSection({
   const plans = await listOfferedPlans(region.code);
 
   return (
-    <section
-      id="pricing"
-      className="bg-white px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-12 lg:px-10 lg:pb-24 lg:pt-14 xl:px-12"
-    >
-      <div className="mx-auto max-w-[86rem]">
-        <header className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif italic leading-[1.1] tracking-normal text-brand-primary text-[2.125rem] sm:text-5xl sm:leading-normal lg:text-[3.875rem]">
-            {title}
-          </h2>
-          <p className="mt-4 font-sans leading-snug text-brand-ink text-base sm:mt-5 sm:text-lg lg:text-2xl">
-            {subtitle}
-          </p>
-          <div className="mt-4 flex justify-center">
-            <CurrencySwitcher region={region} regions={regions} />
-          </div>
+    <section id="pricing" className="section-y">
+      <div className="content-wrap">
+        <SectionHeading align="center" title={title} lead={subtitle} />
+        <div className="mt-4 flex flex-col items-center gap-2 text-center">
+          <CurrencySwitcher region={region} regions={regions} />
           {region.code !== "PK" ? (
-            <p className="mt-3 font-sans text-sm text-brand-gray">
+            <p className="type-small max-w-2xl text-brand-gray">
               Prices in {currencyName(region.currency)}.{" "}
               {/* 31 October 2026: card first once Safepay takes this currency. */}
               {cardPaymentsAvailable(region.currency)
@@ -91,7 +82,7 @@ export default async function PricingSection({
                 : "Paying from outside Pakistan is by international bank transfer: email us and we will send the details."}
             </p>
           ) : null}
-        </header>
+        </div>
 
         {/*
           HANDOVER-27 §1.4 — two cards, not three, and the paid one dominates.
@@ -108,10 +99,8 @@ export default async function PricingSection({
           its natural width instead.
         */}
         <div
-          className={`mt-10 grid gap-6 sm:mt-12 lg:mt-14 lg:items-stretch lg:gap-5 xl:gap-6 ${
-            plans.length > 1
-              ? "mx-auto max-w-[68rem] lg:grid-cols-[0.85fr_1.15fr]"
-              : "mx-auto max-w-[34rem]"
+          className={`mx-auto mt-12 grid gap-6 lg:items-stretch ${
+            plans.length > 1 ? "max-w-content lg:grid-cols-[0.85fr_1.15fr]" : "max-w-136"
           }`}
         >
           {plans.map((plan) => (
@@ -127,7 +116,7 @@ export default async function PricingSection({
             strip is gone, so this sentence is the route to the sample
             everywhere. The full comparison lives on /compare. */}
         {showSampleLink ? (
-          <p className="mt-8 text-center text-sm leading-relaxed text-brand-ink sm:mt-10 sm:text-[0.9375rem]">
+          <p className="type-small mt-8 text-center text-brand-ink">
             Not sure what you get for that?{" "}
             <Link
               href="/sample-assessment"
@@ -140,7 +129,7 @@ export default async function PricingSection({
         ) : null}
 
         {showTrustLine ? (
-          <p className="mx-auto mt-10 max-w-3xl text-center text-sm leading-relaxed text-brand-gray sm:mt-12 sm:text-[0.9375rem]">
+          <p className="type-small mx-auto mt-6 max-w-3xl text-center text-brand-gray">
             {trustLine}
           </p>
         ) : null}

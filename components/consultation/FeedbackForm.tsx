@@ -61,7 +61,7 @@ export default function FeedbackForm({ a, k }: { a: string; k: string }) {
   }
 
   return (
-    <div className="space-y-6 rounded-2xl bg-brand-cream-card p-5 sm:p-6">
+    <div className="space-y-6 rounded-2xl bg-brand-cream-card p-6 sm:p-6">
       <Scale value={rating} onChange={setRating} label="Overall, how was your consultation? (1 is poor, 5 is excellent)" />
       <Scale value={feltHeard} onChange={setFeltHeard} label="Did you feel listened to? (optional)" />
       <fieldset>
@@ -80,7 +80,7 @@ export default function FeedbackForm({ a, k }: { a: string; k: string }) {
         <textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={4} maxLength={1500} className={formInputClassName} />
       </label>
       {comment.trim() ? (
-        <label className="flex min-h-12 items-start gap-3 text-sm leading-relaxed text-brand-ink">
+        <label className="flex min-h-12 items-start gap-4 text-sm leading-relaxed text-brand-ink">
           <input type="checkbox" checked={publishable} onChange={(e) => setPublishable(e.target.checked)} className="mt-1 h-5 w-5 shrink-0" />
           <span>You may quote my comment on the GlamRepairs website, with my first name only.</span>
         </label>

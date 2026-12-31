@@ -17,15 +17,16 @@ export default function OnboardingNav({
   backLabel = "← Back",
   isNextDisabled = false,
 }: OnboardingNavProps) {
-  const nextClasses =
-    "cursor-pointer text-sm font-medium text-brand-primary transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40";
+  // HANDOVER-89: Next is the screen's one primary button; Back is a plain
+  // 48px link beside it.
+  const nextClasses = "btn-primary aria-disabled:pointer-events-none aria-disabled:opacity-60";
 
   return (
     <div className="flex items-center justify-between gap-4">
       {backHref ? (
         <Link
           href={backHref}
-          className="cursor-pointer text-sm font-medium text-brand-gray transition-opacity hover:opacity-80"
+          className="inline-flex min-h-12 cursor-pointer items-center text-sm font-medium text-brand-gray transition-opacity hover:opacity-80"
         >
           {backLabel}
         </Link>

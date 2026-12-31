@@ -121,7 +121,7 @@ export default async function AuthorPage({
 
       <Breadcrumbs trail={trail} className="mb-10" />
 
-      <header className="flex flex-col gap-5 sm:flex-row sm:items-center">
+      <header className="flex flex-col gap-6 sm:flex-row sm:items-center">
         {author.photo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -136,11 +136,11 @@ export default async function AuthorPage({
           <h1 className="font-[family-name:var(--font-playfair)] text-4xl">
             {author.name}
           </h1>
-          <p className="mt-1 text-black/70">{author.title}</p>
+          <p className="mt-1 text-brand-gray">{author.title}</p>
         </div>
       </header>
 
-      <section className="mt-10 space-y-4 text-lg leading-relaxed text-black/80">
+      <section className="mt-10 space-y-4 text-lg leading-relaxed text-brand-ink">
         <p>{author.bio}</p>
         {/*
           HOTFIX-30 §1.2 — the long form, on one of the two pages with room.
@@ -155,12 +155,12 @@ export default async function AuthorPage({
         ) : null}
       </section>
 
-      <section className="mt-10 rounded-2xl bg-black/[0.03] px-6 py-5">
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-black/45">
+      <section className="glass-flat mt-10 rounded-3xl p-6">
+        <h2 className="mb-4 type-eyebrow text-brand-gray">
           Credentials
         </h2>
         <CredentialsBlock slug={author.slug} showProfileLink={false} />
-        <p className="mt-3">
+        <p className="mt-4">
           <Link
             href="/credentials"
             className="text-xs font-medium underline underline-offset-2"
@@ -176,10 +176,10 @@ export default async function AuthorPage({
               LinkedIn link, which verifies who someone is, not what they
               hold. /credentials is where credentials are verified, and it is
               linked from the block directly above this. */}
-          <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-black/45">
+          <h2 className="type-eyebrow text-brand-gray">
             Find {author.name.split(" ")[0]} elsewhere
           </h2>
-          <ul className="mt-3 space-y-1">
+          <ul className="mt-4 space-y-1">
             {author.profiles.map((p) => (
               <li key={p.url}>
                 <a
@@ -198,7 +198,7 @@ export default async function AuthorPage({
 
       {hers.length ? (
         <section className="mt-10">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-black/45">
+          <h2 className="type-eyebrow text-brand-gray">
             Written and reviewed by {author.name.split(" ")[0]}
           </h2>
           <ul className="mt-4 space-y-4">
@@ -207,7 +207,7 @@ export default async function AuthorPage({
                 <Link href={`/blog/${p.slug}`} className="font-medium underline-offset-2 hover:underline">
                   {p.title}
                 </Link>
-                <p className="mt-0.5 text-sm text-black/55">
+                <p className="mt-1 text-sm text-brand-gray">
                   {p.authorSlug === author.slug && p.reviewerSlug === author.slug
                     ? "Written and reviewed"
                     : p.authorSlug === author.slug
@@ -224,7 +224,7 @@ export default async function AuthorPage({
       ) : null}
 
       {author.canReview ? (
-        <p className="mt-10 rounded-xl bg-black/[0.035] px-5 py-4 text-sm text-black/70">
+        <p className="mt-10 glass-flat rounded-3xl px-6 py-4 text-sm text-brand-gray">
           {author.name.split(" ")[0]} reviews content on {SITE.name} for
           accuracy. Articles carrying her review badge have been checked against
           {/*
@@ -273,50 +273,50 @@ function PractitionerAuthor({ p }: { p: PublicPractitioner }) {
     <main className="mx-auto max-w-2xl px-6 py-16">
       <JsonLd data={graph(person, breadcrumbSchema(trail))} />
       <Breadcrumbs trail={trail} className="mb-10" />
-      <header className="flex flex-col gap-5 sm:flex-row sm:items-center">
+      <header className="flex flex-col gap-6 sm:flex-row sm:items-center">
         {p.photo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={p.photo} alt={p.name} width={112} height={140} className="h-36 w-28 rounded-2xl object-cover" />
         ) : null}
         <div>
           <h1 className="font-[family-name:var(--font-playfair)] text-4xl">{p.name}</h1>
-          <p className="mt-1 text-black/70">{p.title}</p>
-          <p className="mt-1 text-sm text-black/60">{p.credentials}</p>
+          <p className="mt-1 text-brand-gray">{p.title}</p>
+          <p className="mt-1 text-sm text-brand-gray">{p.credentials}</p>
           {p.yearsExperience || p.city ? (
-            <p className="mt-1 text-sm text-black/60">
+            <p className="mt-1 text-sm text-brand-gray">
               {[p.yearsExperience ? `${p.yearsExperience} years of practice` : null, p.city].filter(Boolean).join(" · ")}
             </p>
           ) : null}
         </div>
       </header>
       {p.specialisms.length || p.languages.length || p.nextAvailableAt ? (
-        <dl className="mt-8 grid gap-3 text-sm sm:grid-cols-3">
+        <dl className="mt-8 grid gap-4 text-sm sm:grid-cols-3">
           {p.specialisms.length ? (
             <div>
-              <dt className="text-black/50">Specialisms</dt>
-              <dd className="mt-1 text-black/80">{p.specialisms.join(", ")}</dd>
+              <dt className="text-brand-gray">Specialisms</dt>
+              <dd className="mt-1 text-brand-ink">{p.specialisms.join(", ")}</dd>
             </div>
           ) : null}
           {p.languages.length ? (
             <div>
-              <dt className="text-black/50">Languages</dt>
-              <dd className="mt-1 text-black/80">{p.languages.join(", ")}</dd>
+              <dt className="text-brand-gray">Languages</dt>
+              <dd className="mt-1 text-brand-ink">{p.languages.join(", ")}</dd>
             </div>
           ) : null}
           {p.nextAvailableAt ? (
             <div>
-              <dt className="text-black/50">Next available</dt>
-              <dd className="mt-1 text-black/80">{formatSlot(p.nextAvailableAt)}</dd>
+              <dt className="text-brand-gray">Next available</dt>
+              <dd className="mt-1 text-brand-ink">{formatSlot(p.nextAvailableAt)}</dd>
             </div>
           ) : null}
         </dl>
       ) : null}
       {p.bio ? (
-        <section className="mt-10 text-lg leading-relaxed text-black/80">
+        <section className="mt-10 text-lg leading-relaxed text-brand-ink">
           <p>{p.bio}</p>
         </section>
       ) : null}
-      {p.left ? <p className="mt-8 text-sm text-black/60">{p.name} no longer takes consultations with GlamRepairs.</p> : null}
+      {p.left ? <p className="mt-8 text-sm text-brand-gray">{p.name} no longer takes consultations with GlamRepairs.</p> : null}
     </main>
   );
 }

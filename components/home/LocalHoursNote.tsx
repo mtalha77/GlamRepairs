@@ -23,7 +23,7 @@ export default function LocalHoursNote({ opens, closes }: { opens: string; close
   };
   const fmt = new Intl.DateTimeFormat("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: zone });
   return (
-    <p className="mt-0.5 text-brand-gray">
+    <p className="mt-1 text-brand-gray">
       {fmt.format(at(opens))} to {fmt.format(at(closes))} your time
     </p>
   );

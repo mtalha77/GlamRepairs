@@ -1,5 +1,6 @@
 "use client";
 
+import Glass from "@/components/design/Glass";
 import { useState } from "react";
 
 import { useGlidePill } from "@/lib/motion/useGlidePill";
@@ -52,7 +53,7 @@ const ALL = "__all__";
 
 function Meta({ post }: { post: BlogIndexPost }) {
   return (
-    <p className="mt-3 text-sm text-black/50">
+    <p className="type-small mt-4 text-brand-gray">
       {post.authorName ? `${post.authorName} · ` : ""}
       {post.publishedLabel}
       {post.readingMinutes ? ` · ${post.readingMinutes} min read` : ""}
@@ -62,7 +63,7 @@ function Meta({ post }: { post: BlogIndexPost }) {
 
 function ClusterPill({ cluster }: { cluster: string }) {
   return (
-    <span className="inline-block rounded-full bg-[#f2ebf9] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#662d91]">
+    <span className="type-eyebrow inline-block rounded-full bg-brand-purple-soft px-4 py-1 text-brand-primary">
       {cluster}
     </span>
   );
@@ -90,7 +91,7 @@ export default function BlogIndex({ posts }: { posts: BlogIndexPost[] }) {
 
   if (posts.length === 0) {
     return (
-      <p className="mt-16 rounded-xl bg-black/[0.035] px-5 py-6 text-black/60">
+      <p className="glass-flat mt-16 rounded-3xl p-6 text-brand-gray">
         Nothing published yet. New articles appear here as they are reviewed.
       </p>
     );
@@ -105,10 +106,10 @@ export default function BlogIndex({ posts }: { posts: BlogIndexPost[] }) {
             type="button"
             onClick={() => setActive(ALL)}
             aria-pressed={active === ALL}
-            className={`squash relative z-[1] min-h-11 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] ${
+            className={`squash relative z-[1] min-h-12 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wide ${
               active === ALL
                 ? "bg-brand-primary text-white group-data-[pill=ready]/pill:bg-transparent"
-                : "bg-black/[0.04] text-black/60 hover:bg-black/[0.08]"
+                : "bg-black/[0.04] text-brand-gray hover:bg-black/[0.08]"
             }`}
           >
             All
@@ -119,10 +120,10 @@ export default function BlogIndex({ posts }: { posts: BlogIndexPost[] }) {
               type="button"
               onClick={() => setActive(cluster)}
               aria-pressed={active === cluster}
-              className={`squash relative z-[1] min-h-11 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] ${
+              className={`squash relative z-[1] min-h-12 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wide ${
                 active === cluster
                   ? "bg-brand-primary text-white group-data-[pill=ready]/pill:bg-transparent"
-                  : "bg-black/[0.04] text-black/60 hover:bg-black/[0.08]"
+                  : "bg-black/[0.04] text-brand-gray hover:bg-black/[0.08]"
               }`}
             >
               {cluster}
@@ -133,16 +134,16 @@ export default function BlogIndex({ posts }: { posts: BlogIndexPost[] }) {
 
       {featured ? (
         <AnimatedSlideIn direction="up" className="mt-8">
-          <article className="rounded-3xl border border-black/10 bg-white p-6 shadow-sm transition-shadow hover:shadow-md sm:p-8">
+          <Glass as="article" level={2} className="p-6 sm:p-8">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-block rounded-full bg-[#662d91] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#fff3da]">
+              <span className="type-eyebrow inline-block rounded-full bg-brand-primary px-4 py-1 text-white">
                 Latest
               </span>
               {featured.cluster ? (
                 <ClusterPill cluster={featured.cluster} />
               ) : null}
             </div>
-            <h2 className="mt-4 font-[family-name:var(--font-playfair)] text-3xl leading-tight sm:text-4xl">
+            <h2 className="type-heading mt-4 text-brand-ink">
               <Link
                 href={`/blog/${featured.slug}`}
                 className="underline-offset-4 hover:underline"
@@ -151,17 +152,17 @@ export default function BlogIndex({ posts }: { posts: BlogIndexPost[] }) {
               </Link>
             </h2>
             {featured.excerpt ? (
-              <p className="mt-3 text-lg leading-relaxed text-black/70">
+              <p className="type-lead mt-4 text-brand-gray">
                 {featured.excerpt}
               </p>
             ) : null}
             <Meta post={featured} />
-          </article>
+          </Glass>
         </AnimatedSlideIn>
       ) : null}
 
       {rest.length > 0 ? (
-        <ul ref={gridRef} className="mt-6 grid gap-5 sm:grid-cols-2">
+        <ul ref={gridRef} className="mt-6 grid gap-6 sm:grid-cols-2">
           {rest.map((post, index) => (
             <li key={post.id} className="h-full">
               <AnimatedSlideIn
@@ -171,9 +172,9 @@ export default function BlogIndex({ posts }: { posts: BlogIndexPost[] }) {
                 delay={Math.floor(index / 2) * 70}
                 className="h-full"
               >
-                <article className="flex h-full flex-col rounded-2xl border border-black/10 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+                <article className="glass-flat flex h-full flex-col rounded-3xl p-6">
                   {post.cluster ? <ClusterPill cluster={post.cluster} /> : null}
-                  <h2 className="mt-3 text-xl font-semibold leading-snug">
+                  <h2 className="type-card-title mt-4">
                     <Link
                       href={`/blog/${post.slug}`}
                       className="underline-offset-4 hover:underline"
@@ -182,7 +183,7 @@ export default function BlogIndex({ posts }: { posts: BlogIndexPost[] }) {
                     </Link>
                   </h2>
                   {post.excerpt ? (
-                    <p className="mt-2 leading-relaxed text-black/70">
+                    <p className="type-body mt-2 text-brand-gray">
                       {post.excerpt}
                     </p>
                   ) : null}
@@ -197,7 +198,7 @@ export default function BlogIndex({ posts }: { posts: BlogIndexPost[] }) {
       ) : null}
 
       {filtered.length === 0 ? (
-        <p className="mt-8 rounded-xl bg-black/[0.035] px-5 py-6 text-black/60">
+        <p className="glass-flat mt-8 rounded-3xl p-6 text-brand-gray">
           Nothing in this topic yet.
         </p>
       ) : null}

@@ -111,7 +111,7 @@ export default async function PressPage() {
           <div>
             <h2 className={H2}>{name}</h2>
             <p className={`mt-1 ${P}`}>{title}</p>
-            <p className="mt-3 text-sm">
+            <p className="mt-4 text-sm">
               <a href={photo} download className="font-medium text-brand-primary underline underline-offset-2">
                 Download photo
               </a>
@@ -125,12 +125,12 @@ export default async function PressPage() {
 
         <section>
           <h2 className={H2}>Short bio</h2>
-          <p className={`mt-3 ${P}`}>{shortBio}</p>
+          <p className={`mt-4 ${P}`}>{shortBio}</p>
         </section>
 
         <section>
           <h2 className={H2}>Long bio</h2>
-          <div className="mt-3 space-y-3">
+          <div className="mt-4 space-y-4">
             {longBio.map((para) => (
               <p key={para.slice(0, 32)} className={P}>
                 {para}
@@ -141,21 +141,21 @@ export default async function PressPage() {
 
         <section>
           <h2 className={H2}>Credentials</h2>
-          <p className={`mt-3 ${P}`}>
+          <p className={`mt-4 ${P}`}>
             Each reference can be checked with the issuing body. How to verify each one is on{" "}
             <Link href="/credentials" className="underline underline-offset-2">
               our credentials page
             </Link>
             .
           </p>
-          <div className="mt-4 rounded-2xl border border-brand-border-light/60 bg-white px-5 py-4">
+          <div className="glass-flat mt-4 rounded-3xl px-6 py-4">
             <CredentialsBlock slug={SLUG} />
           </div>
         </section>
 
         <section>
           <h2 className={H2}>Topics</h2>
-          <ul className={`mt-3 list-disc space-y-1.5 pl-5 ${P}`}>
+          <ul className={`mt-4 list-disc space-y-2 pl-6 ${P}`}>
             {TOPICS.map((t) => (
               <li key={t.href}>
                 <Link href={t.href} className="underline underline-offset-2">
@@ -164,7 +164,7 @@ export default async function PressPage() {
               </li>
             ))}
           </ul>
-          <p className={`mt-3 ${P}`}>
+          <p className={`mt-4 ${P}`}>
             Season-by-season air quality figures for Pakistani cities, from our own hourly record, are on the{" "}
             <Link href="/air-quality" className="underline underline-offset-2">
               air quality pages
@@ -175,7 +175,7 @@ export default async function PressPage() {
 
         <section>
           <h2 className={H2}>Contact</h2>
-          <p className={`mt-3 ${P}`}>
+          <p className={`mt-4 ${P}`}>
             Email{" "}
             <a href={mail} className="font-medium text-brand-primary underline underline-offset-2">
               {BUSINESS.email}

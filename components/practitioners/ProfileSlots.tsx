@@ -25,11 +25,11 @@ export default function ProfileSlots({ slots }: { slots: string[] }) {
     return d <= 0 ? "Today" : d === 1 ? "Tomorrow" : d < 7 ? weekday.format(new Date(iso)) : date.format(new Date(iso));
   };
   return (
-    <div className="mt-[18px]">
-      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-gray/70">Next open times, your time</p>
-      <ul className="mt-2.5 flex flex-wrap gap-[7px]">
+    <div className="mt-4">
+      <p className="text-xs font-bold uppercase tracking-[0.1em] text-brand-gray/70">Next open times, your time</p>
+      <ul className="mt-2 flex flex-wrap gap-2">
         {slots.map((iso) => (
-          <li key={iso} className="rounded-[9px] border border-brand-lavender/70 bg-white px-3 py-2 text-[12.5px] text-brand-ink">
+          <li key={iso} className="rounded-lg border border-brand-lavender/70 bg-white px-4 py-2 text-xs text-brand-ink">
             {day(iso)} {time.format(new Date(iso))}
           </li>
         ))}

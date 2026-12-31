@@ -50,8 +50,8 @@ export default function AuthorByline({
     Boolean(dateModified) &&
     new Date(dateModified!).getTime() - new Date(reviewedAt ?? datePublished).getTime() > DAY;
   return (
-    <div className="flex flex-col gap-3 border-y border-black/10 py-5 text-sm">
-      <div className="flex items-center gap-3">
+    <div className="flex flex-col gap-4 border-y border-black/10 py-6 text-sm">
+      <div className="flex items-center gap-4">
         {author.photo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -59,7 +59,7 @@ export default function AuthorByline({
             alt=""
             width={44}
             height={44}
-            className="h-11 w-11 rounded-full object-cover"
+            className="h-12 w-11 rounded-full object-cover"
           />
         ) : null}
         <div className="leading-snug">
@@ -69,7 +69,7 @@ export default function AuthorByline({
             every published post after each deploy.
           */}
           <p>
-            <span className="text-black/55">Written by </span>
+            <span className="text-brand-gray">Written by </span>
             <Link
               href={`/authors/${author.slug}`}
               data-byline-author
@@ -77,16 +77,16 @@ export default function AuthorByline({
             >
               {author.name}
             </Link>
-            <span className="text-black/55">, {author.title}</span>
+            <span className="text-brand-gray">, {author.title}</span>
           </p>
-          <p className="mt-0.5 text-black/55">
+          <p className="mt-1 text-brand-gray">
             {reviewer && reviewedAt ? (
               <>
                 Reviewed by{" "}
                 <Link
                   href={`/authors/${reviewer.slug}`}
                   data-byline-reviewer
-                  className="font-medium text-black/75 underline underline-offset-2"
+                  className="font-medium text-brand-ink underline underline-offset-2"
                 >
                   {reviewer.name}
                 </Link>{" "}
@@ -111,13 +111,13 @@ export default function AuthorByline({
       <p className="text-xs">
         <Link
           href={`/authors/${author.slug}`}
-          className="font-medium underline underline-offset-2 text-black/55"
+          className="font-medium underline underline-offset-2 text-brand-gray"
         >
           View full profile
         </Link>
       </p>
 
-      <p className="text-xs text-black/45">
+      <p className="text-xs text-brand-gray">
         This article is general information, not a diagnosis or a substitute for
         individual medical advice. If a skin concern is painful, spreading,
         changing shape or not responding to care, see a doctor.

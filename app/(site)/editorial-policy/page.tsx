@@ -109,7 +109,7 @@ export default function EditorialPolicyPage() {
       <h1 className="font-[family-name:var(--font-playfair)] text-4xl">
         Editorial policy
       </h1>
-      <p className="mt-4 text-lg text-black/65">
+      <p className="mt-4 text-lg text-brand-gray">
         How we research, write, review and update what you read here, and who
         is accountable for it.
       </p>
@@ -119,7 +119,7 @@ export default function EditorialPolicyPage() {
           <section key={s.h}>
             <h2 className="text-xl font-semibold">{s.h}</h2>
             {s.p.map((para) => (
-              <p key={para} className="mt-3 leading-relaxed text-black/75">
+              <p key={para} className="mt-4 leading-relaxed text-brand-ink">
                 {para}
               </p>
             ))}
@@ -135,7 +135,7 @@ export default function EditorialPolicyPage() {
 
       {reviewers.length ? (
         <section className="mt-12 border-t border-black/10 pt-8">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-black/45">
+          <h2 className="type-eyebrow text-brand-gray">
             Who reviews our content
           </h2>
           <ul className="mt-4 space-y-2">
@@ -156,7 +156,7 @@ export default function EditorialPolicyPage() {
                   separator has to match, or the site punctuates the same
                   fact two ways depending on which page you land on.
                 */}
-                <span className="text-black/60">
+                <span className="text-brand-gray">
                   {", "}
                   {r.title}, {r.credentials}
                 </span>

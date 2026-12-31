@@ -136,9 +136,10 @@ export default function OnboardingShell({
       {funnelFlow && typeof guardStep === "number" && guardStep >= 1 ? (
         <FunnelStepGuard flow={funnelFlow} step={guardStep} />
       ) : null}
-      <div className="onboarding-card w-full max-w-[28rem] rounded-[2rem] border border-brand-lavender/60 bg-gradient-to-b from-brand-purple-soft/80 via-white to-brand-lavender/20 px-7 pb-9 pt-8 shadow-sm sm:max-w-[32rem] sm:px-9 sm:pb-10 sm:pt-9">
+      {/* HANDOVER-89: the card treatment, without blur (it animates in). */}
+      <div className="glass-flat onboarding-card w-full max-w-md rounded-4xl px-6 pb-8 pt-8 sm:max-w-lg sm:px-8 sm:pb-10">
         {showProgressBar && (
-          <div className="mb-7 sm:mb-8">
+          <div className="mb-8">
             <OnboardingProgress
               currentStep={displayCurrentStep as number}
               totalSteps={displayTotalSteps}
@@ -155,7 +156,7 @@ export default function OnboardingShell({
         </div>
 
         {showFooter && (
-          <div className="relative z-0 mt-8 sm:mt-9">
+          <div className="relative z-0 mt-8">
             {footer ??
               (backHref ? (
                 <OnboardingNav

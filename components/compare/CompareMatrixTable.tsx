@@ -36,7 +36,7 @@ function Cell({
       {sourceIndex !== null ? (
         <a
           href={`#source-${sourceIndex}`}
-          className="ml-0.5 align-super text-[0.65em] text-brand-primary underline"
+          className="ml-1 align-super text-[0.65em] text-brand-primary underline"
           aria-label={`Source ${sourceIndex}`}
         >
           {sourceIndex}
@@ -64,21 +64,21 @@ export default function CompareMatrixTable({
           </caption>
           <thead>
             <tr className="border-b border-black/10 bg-black/[0.03]">
-              <th scope="col" className="w-48 px-4 py-3 align-bottom font-semibold text-brand-ink">
+              <th scope="col" className="w-48 px-4 py-4 align-bottom font-semibold text-brand-ink">
                 <span className="sr-only">Attribute</span>
               </th>
               {matrix.columns.map((column) => (
                 <th
                   key={column.id}
                   scope="col"
-                  className={`px-4 py-3 align-bottom font-semibold ${
+                  className={`px-4 py-4 align-bottom font-semibold ${
                     column.ours
                       ? "bg-brand-lavender/30 text-brand-primary"
                       : "text-brand-ink"
                   }`}
                 >
                   {column.label}
-                  <span className="mt-0.5 block text-xs font-normal text-brand-gray">
+                  <span className="mt-1 block text-xs font-normal text-brand-gray">
                     {column.sublabel}
                   </span>
                 </th>
@@ -90,7 +90,7 @@ export default function CompareMatrixTable({
               <tr key={row.id} className="border-b border-black/[0.07] last:border-0">
                 <th
                   scope="row"
-                  className="px-4 py-3.5 align-top font-medium text-brand-ink"
+                  className="px-4 py-4 align-top font-medium text-brand-ink"
                 >
                   {row.label}
                   {row.note ? (
@@ -102,7 +102,7 @@ export default function CompareMatrixTable({
                 {matrix.columns.map((column) => (
                   <td
                     key={column.id}
-                    className={`px-4 py-3.5 align-top leading-relaxed ${
+                    className={`px-4 py-4 align-top leading-relaxed ${
                       column.ours ? "bg-brand-lavender/15" : ""
                     }`}
                   >
@@ -123,9 +123,9 @@ export default function CompareMatrixTable({
         of the page. A reader checking a number should not have to go
         looking for where it came from.
       */}
-      <section className="mt-6 rounded-2xl bg-black/[0.03] px-5 py-5">
+      <section className="glass-flat mt-6 rounded-3xl p-6">
         <h3 className="text-sm font-semibold text-brand-ink">Where these numbers come from</h3>
-        <ol className="mt-3 space-y-3 text-sm leading-relaxed text-brand-gray">
+        <ol className="mt-4 space-y-4 text-sm leading-relaxed text-brand-gray">
           {matrix.usedSourceIds.map((id, index) => {
             const source = compareSource(id);
             return (

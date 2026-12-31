@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const card = "rounded-2xl border border-brand-lavender/70 bg-white p-5 text-sm leading-relaxed text-brand-ink sm:p-6";
+const card = "rounded-2xl border border-brand-lavender/70 bg-white p-6 text-sm leading-relaxed text-brand-ink sm:p-6";
 
 export default async function AssessmentPage({ searchParams }: { searchParams: Promise<{ a?: string; s?: string }> }) {
   const { a, s } = await searchParams;
@@ -27,9 +27,9 @@ export default async function AssessmentPage({ searchParams }: { searchParams: P
 
   return (
     <div className="min-h-dvh bg-white text-brand-ink">
-      <nav className="flex items-center justify-between border-b border-brand-lavender/60 px-4 py-3 sm:px-8">
+      <nav className="flex items-center justify-between border-b border-brand-lavender/60 px-4 py-4 sm:px-8">
         <Link href="/join" aria-label="GlamRepairs, for practitioners">
-          <Logo variant="color" className="block h-9" />
+          <Logo variant="color" className="block h-10" />
         </Link>
         <span className="text-xs text-brand-gray sm:text-sm">Practitioner assessment</span>
       </nav>
@@ -60,7 +60,7 @@ export default async function AssessmentPage({ searchParams }: { searchParams: P
             </p>
           ) : state.kind === "ready" ? (
             <div className={card}>
-              <ul className="list-disc space-y-1.5 pl-5">
+              <ul className="list-disc space-y-2 pl-6">
                 <li>
                   {ASSESSMENT_QUESTIONS} multiple choice questions about skin, safety and how we work.
                 </li>
@@ -69,8 +69,8 @@ export default async function AssessmentPage({ searchParams }: { searchParams: P
                 <li>Please stay on this page. Leaving the tab is recorded, and a person reads every result.</li>
                 <li>You can start once from this link, so begin when you have the time free.</li>
               </ul>
-              {state.attemptNo > 1 ? <p className="mt-3 text-brand-gray">This is your second and final attempt.</p> : null}
-              <div className="mt-5">
+              {state.attemptNo > 1 ? <p className="mt-4 text-brand-gray">This is your second and final attempt.</p> : null}
+              <div className="mt-6">
                 <StartAssessmentButton a={a!} s={s!} />
               </div>
             </div>

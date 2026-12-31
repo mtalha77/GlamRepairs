@@ -18,9 +18,9 @@ import type { CandidateQuestion } from "@/lib/practitioners/assessment";
  */
 
 const primary =
-  "inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-primary px-6 text-sm font-semibold text-white disabled:opacity-50";
+  "inline-flex min-h-12 items-center justify-center rounded-2xl bg-brand-primary px-6 text-sm font-semibold text-white disabled:opacity-50";
 const ghost =
-  "inline-flex min-h-12 items-center justify-center rounded-xl border border-brand-border-light px-5 text-sm text-brand-ink hover:border-brand-primary disabled:opacity-50";
+  "inline-flex min-h-12 items-center justify-center rounded-2xl border border-brand-border-light px-6 text-sm text-brand-ink hover:border-brand-primary disabled:opacity-50";
 
 export function StartAssessmentButton({ a, s }: { a: string; s: string }) {
   const router = useRouter();
@@ -159,16 +159,16 @@ export default function AssessmentRunner({
         </span>
       </div>
 
-      <fieldset className="rounded-2xl border border-brand-lavender/70 bg-white p-5 sm:p-6">
+      <fieldset className="rounded-2xl border border-brand-lavender/70 bg-white p-6 sm:p-6">
         <legend className="sr-only">Question {index + 1}</legend>
-        <p className="whitespace-pre-line text-[15px] leading-relaxed text-brand-ink">{q.prompt}</p>
+        <p className="whitespace-pre-line text-sm leading-relaxed text-brand-ink">{q.prompt}</p>
         <div className="mt-4 space-y-2">
           {q.options.map((o) => {
             const checked = answers[q.id] === o.key;
             return (
               <label
                 key={o.key}
-                className={`flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm leading-relaxed ${
+                className={`flex min-h-12 cursor-pointer items-start gap-4 rounded-2xl border px-4 py-4 text-sm leading-relaxed ${
                   checked ? "border-brand-primary bg-brand-purple-soft" : "border-brand-border-light hover:border-brand-primary"
                 }`}
               >
@@ -188,7 +188,7 @@ export default function AssessmentRunner({
       </fieldset>
 
       {error ? (
-        <p role="alert" className="rounded-xl bg-brand-error/10 px-4 py-2.5 text-sm text-brand-error-strong">
+        <p role="alert" className="rounded-2xl bg-brand-error/10 px-4 py-2 text-sm text-brand-error-strong">
           {error}
         </p>
       ) : null}

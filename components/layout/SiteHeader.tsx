@@ -21,8 +21,8 @@ import Navbar from "@/components/home/Navbar";
  * active-link state — this adds no new client boundary.
  *
  * ── The spacer ───────────────────────────────────────────────────────────
- * `h-[4.5rem] md:h-20 xl:h-24` is not a guess: it mirrors the nav's own
- * height classes exactly. If the nav's height changes, both have to change.
+ * `h-20 md:h-24` clears the floating bar (HANDOVER-89): the bar ends at
+ * 72px on a phone and 80px from md. If the bar changes, this changes.
  * This is the pattern /pricing was already using inline before this layout
  * existed; it has just moved here so the other eleven routes get it too.
  */
@@ -48,10 +48,13 @@ export default function SiteHeader() {
     return <Navbar />;
   }
 
+  // HANDOVER-89: the nav is a fixed floating bar (8px + 64px on a phone,
+  // 16px + 64px from md). The spacer clears it with one grid step to spare,
+  // and has no fill, so the ambient light shows through.
   return (
-    <div className="relative z-30 bg-white">
-      <Navbar theme="light" />
-      <div className="h-[4.5rem] md:h-20 xl:h-24" aria-hidden />
-    </div>
+    <>
+      <Navbar />
+      <div className="h-20 md:h-24" aria-hidden />
+    </>
   );
 }

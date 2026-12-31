@@ -10,10 +10,10 @@ export default function OwnershipBlock({ className = "" }: { className?: string 
   return (
     <section
       aria-label="Business owner and address"
-      className={`rounded-xl border border-brand-primary/15 px-5 py-4 text-sm leading-relaxed text-brand-ink ${className}`}
+      className={`rounded-2xl border border-brand-primary/15 px-6 py-4 text-sm leading-relaxed text-brand-ink ${className}`}
     >
       <p className="font-semibold">{BUSINESS.ownershipSentence}</p>
-      <address className="mt-3 not-italic">
+      <address className="mt-4 not-italic">
         <span className="block font-semibold">{BUSINESS.tradingName}</span>
         <span className="block">Owned and operated by {BUSINESS.owner}</span>
         <span className="block">{BUSINESS.addressLine}</span>

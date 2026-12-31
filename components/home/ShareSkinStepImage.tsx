@@ -38,7 +38,7 @@ type ShareSkinStepImageProps = {
 
 export default function ShareSkinStepImage({ alt }: ShareSkinStepImageProps) {
   return (
-    <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-brand-light/30 sm:aspect-[433/415] sm:rounded-[25px]">
+    <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-brand-light/30 sm:aspect-[433/415] sm:rounded-3xl">
       <Image
         src="/images,svgs/woman-hand-.webp"
         alt={alt}

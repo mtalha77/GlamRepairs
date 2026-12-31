@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import AnimatedSlideIn from "@/components/home/AnimatedSlideIn";
-import SkinAssessmentCta from "@/components/home/SkinAssessmentCta";
+import Link from "next/link";
+import { BOOKING_START_HREF } from "@/components/booking/bookingConfig";
+import SectionHeading, { Em } from "@/components/design/SectionHeading";
 import TrustPrivacyCard from "@/components/home/TrustPrivacyCard";
 
 const cardTopOffsets = ["lg:-mt-20", "lg:-mt-12", "lg:-mt-4"] as const;
@@ -45,76 +47,52 @@ const privacyCards = [
 
 export default function TrustPrivacySection() {
   return (
-    <section className="relative overflow-hidden bg-white px-4 sm:px-6 lg:px-12">
-      <div className="relative -mx-4 aspect-[4/3] min-h-[16rem] w-auto sm:-mx-6 sm:aspect-[1440/668] sm:min-h-[26rem] lg:-mx-12 lg:min-h-[32rem]">
-        <Image
-          src="/images,svgs/privacy_bubbles_bg.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className="-scale-x-100 object-cover object-center"
-          priority={false}
-        />
-
-        <div className="absolute inset-0 px-4 sm:px-6 lg:px-12">
-          <div className="mx-auto flex h-full max-w-7xl items-start pt-6 sm:pt-10 lg:pt-12">
-            <AnimatedSlideIn
-              direction="left"
-              className="max-w-full md:mx-auto md:max-w-[34rem] lg:-ml-5 lg:mx-0 lg:max-w-none"
-            >
-              <header>
-                <h2 className="flex flex-wrap items-baseline gap-x-2 leading-none text-[#fdf6e4] text-[1.875rem] sm:text-[3rem] lg:text-[3.875rem]">
-                  <span className="font-sans font-normal tracking-[-0.02em]">
-                    Trust
+    <section className="section-y relative">
+      <div className="content-wrap">
+        {/* The photograph is the large panel; the cards (level 2 glass) rise
+            out of it. Heading in ink: the old cream-on-photo was below 3:1. */}
+        <div className="relative aspect-[4/3] min-h-64 overflow-hidden rounded-4xl sm:aspect-[1440/668] sm:min-h-104">
+          <Image
+            src="/images,svgs/privacy_bubbles_bg.webp"
+            alt=""
+            fill
+            sizes="(max-width: 1168px) 100vw, 1120px"
+            className="-scale-x-100 object-cover object-center"
+            priority={false}
+          />
+          <div className="absolute inset-0 p-6 sm:p-8 lg:p-12">
+            <AnimatedSlideIn direction="left">
+              <SectionHeading
+                title={
+                  <>
+                    Trust <Em>and privacy</Em>
+                  </>
+                }
+                lead={
+                  <span className="hidden text-brand-ink sm:inline">
+                    Your privacy is non-negotiable. You&apos;re sharing photos of your skin. We take that seriously.
                   </span>
-                  <span className="font-serif italic">and Privacy</span>
-                </h2>
-                <p className="mt-2 hidden font-sans font-medium text-brand-ink sm:mt-4 sm:block sm:text-lg lg:text-[1.25rem]">
-                  Your privacy is non-negotiable.
-                </p>
-                <p className="mt-2 hidden font-sans font-normal leading-normal text-brand-ink sm:mt-3 sm:block sm:text-base lg:text-[1.25rem]">
-                  You&apos;re sharing photos of your skin. We take that
-                  seriously.
-                </p>
-              </header>
+                }
+              />
             </AnimatedSlideIn>
           </div>
         </div>
-      </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl">
-        <div className="-mt-16 grid grid-cols-1 place-items-center gap-10 sm:-mt-32 sm:gap-12 md:grid-cols-2 md:gap-x-6 md:gap-y-16 lg:-ml-10 lg:-mt-40 lg:flex lg:flex-row lg:items-start lg:gap-0">
+        <div className="relative z-10 -mt-16 grid grid-cols-1 gap-16 px-0 sm:-mt-32 md:grid-cols-3 md:gap-6 lg:px-8">
           {privacyCards.map((card, index) => (
-            <AnimatedSlideIn
-              key={card.title}
-              direction="up"
-              delay={index * 70}
-              className={`w-full shrink-0 sm:w-[20rem] lg:w-auto ${
-                index === 2 ? "md:col-span-2 md:justify-self-center" : ""
-              } ${cardTopOffsets[index]}`}
-            >
+            <AnimatedSlideIn key={card.title} direction="up" delay={index * 70} className={cardTopOffsets[index]}>
               <TrustPrivacyCard {...card} />
             </AnimatedSlideIn>
           ))}
         </div>
-      </div>
 
-      <div className="relative -mx-4 mt-8 bg-white pb-12 pt-16 sm:-mx-6 sm:mt-12 sm:pb-20 sm:pt-28 lg:-mx-12 lg:pb-24 lg:pt-32">
-        <AnimatedSlideIn
-          direction="up"
-          className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-12"
-        >
-          <h3 className="text-brand-primary text-2xl leading-snug sm:text-4xl lg:text-[3.25rem] lg:leading-[1.25]">
-            <span className="font-sans italic tracking-[-0.015em]">
-              The consultation you&apos;ve been putting off
-            </span>{" "}
-            <span className="font-serif italic">- done in 24 hours.</span>
+        <AnimatedSlideIn direction="up" className="mx-auto mt-24 max-w-3xl text-center sm:mt-32">
+          <h3 className="type-heading text-brand-ink">
+            The consultation you&apos;ve been putting off, <Em>done in 24 hours.</Em>
           </h3>
-          <SkinAssessmentCta
-            label="GET MY SKIN GUIDANCE"
-            size="lg"
-            className="mt-8 sm:mt-10"
-          />
+          <Link href={BOOKING_START_HREF} className="btn-primary mt-8">
+            Get my skin guidance
+          </Link>
         </AnimatedSlideIn>
       </div>
     </section>

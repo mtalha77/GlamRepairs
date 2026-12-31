@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Glass from "@/components/design/Glass";
 import OfferCountdown from "@/components/pricing/OfferCountdown";
 
 import PlanFeatureList from "@/components/pricing/PlanFeatureList";
@@ -18,7 +19,7 @@ function CheckIcon() {
     <svg
       aria-hidden
       viewBox="0 0 16 12"
-      className="mt-1 h-3 w-3.5 shrink-0 text-brand-success sm:h-3.5 sm:w-4"
+      className="mt-1 size-4 shrink-0 text-brand-success-strong"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
@@ -71,92 +72,56 @@ export default function PricingCard({
   const ctaHref = getOnboardingStartHref(plan.planKey);
   const cta = isPaid ? "Get my skin assessment" : "Try it free";
 
+  /*
+   * HANDOVER-89: the price card is the floating glass layer (level 3), one
+   * surface, nothing stacked on it. The paid plan carries the purple ring
+   * and the screen's one primary button; the free plan gets the ghost.
+   */
   return (
-    <article
-      className={`flex h-full flex-col overflow-hidden rounded-[25px] bg-[#F6EDFF] ${
-        featured
-          ? "border-2 border-[#C38EBE] shadow-brand-lg"
-          : "border border-white"
-      }`}
+    <Glass
+      as="article"
+      level={3}
+      className={`flex h-full flex-col overflow-hidden ${featured ? "ring-2 ring-brand-primary" : ""}`}
     >
-      <div className="p-3 sm:p-3.5">
-        <div
-          className={`relative overflow-hidden rounded-[20px] bg-[#F6EDFF] px-5 py-5 sm:px-6 sm:py-6 ${
-            featured ? "border-2 border-[#A88EC3]" : ""
-          }`}
-        >
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(130% 95% at 50% -8%, #FFFFFF 0%, #EFE2FB 42%, #F6EDFF 100%)",
-            }}
-          />
-          <div className="relative z-10">
-            <div className="flex items-start justify-between gap-3">
-              <h3 className="rounded-full bg-[#F6EDFF] px-3.5 py-1 font-serif text-xs italic text-[#662D91] sm:px-4 sm:text-[13px]">
-                {plan.label}
-              </h3>
-              {featured ? (
-                <div className="inline-flex shrink-0 items-center gap-1.5">
-                  <Image
-                    src={crownIcon}
-                    alt=""
-                    width={23}
-                    height={20}
-                    className="h-4 w-auto sm:h-5"
-                    aria-hidden
-                  />
-                  <span className="rounded-full bg-[#f5d042] px-2.5 py-1 text-[10px] font-semibold text-brand-ink sm:px-3 sm:text-[11px]">
-                    Everything included
-                  </span>
-                </div>
-              ) : null}
+      <div className="p-6">
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="type-small rounded-full bg-brand-purple-soft px-4 font-serif italic text-brand-primary">
+            {plan.label}
+          </h3>
+          {featured ? (
+            <div className="inline-flex shrink-0 items-center gap-2">
+              <Image src={crownIcon} alt="" width={23} height={20} className="h-5 w-auto" aria-hidden />
+              <span className="rounded-full bg-brand-gold px-2 text-xs font-semibold leading-6 text-brand-ink">
+                Everything included
+              </span>
             </div>
-
-            {/* Formatted by Intl from minor units (lib/pricing/money.ts),
-                so the symbol sits where that currency puts it. No
-                "/monthly": these are one-time payments. */}
-            <p className="mt-4 font-serif not-italic leading-none tracking-[-2px] text-[#A88EC3] text-[2.5rem] sm:text-[3rem]">
-              {plan.price === 0 ? "Free" : formatPlanPrice(plan)}
-            </p>
-
-            {/*
-              HANDOVER-27 §1.3 — the end date, shown rather than left as a
-              silent flag. The date does the work; nothing more dramatic is
-              needed, and a countdown ticking down to a date the database can
-              move is worse than the date itself.
-
-              ⚠️ This is display only. Hiding the card when the offer closes
-              is NOT the gate — `?plan=free` has to be rejected at the funnel
-              entry too, or an old link walks straight past it.
-            */}
-            {plan.availableUntil && plan.currentlyOffered ? (
-              <p className="mt-2 font-sans text-xs font-medium text-[#8a6d1f] sm:text-[13px]">
-                <OfferCountdown until={plan.availableUntil} label={`Free until ${formatOfferEndDate(plan.availableUntil)}.`} />
-              </p>
-            ) : null}
-
-            {plan.tagline ? (
-              <p className="mt-4 font-serif italic leading-[1.3] tracking-[-0.44px] text-[#662D91] text-lg sm:text-[22px]">
-                {plan.tagline}
-              </p>
-            ) : null}
-          </div>
+          ) : null}
         </div>
+
+        {/* Formatted by Intl from minor units (lib/pricing/money.ts), so the
+            symbol sits where that currency puts it. One-time payments. */}
+        <p className="type-display mt-4 text-brand-ink">
+          {plan.price === 0 ? "Free" : formatPlanPrice(plan)}
+        </p>
+
+        {/* HANDOVER-27 §1.3 — the end date, display only. Hiding the card is
+            not the gate: ?plan=free is rejected at the funnel entry too. */}
+        {plan.availableUntil && plan.currentlyOffered ? (
+          <p className="type-small mt-2 font-medium text-brand-gold-ink">
+            <OfferCountdown until={plan.availableUntil} label={`Free until ${formatOfferEndDate(plan.availableUntil)}.`} />
+          </p>
+        ) : null}
+
+        {plan.tagline ? <p className="type-card-title mt-4">{plan.tagline}</p> : null}
       </div>
 
       <PlanFeatureList features={plan.features} icon={<CheckIcon />} />
 
-      <div className="px-5 pb-6 pt-3 sm:px-6 sm:pb-7 sm:pt-4">
-        <Link
-          href={ctaHref}
-          className="subscribe-fill-btn flex w-full cursor-pointer items-center justify-center rounded-full bg-[#A88EC3] py-3.5 font-sans text-sm font-medium uppercase tracking-[0.04em] text-white sm:text-[15px]"
-        >
+      <div className="p-6">
+        <Link href={ctaHref} className={`${isPaid ? "btn-primary" : "btn-ghost"} w-full`}>
           {cta}
         </Link>
       </div>
-    </article>
+    </Glass>
   );
 }

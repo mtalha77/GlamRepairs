@@ -72,6 +72,71 @@
     0 2px 4px rgba(102, 45, 145, 0.06),
     0 18px 40px -16px rgba(102, 45, 145, 0.26),
     0 52px 90px -40px rgba(102, 45, 145, 0.38);
+
+  /* ── HANDOVER-89 — design system: grid, glass, light ────────────────────
+     The full rules are in docs/design-system.md (CLAUDE.md Part 4). */
+
+  /* Channels of the brand purple, for tinted shadows and translucent fills:
+     rgb(var(--brand-primary-rgb) / 0.12). Same colour as --brand-primary. */
+  --brand-primary-rgb: 102 45 145;
+  /* The third ambient light. Warm, so the page is not all lavender. */
+  --brand-peach: #ffd9c4;
+  /* Dark gold for the free-offer date and the "Everything included" badge.
+     Passes 4.5:1 on white and on cream. */
+  --brand-gold: #f5d042;
+  --brand-gold-ink: #7a5f17;
+  --brand-gold-edge: #f0e4c8;
+  /* Text-safe green and red (4.5:1 on white) with their chip tints, for
+     the receipts and credential checks. --brand-success-strong is a fill
+     colour and fails as small text. */
+  --brand-success-ink: #2f7d52;
+  --brand-success-tint: #eaf5ee;
+  --brand-success-edge: #bcdcc8;
+  --brand-error-ink: #a33c2e;
+  --brand-error-tint: #fbeceb;
+  --brand-error-edge: #e2b9b9;
+
+  /* The 8 point grid. Every margin, padding, gap, height and radius on the
+     site comes from this list. 4px only inside a component, for an icon to
+     label gap or a border. */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
+  --space-16: 128px;
+
+  --content-width: 1120px;
+  --tap-min: 48px;
+
+  /* Layered glass. Three layers, each with one job:
+       1 surface   large background panels, spec strips
+       2 card      content cards, FAQ items, form steps
+       3 floating  nav, sticky Get Started, modals, price card
+     Fills stay at 52% white and above so text on glass keeps 4.5:1 against
+     the lightest thing that can show through. */
+  --glass-1: rgb(255 255 255 / 0.52);
+  --glass-2: rgb(255 255 255 / 0.68);
+  --glass-3: rgb(255 255 255 / 0.84);
+  --glass-edge: rgb(255 255 255 / 0.72);
+  --glass-highlight: rgb(255 255 255 / 0.9);
+  /* Under 860px layers 1 and 2 lose their blur and use this instead. */
+  --glass-mobile: rgb(255 255 255 / 0.8);
+  --glass-3-mobile: rgb(255 255 255 / 0.94);
+  --blur-1: 12px;
+  --blur-2: 20px;
+  --blur-3: 28px;
+  --radius-1: 16px;
+  --radius-2: 24px;
+  --radius-3: 32px;
+  /* Tinted with the brand purple at 8, 12 and 18 percent. Never black. */
+  --shadow-glass-1: 0 8px 24px -16px rgb(var(--brand-primary-rgb) / 0.08);
+  --shadow-glass-2: 0 16px 40px -24px rgb(var(--brand-primary-rgb) / 0.12);
+  --shadow-glass-3: 0 24px 64px -32px rgb(var(--brand-primary-rgb) / 0.18);
 }
 
 @theme inline {
@@ -104,6 +169,18 @@
   --color-brand-info: var(--brand-info);
   --color-brand-surface-muted: var(--brand-surface-muted);
   --color-brand-purple-tint: var(--brand-purple-tint);
+  --color-brand-peach: var(--brand-peach);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-ink: var(--brand-gold-ink);
+  --color-brand-gold-edge: var(--brand-gold-edge);
+  --color-brand-success-ink: var(--brand-success-ink);
+  --color-brand-success-tint: var(--brand-success-tint);
+  --color-brand-success-edge: var(--brand-success-edge);
+  --color-brand-error-ink: var(--brand-error-ink);
+  --color-brand-error-tint: var(--brand-error-tint);
+  --color-brand-error-edge: var(--brand-error-edge);
+  /* HANDOVER-89: max-w-content is the 1120px content width. */
+  --container-content: var(--content-width);
   /* ── HANDOVER-23 §1.3 ─────────────────────────────────────────────────
      Tailwind's own shadow scale is overridden here rather than the 62
      `shadow-sm` usages being rewritten one by one. Same geometry, purple
@@ -140,6 +217,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* HANDOVER-89: the floating nav is fixed, so an in-page anchor lands
+     below it instead of under it. */
+  scroll-padding-top: var(--space-12);
   /* Avoid horizontal jump when a scrollbar appears/disappears between routes. */
   scrollbar-gutter: stable;
 }
@@ -578,14 +658,13 @@ select:autofill {
     transition: none;
   }
 
-  .gr-btn,
-  .gr-card-lift,
   .gr-link-underline::after {
     transition: none;
   }
 
-  .gr-btn:hover,
-  .gr-card-lift:hover {
+  /* HANDOVER-89 buttons: colour still changes, nothing moves. */
+  .btn-primary,
+  .btn-primary:hover {
     transform: none;
   }
 
@@ -595,22 +674,6 @@ select:autofill {
 
   .notification-toast {
     transition: none;
-  }
-
-  /* The tab still appears and disappears — that is information, not
-     decoration — but it does so without travel, and the hover stops
-     resizing. */
-  .gr-sticky-tab,
-  .gr-sticky-tab__arrow {
-    transition: opacity 0.2s;
-  }
-
-  .gr-sticky-tab:hover {
-    padding-right: 13px;
-  }
-
-  .gr-sticky-tab:hover .gr-sticky-tab__arrow {
-    transform: none;
   }
 
   .map-dot {
@@ -724,108 +787,6 @@ select:autofill {
    timings stay in one place. All transform/opacity/colour only; all inside
    the 150–400ms band; all disabled under prefers-reduced-motion below. */
 
-/* Buttons: a 1px lift and a colour change. Short, because a button should
-   feel like it responded, not like it performed. */
-.gr-btn {
-  transition:
-    background-color 0.15s ease-out,
-    border-color 0.15s ease-out,
-    color 0.15s ease-out,
-    transform 0.15s ease-out;
-}
-
-.gr-btn:hover {
-  transform: translateY(-1px);
-}
-
-/* Cards: a longer, softer lift with the shadow deepening to match.
-
-   HANDOVER-23 §1.3/§2.4 — the shadow is now the layered brand shadow at
-   rest as well as on hover, and the border warms to lavender. Previously
-   the card had no resting shadow at all and gained a single-stop one on
-   hover, which is what made the lift read as the card switching on rather
-   than rising. */
-.gr-card-lift {
-  box-shadow: var(--shadow-brand-sm);
-  transition:
-    transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1),
-    border-color 0.3s cubic-bezier(0.2, 0.7, 0.3, 1),
-    box-shadow 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
-}
-
-.gr-card-lift:hover {
-  transform: translateY(-5px);
-  border-color: var(--brand-lavender);
-  box-shadow: var(--shadow-brand);
-}
-
-/* ── HANDOVER-23 §1.4 — section depth ─────────────────────────────────────
-   One soft radial behind the top of a section, over the cream ground. Costs
-   nothing (no image, no extra request) and stops a long page reading as a
-   stack of flat fills.
-
-   ⚠️ Deliberately NOT a global. §1.4 is explicit: "Not on every section, or
-   it stops reading as deliberate." Three places only — the reviews, the
-   comparison, and the FAQ. Each is a moment where the reader is weighing
-   something up, and the lift separates it from the section before it. */
-.gr-section-glow {
-  background:
-    radial-gradient(
-      880px 400px at 50% -10%,
-      var(--brand-purple-soft) 0%,
-      transparent 60%
-    ),
-    var(--brand-cream-light);
-}
-
-/* The same depth over a white ground, for sections that sit between two
-   white ones and would look like a colour change rather than a lift. */
-.gr-section-glow--white {
-  background:
-    radial-gradient(
-      880px 400px at 50% -10%,
-      var(--brand-purple-soft) 0%,
-      transparent 60%
-    ),
-    #ffffff;
-}
-
-/* ── HANDOVER-23 §1.5 — the eyebrow ───────────────────────────────────────
-   Small letterspaced uppercase label with a short rule either side. The
-   rules are pseudo-elements so the markup stays one element, and they are
-   fixed at 26px rather than flexing, because a rule that grows with the
-   label draws attention to the label's length instead of the label. */
-.gr-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--brand-accent);
-}
-
-.gr-eyebrow--center {
-  justify-content: center;
-}
-
-.gr-eyebrow::before,
-.gr-eyebrow::after {
-  content: "";
-  height: 1px;
-  width: 26px;
-  flex: none;
-  background: var(--brand-lavender);
-}
-
-/* Left-aligned variant: a rule trailing off to the right only. A leading
-   rule on a left-aligned label pushes the text off the column edge, which
-   breaks the alignment the rest of the section is built on. */
-.gr-eyebrow:not(.gr-eyebrow--center)::before {
-  display: none;
-}
-
 /* Links: an underline that grows from the left rather than fading in.
    scaleX on a pseudo-element, so no layout work and no reflow of the text. */
 .gr-link-underline {
@@ -938,51 +899,9 @@ select:autofill {
    The funnel's own directional step animation below already provides the
    effect §2.2 describes, within the flow where it matters most. */
 
-/* ── HANDOVER-23 §2.11 — the sticky Get Started tab (option A) ────────────
-   Flush to the edge with left-only rounding, so it reads as attached to the
-   page rather than floating near it. The inset highlight on the right edge
-   is what sells "attached": a flat fill against the viewport edge looks
-   like a button that has been cropped.
-
-   The hover widens the tab rather than darkening it. Darkening is the state
-   change every other button on the site uses, and reusing it here would
-   make a persistent element feel like it had been clicked. Widening is
-   padding, not width, so it is still only the box model on one axis and
-   never triggers layout on the page itself. */
-.gr-sticky-tab {
-  background: linear-gradient(
-    160deg,
-    #7a3aa8 0%,
-    var(--brand-primary) 55%,
-    var(--brand-primary-dark) 100%
-  );
-  box-shadow:
-    -6px 8px 24px -8px rgba(102, 45, 145, 0.55),
-    inset -1px 0 0 rgba(255, 255, 255, 0.14);
-  transition:
-    padding-right 0.26s cubic-bezier(0.2, 0.7, 0.3, 1),
-    box-shadow 0.26s cubic-bezier(0.2, 0.7, 0.3, 1),
-    filter 0.26s ease-out,
-    transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1),
-    opacity 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
-}
-
-.gr-sticky-tab:hover {
-  padding-right: 19px;
-  filter: brightness(1.06);
-  box-shadow:
-    -8px 10px 30px -8px rgba(102, 45, 145, 0.7),
-    inset -1px 0 0 rgba(255, 255, 255, 0.2);
-}
-
-.gr-sticky-tab__arrow {
-  transition: transform 0.26s cubic-bezier(0.2, 0.7, 0.3, 1);
-}
-
-.gr-sticky-tab:hover .gr-sticky-tab__arrow {
-  transform: translateX(3px);
-}
-
+/* ── The sticky Get Started tab ───────────────────────────────────────────
+   HANDOVER-89: a floating glass tab (glass-flat-3), styled in the component.
+   Only the vertical label needs CSS. */
 /* Vertical type needs more letterspacing than horizontal to stay legible —
    the glyphs stack, so the optical gap reads tighter at the same value. */
 .gr-sticky-tab__label {
@@ -1444,4 +1363,283 @@ select:autofill {
   .gr-search[data-filled] .gr-search__hint {
     opacity: 0;
   }
+}
+
+/* ══ HANDOVER-89 — layered glass, type scale, grid, buttons, ambient light ══
+   In @layer components so a utility on the element (rounded-*, a padding)
+   still wins. Rules and reasons: docs/design-system.md. */
+@layer components {
+  /* ── Glass ──────────────────────────────────────────────────────────────
+     A 1px edge and a 1px white highlight on the top edge are what make a
+     panel read as glass and not as a grey box. Use <Glass level={1|2|3}>
+     rather than these classes directly. Never glass on glass on glass: a
+     layer 2 card may sit on a layer 1 panel, nothing sits on layer 3. */
+  .glass-1,
+  .glass-2,
+  .glass-3 {
+    border: 1px solid var(--glass-edge);
+  }
+  .glass-1 {
+    background: var(--glass-1);
+    -webkit-backdrop-filter: blur(var(--blur-1)) saturate(140%);
+    backdrop-filter: blur(var(--blur-1)) saturate(140%);
+    box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-glass-1);
+  }
+  .glass-2 {
+    background: var(--glass-2);
+    -webkit-backdrop-filter: blur(var(--blur-2)) saturate(140%);
+    backdrop-filter: blur(var(--blur-2)) saturate(140%);
+    box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-glass-2);
+  }
+  .glass-3 {
+    background: var(--glass-3);
+    -webkit-backdrop-filter: blur(var(--blur-3)) saturate(150%);
+    backdrop-filter: blur(var(--blur-3)) saturate(150%);
+    box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-glass-3);
+  }
+
+  /* Mid-range Android is most of the audience and backdrop-filter is the
+     most expensive thing in CSS there. Under 860px only the nav keeps its
+     blur (glass-keep-blur); everything else becomes a near-opaque fill, so
+     a phone never has more than one blurred element on screen. */
+  @media (max-width: 859px) {
+    .glass-1,
+    .glass-2 {
+      background: var(--glass-mobile);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .glass-3:not(.glass-keep-blur) {
+      background: var(--glass-3-mobile);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  /* No backdrop-filter, or the visitor asked for less transparency: a solid
+     cream card, which is the old house surface and passes contrast on its
+     own. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-1,
+    .glass-2,
+    .glass-3 {
+      background: var(--brand-cream-card);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-1,
+    .glass-2,
+    .glass-3,
+    .glass-3.glass-keep-blur {
+      background: var(--brand-cream-card);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  /* The card look without the blur, for anything that animates, rotates or
+     repeats in a long list: no backdrop-filter there (HANDOVER-89 §5). */
+  .glass-flat {
+    border: 1px solid var(--glass-edge);
+    background: var(--glass-mobile);
+    box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-glass-2);
+  }
+  .glass-flat-3 {
+    border: 1px solid var(--glass-edge);
+    background: var(--glass-3-mobile);
+    box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-glass-3);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-flat,
+    .glass-flat-3 {
+      background: var(--brand-cream-card);
+    }
+  }
+
+  /* Long reading text never sits on glass: article bodies and the report. */
+  .surface-reading {
+    background: var(--brand-cream-card);
+  }
+
+  /* ── Type scale ─────────────────────────────────────────────────────────
+     One scale, line heights on the grid. One display per page (the H1).
+     Italic serif purple is for card titles and one phrase in a heading. */
+  .type-display {
+    font-family: var(--font-playfair), Georgia, serif;
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -0.01em;
+  }
+  .type-heading {
+    font-family: var(--font-playfair), Georgia, serif;
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.01em;
+  }
+  .type-card-title {
+    font-family: var(--font-playfair), Georgia, serif;
+    font-style: italic;
+    font-size: 24px;
+    line-height: 32px;
+    color: var(--brand-primary);
+  }
+  .type-lead {
+    font-size: 20px;
+    line-height: 32px;
+  }
+  .type-body {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .type-small {
+    font-size: 14px;
+    line-height: 24px;
+  }
+  .type-eyebrow {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  @media (min-width: 768px) {
+    .type-display {
+      font-size: 56px;
+      line-height: 64px;
+    }
+    .type-heading {
+      font-size: 40px;
+      line-height: 48px;
+    }
+  }
+
+  /* ── Grid ───────────────────────────────────────────────────────────────
+     Content is 1120px with 24px gutters (16px under 400px). Sections sit
+     80px apart on desktop, 64px on a phone. */
+  .content-wrap {
+    width: 100%;
+    max-width: calc(var(--content-width) + 2 * var(--space-3));
+    margin-inline: auto;
+    padding-inline: var(--space-3);
+  }
+  @media (max-width: 399px) {
+    .content-wrap {
+      padding-inline: var(--space-2);
+    }
+  }
+  .section-y {
+    padding-block: var(--space-8);
+  }
+  @media (min-width: 768px) {
+    .section-y {
+      padding-block: var(--space-10);
+    }
+  }
+
+  /* ── Buttons ────────────────────────────────────────────────────────────
+     One primary button per screen. A second call to action is the ghost.
+     48px minimum height, the tap target floor. */
+  .btn-primary,
+  .btn-ghost {
+    display: inline-flex;
+    min-height: var(--tap-min);
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    border-radius: 9999px;
+    padding-inline: var(--space-3);
+    font-size: 14px;
+    line-height: 24px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background-color 0.15s ease-out,
+      border-color 0.15s ease-out,
+      color 0.15s ease-out,
+      transform 0.15s ease-out;
+  }
+  .btn-primary {
+    background: var(--brand-primary);
+    color: white;
+    box-shadow: var(--shadow-glass-2);
+  }
+  .btn-primary:hover {
+    background: var(--brand-primary-dark);
+    transform: translateY(-1px);
+  }
+  .btn-ghost {
+    border: 1px solid rgb(var(--brand-primary-rgb) / 0.32);
+    background: transparent;
+    color: var(--brand-primary);
+  }
+  .btn-ghost:hover {
+    border-color: var(--brand-primary);
+    background: rgb(var(--brand-primary-rgb) / 0.06);
+  }
+  .btn-primary:disabled,
+  .btn-ghost:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+  }
+}
+
+/* ── Ambient light ────────────────────────────────────────────────────────
+   Three fixed circles behind all content. Radial gradients, not a blur
+   filter: the same soft circle at a fraction of the cost, and painted once.
+   Static. Mounted by <AmbientLight />; article pages get one light only. */
+.ambient-light {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ambient-light--article {
+  position: absolute;
+  bottom: auto;
+  height: 720px;
+}
+.ambient-light__orb {
+  position: absolute;
+  border-radius: 9999px;
+}
+.ambient-light__orb--lavender {
+  top: -16vmax;
+  left: -16vmax;
+  width: 64vmax;
+  height: 64vmax;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--brand-lavender) 80%, transparent) 0%,
+    transparent 70%
+  );
+}
+.ambient-light--article .ambient-light__orb--lavender {
+  left: 50%;
+  translate: -50% 0;
+}
+.ambient-light__orb--accent {
+  top: 24vh;
+  right: -24vmax;
+  width: 56vmax;
+  height: 56vmax;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--brand-accent) 32%, transparent) 0%,
+    transparent 70%
+  );
+}
+.ambient-light__orb--peach {
+  bottom: -24vmax;
+  left: 8vw;
+  width: 56vmax;
+  height: 56vmax;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--brand-peach) 64%, transparent) 0%,
+    transparent 70%
+  );
 }

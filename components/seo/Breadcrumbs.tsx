@@ -61,7 +61,7 @@ export type Crumb = {
  */
 export default function Breadcrumbs({
   trail,
-  className = "text-black/50",
+  className = "text-brand-gray",
 }: {
   /** Root first, current page last. Two or more entries. */
   trail: Crumb[];
@@ -69,7 +69,7 @@ export default function Breadcrumbs({
    * Replaces the default trail colour as well as adding spacing, so a page
    * on a different palette can pass its own. The base keeps only `text-sm`
    * for exactly this reason: if the default colour lived there, a caller
-   * passing `text-brand-gray` would be fighting `text-black/50` on
+   * passing `text-brand-gray` would be fighting `text-brand-gray` on
    * specificity rather than replacing it, and which one won would depend on
    * their order in the generated stylesheet — not on the order here.
    */
@@ -83,7 +83,7 @@ export default function Breadcrumbs({
         {trail.map((crumb, i) => (
           <li key={crumb.path} className="flex items-center gap-x-2">
             {i > 0 ? (
-              <span aria-hidden className="text-black/25">
+              <span aria-hidden className="text-brand-gray">
                 /
               </span>
             ) : null}
@@ -95,13 +95,13 @@ export default function Breadcrumbs({
                * and the title is about to be repeated in full as the h1
                * immediately below, so nothing is lost by truncating it.
                */
-              <span aria-current="page" className="line-clamp-1 text-black/70">
+              <span aria-current="page" className="line-clamp-1 text-brand-gray">
                 {crumb.name}
               </span>
             ) : (
               <Link
                 href={crumb.path}
-                className="inline-flex min-h-11 min-w-11 items-center rounded underline decoration-black/20 underline-offset-2 transition-colors hover:text-brand-primary hover:decoration-brand-primary/40"
+                className="inline-flex min-h-12 min-w-11 items-center rounded underline decoration-black/20 underline-offset-2 transition-colors hover:text-brand-primary hover:decoration-brand-primary/40"
               >
                 {crumb.name}
               </Link>

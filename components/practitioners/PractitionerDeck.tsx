@@ -156,16 +156,16 @@ export default function PractitionerDeck({
       </div>
 
       {n > 1 ? (
-        <div className="mt-7 flex items-center justify-center gap-2.5">
+        <div className="mt-8 flex items-center justify-center gap-2">
           <button
             type="button"
             onClick={prev}
             aria-label="Previous practitioner"
-            className="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-brand-lavender bg-white text-lg text-brand-primary transition hover:bg-brand-purple-soft"
+            className="flex h-10 w-[42px] items-center justify-center rounded-full border border-brand-lavender bg-white text-lg text-brand-primary transition hover:bg-brand-purple-soft"
           >
             ‹
           </button>
-          <div className="flex gap-[7px]">
+          <div className="flex gap-2">
             {practitioners.map((p, id) => (
               <button
                 key={p.slug}
@@ -181,7 +181,7 @@ export default function PractitionerDeck({
             type="button"
             onClick={next}
             aria-label="Next practitioner"
-            className="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-brand-lavender bg-white text-lg text-brand-primary transition hover:bg-brand-purple-soft"
+            className="flex h-10 w-[42px] items-center justify-center rounded-full border border-brand-lavender bg-white text-lg text-brand-primary transition hover:bg-brand-purple-soft"
           >
             ›
           </button>

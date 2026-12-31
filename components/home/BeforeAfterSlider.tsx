@@ -50,7 +50,7 @@ export default function BeforeAfterSlider({
   imagePosition = "bottom",
   priority = false,
   unoptimized = false,
-  roundedClassName = "rounded-[20px]",
+  roundedClassName = "rounded-3xl",
   handleClassName = "h-14 w-14",
 }: BeforeAfterSliderProps) {
   const imageClassName = `pointer-events-none absolute inset-0 h-full w-full select-none object-cover ${imagePositionClassName[imagePosition]}`;
@@ -187,11 +187,11 @@ export default function BeforeAfterSlider({
       </div>
 
       {showLabels && (
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] flex justify-between px-4 pt-4 sm:px-7 sm:pt-7">
-          <span className="font-serif text-lg font-bold leading-none tracking-[0.01em] text-white sm:text-[1.375rem]">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] flex justify-between px-4 pt-4 sm:px-8 sm:pt-8">
+          <span className="font-serif text-lg font-bold leading-none tracking-[0.01em] text-white sm:text-xl">
             {beforeLabel}
           </span>
-          <span className="font-serif text-lg font-bold leading-none tracking-[0.01em] text-white sm:text-[1.375rem]">
+          <span className="font-serif text-lg font-bold leading-none tracking-[0.01em] text-white sm:text-xl">
             {afterLabel}
           </span>
         </div>
