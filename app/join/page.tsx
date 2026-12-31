@@ -61,7 +61,7 @@ const STATEMENT = [
   { k: "Consultations completed", d: "15 minutes each", v: "14" },
   { k: "Client did not attend", d: "Paid in full, you held the time", v: "2" },
   { k: "Notes outstanding", d: "Each fee is released when its note is in", v: "0" },
-  { k: "Deductions", d: "No joining fee, no equipment charge", v: "None" },
+  { k: "Deductions", d: "No joining fee, no equipment charge", v: "None from us" },
 ];
 
 const NUMBERS = [
@@ -233,7 +233,7 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
                         {r.k}
                         {r.d ? <span className="mt-0.5 block text-[11.5px] text-brand-accent">{r.d}</span> : null}
                       </span>
-                      <b className="font-semibold text-brand-ink tabular-nums">{r.v}</b>
+                      <b className="shrink-0 whitespace-nowrap font-semibold text-brand-ink tabular-nums">{r.v}</b>
                     </div>
                   ))}
                   <div className="mt-2 flex items-baseline justify-between border-t-2 border-brand-ink pb-1 pt-4">
