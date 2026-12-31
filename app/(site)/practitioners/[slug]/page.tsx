@@ -142,7 +142,7 @@ export default async function PractitionerProfilePage({ params }: Props) {
     "Revised free if it is not working, within 14 days",
   ].filter((x): x is string => Boolean(x));
 
-  const pill = "rounded-full border border-white/25 bg-white/15 px-4 py-2 text-xs backdrop-blur-md";
+  const pill = "rounded-full border border-white/25 bg-white/20 px-4 py-2 text-xs";
   const okPill = "rounded-full border border-brand-success/40 bg-brand-success/20 px-4 py-2 text-xs text-white";
 
   return (
@@ -436,7 +436,7 @@ export default async function PractitionerProfilePage({ params }: Props) {
         </aside>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-4 border-t border-brand-lavender/70 bg-white/95 px-4 py-4 backdrop-blur-md lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-4 border-t border-brand-lavender/70 bg-white/95 px-4 py-4 lg:hidden">
         <div className="min-w-0 flex-1">
           {price ? <b className="block text-base font-bold leading-tight text-brand-ink">{price}</b> : null}
           <span className="block truncate text-xs text-brand-gray/80">once, with {first}</span>

@@ -72,7 +72,7 @@ export default function PractitionerCard({
           </Heading>
           {/* Handover 65 §2.5: lavender on the photo's dark end measured under 4.5:1; white at 85% clears it. */}
           <p className="mt-1 font-serif text-sm italic leading-snug text-white/85">{p.role}</p>
-          <p className="mt-2 inline-block rounded-full border border-white/25 bg-white/15 px-4 py-1 text-xs text-white/95 backdrop-blur-md">
+          <p className="mt-2 inline-block rounded-full border border-white/25 bg-brand-ink/40 px-4 py-1 text-xs text-white">
             {[p.countryName, p.languages.join(", ")].filter(Boolean).join("  ·  ")}
           </p>
         </div>

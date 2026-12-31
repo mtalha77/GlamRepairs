@@ -25,7 +25,7 @@ export default function ConcernPill({
 }: ConcernPillProps) {
   return (
     <div
-      className={`flex items-center rounded-full border border-white/70 bg-white/45 shadow-sm backdrop-blur-md ${paddingClassName} ${widthClassName} ${className}`}
+      className={`flex items-center rounded-full border border-white/70 bg-white/90 shadow-sm ${paddingClassName} ${widthClassName} ${className}`}
     >
       <span
         className={`flex shrink-0 items-center justify-center rounded-full ${iconWrapSizeClassName} ${iconWrapClassName}`}

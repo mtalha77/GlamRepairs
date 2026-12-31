@@ -6,7 +6,7 @@ const variantStyles = {
   primary:
     "inline-flex cursor-pointer items-center rounded-full bg-brand-primary p-1 pr-6 disabled:cursor-not-allowed sm:pr-6 lg:whitespace-nowrap",
   cta:
-    "cta-fill-btn cursor-pointer rounded-full bg-white/20 px-8 py-4 text-sm font-medium tracking-[0.15em] text-white backdrop-blur-sm disabled:cursor-not-allowed sm:px-10 sm:py-4 sm:text-base lg:whitespace-nowrap",
+    "cta-fill-btn cursor-pointer rounded-full bg-white/20 px-8 py-4 text-sm font-medium tracking-[0.15em] text-white disabled:cursor-not-allowed sm:px-10 sm:py-4 sm:text-base lg:whitespace-nowrap",
 } as const;
 
 type ButtonVariant = keyof typeof variantStyles;
